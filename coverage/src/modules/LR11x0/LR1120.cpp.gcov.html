@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Date:</td>
-            <td class="headerValue">2026-11-30 07:02:12</td>
+            <td class="headerValue">2026-11-30 18:02:09</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntry">7</td>
@@ -72,7 +72,7 @@
 <a name="10"><span class="lineNum">      10 </span>            : </a>
 <a name="11"><span class="lineNum">      11 </span><span class="lineNoCov">          0 : int16_t LR1120::begin(const ConfigLoRa_t&amp; cfg) {</span></a>
 <a name="12"><span class="lineNum">      12 </span>            :   // execute common part</a>
-<a name="13"><span class="lineNum">      13 </span><span class="lineNoCov">          0 :   int16_t state = LR11x0::begin(cfg.bandwidth, cfg.spreadingFactor, cfg.codingRate, cfg.syncWord, cfg.preambleLength, (cfg.frequency &gt; RADIOLIB_LR11X0_LF_CUTOFF_FREQ));</span></a>
+<a name="13"><span class="lineNum">      13 </span><span class="lineNoCov">          0 :   int16_t state = LR11x0::begin(cfg.bandwidth, cfg.spreadingFactor, cfg.codingRate, cfg.syncWord, cfg.preambleLength);</span></a>
 <a name="14"><span class="lineNum">      14 </span><span class="lineNoCov">          0 :   RADIOLIB_ASSERT(state);</span></a>
 <a name="15"><span class="lineNum">      15 </span>            : </a>
 <a name="16"><span class="lineNum">      16 </span>            :   // configure publicly accessible settings</a>
