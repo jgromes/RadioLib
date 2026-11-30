@@ -8,6 +8,7 @@ var struct_lo_ra_w_a_n_band__t =
     [ "dwellTimeUp", "struct_lo_ra_w_a_n_band__t.html#a8bd0d705d9c0dbe87d25e83cc54e922c", null ],
     [ "freqMax", "struct_lo_ra_w_a_n_band__t.html#ac6b39e29fe554cd53349d80dfff1f479", null ],
     [ "freqMin", "struct_lo_ra_w_a_n_band__t.html#a92195dec46b60a55913cd3af43f410f9", null ],
+    [ "freqMul", "struct_lo_ra_w_a_n_band__t.html#ab68bfd99cf555d6c6300a2f3ac6e4782", null ],
     [ "numTxSpans", "struct_lo_ra_w_a_n_band__t.html#ae58f859a72e64aa4a6fe218ba7e21c10", null ],
     [ "payloadLenMax", "struct_lo_ra_w_a_n_band__t.html#a9b8143ac9bbf3ed45e7cc80fc71ce055", null ],
     [ "powerMax", "struct_lo_ra_w_a_n_band__t.html#a43fdafd540c93348f9b4a8958e021a4c", null ],

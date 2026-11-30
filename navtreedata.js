@@ -62,7 +62,7 @@ var NAVTREEINDEX =
 "class_s_x128x.html#a0759fb31b3ce5bf1c832259c9c2245ed",
 "functions_v.html",
 "lr1120__transceiver__0202_8h_source.html",
-"struct_r_s_s_i_scan_config__t.html#a8a9bf05648e82b49d43d6275ecf3cc3b"
+"struct_multicast_group__t.html#af968ab7abfabcb522304d05e4db3c52e"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

@@ -1,5 +1,7 @@
 var NAVTREEINDEX8 =
 {
+"struct_multicast_group__t.html#af968ab7abfabcb522304d05e4db3c52e":[3,0,64,7],
+"struct_r_s_s_i_scan_config__t.html":[3,0,88],
 "struct_r_s_s_i_scan_config__t.html#a8a9bf05648e82b49d43d6275ecf3cc3b":[3,0,88,0],
 "struct_radio_lib_cmac_state.html":[3,0,73],
 "struct_receive_config__t.html":[3,0,80],

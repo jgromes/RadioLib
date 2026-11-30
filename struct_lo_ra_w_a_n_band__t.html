@@ -108,10 +108,13 @@ uint8_t&#160;</td><td class="memItemRight" valign="bottom"><b>bandType</b></td><
 <tr class="memdesc:ad7ab17cc0b530fb99c3be39fd6411802"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the channels are fixed per specification, or dynamically allocated through the network (plus defaults). <br /></td></tr>
 <tr class="memitem:a92195dec46b60a55913cd3af43f410f9" id="r_a92195dec46b60a55913cd3af43f410f9"><td class="memItemLeft" align="right" valign="top"><a id="a92195dec46b60a55913cd3af43f410f9" name="a92195dec46b60a55913cd3af43f410f9"></a>
 uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>freqMin</b></td></tr>
-<tr class="memdesc:a92195dec46b60a55913cd3af43f410f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Minimum allowed frequency (coded in 100 Hz steps). <br /></td></tr>
+<tr class="memdesc:a92195dec46b60a55913cd3af43f410f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Minimum allowed frequency. <br /></td></tr>
 <tr class="memitem:ac6b39e29fe554cd53349d80dfff1f479" id="r_ac6b39e29fe554cd53349d80dfff1f479"><td class="memItemLeft" align="right" valign="top"><a id="ac6b39e29fe554cd53349d80dfff1f479" name="ac6b39e29fe554cd53349d80dfff1f479"></a>
 uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>freqMax</b></td></tr>
-<tr class="memdesc:ac6b39e29fe554cd53349d80dfff1f479"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum allowed frequency (coded in 100 Hz steps). <br /></td></tr>
+<tr class="memdesc:ac6b39e29fe554cd53349d80dfff1f479"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum allowed frequency. <br /></td></tr>
+<tr class="memitem:ab68bfd99cf555d6c6300a2f3ac6e4782" id="r_ab68bfd99cf555d6c6300a2f3ac6e4782"><td class="memItemLeft" align="right" valign="top"><a id="ab68bfd99cf555d6c6300a2f3ac6e4782" name="ab68bfd99cf555d6c6300a2f3ac6e4782"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>freqMul</b></td></tr>
+<tr class="memdesc:ab68bfd99cf555d6c6300a2f3ac6e4782"><td class="mdescLeft">&#160;</td><td class="mdescRight">Multiplier for MAC frequencies (uint32 to prevent casting). <br /></td></tr>
 <tr class="memitem:a9b8143ac9bbf3ed45e7cc80fc71ce055" id="r_a9b8143ac9bbf3ed45e7cc80fc71ce055"><td class="memItemLeft" align="right" valign="top"><a id="a9b8143ac9bbf3ed45e7cc80fc71ce055" name="a9b8143ac9bbf3ed45e7cc80fc71ce055"></a>
 uint8_t&#160;</td><td class="memItemRight" valign="bottom"><b>payloadLenMax</b> [RADIOLIB_LORAWAN_CHANNEL_NUM_DATARATES]</td></tr>
 <tr class="memdesc:a9b8143ac9bbf3ed45e7cc80fc71ce055"><td class="mdescLeft">&#160;</td><td class="mdescRight">Array of allowed maximum application payload lengths for each data rate (N-value). <br /></td></tr>
