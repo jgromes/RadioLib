@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Date:</td>
-            <td class="headerValue">2026-11-30 20:01:43</td>
+            <td class="headerValue">2026-11-30 21:28:48</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntry">47</td>
@@ -1022,7 +1022,7 @@
 <a name="960"><span class="lineNum">     960 </span>            : </a>
 <a name="961"><span class="lineNum">     961 </span><span class="lineNoCov">          0 :   } else if(modem == RADIOLIB_MODEM_LORA) {</span></a>
 <a name="962"><span class="lineNum">     962 </span><span class="lineNoCov">          0 :     RADIOLIB_CHECK_RANGE(dr.lora.spreadingFactor, 5, 12, RADIOLIB_ERR_INVALID_SPREADING_FACTOR);</span></a>
-<a name="963"><span class="lineNum">     963 </span><span class="lineNoCov">          0 :     RADIOLIB_CHECK_RANGE(dr.lora.bandwidth, 62500, RADIOLIB_UNIT_KILO(500), RADIOLIB_ERR_INVALID_BANDWIDTH);</span></a>
+<a name="963"><span class="lineNum">     963 </span><span class="lineNoCov">          0 :     RADIOLIB_CHECK_RANGE(dr.lora.bandwidth, 62500, 812500, RADIOLIB_ERR_INVALID_BANDWIDTH);</span></a>
 <a name="964"><span class="lineNum">     964 </span><span class="lineNoCov">          0 :     RADIOLIB_CHECK_RANGE(dr.lora.codingRate, 4, 8, RADIOLIB_ERR_INVALID_CODING_RATE);</span></a>
 <a name="965"><span class="lineNum">     965 </span><span class="lineNoCov">          0 :     if(dr.lora.longInterleave &amp;&amp; (dr.lora.codingRate == 7)) {</span></a>
 <a name="966"><span class="lineNum">     966 </span><span class="lineNoCov">          0 :       return(RADIOLIB_ERR_INVALID_CODING_RATE);</span></a>
