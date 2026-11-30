@@ -135,7 +135,7 @@ int16_t LoRaWANNode::sendReceive(const uint8_t* dataUp, size_t lenUp, uint8_t fP
 
   // check if dutycycle must be enforced
   if(this->timeUntilUplink() > this->tUplink - tNow) {
-    RADIOLIB_DEBUG_PROTOCOL_PRINTLN("Uplink unavailable - time remaining: %lu ms", this->timeUntilUplink());
+    RADIOLIB_DEBUG_PROTOCOL_PRINTLN("Uplink unavailable - time remaining: %lu ms", (unsigned long)this->timeUntilUplink());
     return(RADIOLIB_ERR_UPLINK_UNAVAILABLE);
   }
 
@@ -246,7 +246,7 @@ int16_t LoRaWANNode::sendReceive(const uint8_t* dataUp, size_t lenUp, uint8_t fP
     eventUp->confirmed = isConfirmed;
     eventUp->confirming = (this->confFCntDown != RADIOLIB_LORAWAN_FCNT_NONE);
     eventUp->datarate = this->channels[RADIOLIB_LORAWAN_UPLINK].dr;
-    eventUp->freq = this->channels[RADIOLIB_LORAWAN_UPLINK].freq * 100UL;
+    eventUp->freq = this->channels[RADIOLIB_LORAWAN_UPLINK].freq;
     eventUp->power = this->txPowerMax - this->txPowerSteps * 2;
     eventUp->fCnt = this->fCntUp;
     eventUp->fPort = fPort;
@@ -468,7 +468,7 @@ void LoRaWANNode::createSession() {
   (void)this->getMacLen(cid, &cLen, RADIOLIB_LORAWAN_DOWNLINK);
   cOcts[0]  = (RADIOLIB_LORAWAN_RX1_DR_OFFSET << 4);
   cOcts[0] |= this->channels[RADIOLIB_LORAWAN_RX2].dr; // user may override the Rx2 datarate
-  LoRaWANNode::hton<uint32_t>(&cOcts[1], this->band->rx2.freq, 3);
+  LoRaWANNode::hton<uint32_t>(&cOcts[1], this->band->rx2.freq / this->band->freqMul, 3);
   (void)execMacCommand(cid, cOcts, cLen);
 
   // set Rx1 and Rx2 delay
@@ -864,7 +864,7 @@ int16_t LoRaWANNode::processJoinAccept(LoRaWANJoinEvent_t *joinEvent) {
   uint8_t cLen = 0;
   (void)this->getMacLen(cid, &cLen, RADIOLIB_LORAWAN_DOWNLINK);
   cOcts[0] = jaDlSettings & 0x7F;
-  LoRaWANNode::hton<uint32_t>(&cOcts[1], this->channels[RADIOLIB_LORAWAN_RX2].freq, 3);
+  LoRaWANNode::hton<uint32_t>(&cOcts[1], this->channels[RADIOLIB_LORAWAN_RX2].freq / this->band->freqMul, 3);
   (void)execMacCommand(cid, cOcts, cLen);
 
   cid = RADIOLIB_LORAWAN_MAC_RX_TIMING_SETUP;
@@ -982,7 +982,7 @@ int16_t LoRaWANNode::activateOTAA(LoRaWANJoinEvent_t *joinEvent) {
 
   // check if dutycycle must be enforced
   if(this->timeUntilUplink() > this->tUplink - tNow) {
-    RADIOLIB_DEBUG_PROTOCOL_PRINTLN("Uplink unavailable - time remaining: %lu ms", this->timeUntilUplink());
+    RADIOLIB_DEBUG_PROTOCOL_PRINTLN("Uplink unavailable - time remaining: %lu ms", (unsigned long)this->timeUntilUplink());
     return(RADIOLIB_ERR_UPLINK_UNAVAILABLE);
   }
 
@@ -1220,9 +1220,9 @@ int16_t LoRaWANNode::startMulticastSession(uint8_t id, MulticastGroup_t* mcGroup
 
   // check if frequency is within band
   if(mcGroup->mcFreq == 0) {
-    mcGroup->mcFreq = this->channels[RADIOLIB_LORAWAN_RX2].freq * 100;
+    mcGroup->mcFreq = this->channels[RADIOLIB_LORAWAN_RX2].freq;
   }
-  if(mcGroup->mcFreq / 100 < this->band->freqMin || mcGroup->mcFreq / 100 > this->band->freqMax) {
+  if(mcGroup->mcFreq < this->band->freqMin || mcGroup->mcFreq > this->band->freqMax) {
     return(RADIOLIB_ERR_INVALID_FREQUENCY);
   }
 
@@ -1676,7 +1676,8 @@ int16_t LoRaWANNode::receiveClassA(uint8_t dir, const LoRaWANChannel_t* dlChanne
 
   RADIOLIB_ASSERT(state);
   RADIOLIB_DEBUG_PROTOCOL_PRINTLN("Rx%d window open (timeout: %lu symbols / %lu ticks + %dms / %dms)", 
-                                  window, modeCfg.receive.syncSymbols, modeCfg.receive.timeout, padding, windowLength + padding);
+                                  window, (unsigned long)modeCfg.receive.syncSymbols, 
+                                  (unsigned long)modeCfg.receive.timeout, padding, windowLength + padding);
   
   // enable the LED if used
   if(window < 4 && this->ledPins[window] != RADIOLIB_NC) {
@@ -2346,7 +2347,7 @@ int16_t LoRaWANNode::parseDownlink(uint8_t* data, size_t* len, uint8_t window, L
     event->confirming = isConfirmingUp;
     event->frmPending = isFramePending;
     event->datarate = this->channels[window].dr;
-    event->freq = this->channels[window].freq / 10000.0;
+    event->freq = this->channels[window].freq;
     event->power = this->txPowerMax - this->txPowerSteps * 2;
     event->fCnt = devFCnt32;
     event->fPort = fPort;
@@ -2588,14 +2589,14 @@ bool LoRaWANNode::execMacCommand(uint8_t cid, uint8_t* optIn, uint8_t lenIn, uin
       // get the configuration
       uint8_t macRx1DrOffset = (optIn[0] & 0x70) >> 4;
       uint8_t macRx2Dr = optIn[0] & 0x0F;
-      uint32_t macRx2Freq = LoRaWANNode::ntoh<uint32_t>(&optIn[1], 3);
+      uint32_t macRx2Freq = LoRaWANNode::ntoh<uint32_t>(&optIn[1], 3) * this->band->freqMul;
       
       uint8_t rx1DrOsAck = 0;
       uint8_t rx2DrAck = 0;
       uint8_t rx2FreqAck = 0;
 
       RADIOLIB_DEBUG_PROTOCOL_PRINTLN("RXParamSetupReq: Rx1DrOffset = %d, rx2DataRate = %d, freq = %lu", 
-        macRx1DrOffset, macRx2Dr, macRx2Freq * 100UL);
+                                      macRx1DrOffset, macRx2Dr, (unsigned long)macRx2Freq);
       
       // check the requested configuration
       uint8_t uplinkDr = this->channels[RADIOLIB_LORAWAN_UPLINK].dr;
@@ -2617,7 +2618,7 @@ bool LoRaWANNode::execMacCommand(uint8_t cid, uint8_t* optIn, uint8_t lenIn, uin
         }
       }
       if(macRx2Freq >= this->band->freqMin && macRx2Freq <= this->band->freqMax) {
-        if(this->phyLayer->setFrequency(macRx2Freq * 100UL) == RADIOLIB_ERR_NONE) {
+        if(this->phyLayer->setFrequency(macRx2Freq) == RADIOLIB_ERR_NONE) {
           rx2FreqAck = 1;
         }
       }
@@ -2657,12 +2658,12 @@ bool LoRaWANNode::execMacCommand(uint8_t cid, uint8_t* optIn, uint8_t lenIn, uin
 
       // get the configuration
       uint8_t macChIndex = optIn[0];
-      uint32_t macFreq = LoRaWANNode::ntoh<uint32_t>(&optIn[1], 3);
+      uint32_t macFreq = LoRaWANNode::ntoh<uint32_t>(&optIn[1], 3) * this->band->freqMul;
       uint8_t macDrMax = (optIn[4] & 0xF0) >> 4;
       uint8_t macDrMin = optIn[4] & 0x0F;
       
       RADIOLIB_DEBUG_PROTOCOL_PRINTLN("NewChannelReq: index = %d, freq = %lu Hz, DR %d-%d", 
-        macChIndex, (unsigned long)(macFreq * 100UL), macDrMin, macDrMax);
+                                      macChIndex, (unsigned long)macFreq, macDrMin, macDrMax);
 
       uint8_t drAck = 0;
       uint8_t freqAck = 0;
@@ -2692,7 +2693,7 @@ bool LoRaWANNode::execMacCommand(uint8_t cid, uint8_t* optIn, uint8_t lenIn, uin
 
       // check if the frequency is allowed and possible
       if(macFreq >= this->band->freqMin && macFreq <= this->band->freqMax) {
-        if(this->phyLayer->setFrequency(macFreq * 100UL) == RADIOLIB_ERR_NONE) {
+        if(this->phyLayer->setFrequency(macFreq) == RADIOLIB_ERR_NONE) {
           freqAck = 1;
         }
       // otherwise, if frequency is 0, disable the channel which is also a valid option
@@ -2747,14 +2748,14 @@ bool LoRaWANNode::execMacCommand(uint8_t cid, uint8_t* optIn, uint8_t lenIn, uin
 
       // get the configuration
       uint8_t macChIndex = optIn[0];
-      uint32_t macFreq = LoRaWANNode::ntoh<uint32_t>(&optIn[1], 3);
-      RADIOLIB_DEBUG_PROTOCOL_PRINTLN("DlChannelReq: index = %d, freq = %lu Hz", macChIndex, (unsigned long)(macFreq * 100UL));
+      uint32_t macFreq = LoRaWANNode::ntoh<uint32_t>(&optIn[1], 3) * this->band->freqMul;
+      RADIOLIB_DEBUG_PROTOCOL_PRINTLN("DlChannelReq: index = %d, freq = %lu Hz", macChIndex, (unsigned long)macFreq);
       uint8_t freqDlAck = 0;
       uint8_t freqUlAck = 0;
       
       // check if the frequency is allowed possible
       if(macFreq >= this->band->freqMin && macFreq <= this->band->freqMax) { 
-        if(this->phyLayer->setFrequency(macFreq * 100UL) == RADIOLIB_ERR_NONE) {
+        if(this->phyLayer->setFrequency(macFreq) == RADIOLIB_ERR_NONE) {
           freqDlAck = 1;
         }
       }
@@ -3536,8 +3537,8 @@ int16_t LoRaWANNode::setPhyProperties(const LoRaWANChannel_t* chnl, uint8_t dir,
   RADIOLIB_ASSERT(state);
   RADIOLIB_DEBUG_PROTOCOL_PRINTLN_NOTAG("");
 
-  RADIOLIB_DEBUG_PROTOCOL_PRINTLN("Frequency = %lu Hz, TX = %d dBm", (unsigned long)(chnl->freq * 100UL), pwr);
-  state = this->phyLayer->setFrequency(chnl->freq * 100UL);
+  RADIOLIB_DEBUG_PROTOCOL_PRINTLN("Frequency = %lu Hz, TX = %d dBm", (unsigned long)chnl->freq, pwr);
+  state = this->phyLayer->setFrequency(chnl->freq);
   RADIOLIB_ASSERT(state);
   
   // set Tx power (refuse if requested value is too low, clip if requested value is too high)
@@ -3558,7 +3559,7 @@ int16_t LoRaWANNode::setPhyProperties(const LoRaWANChannel_t* chnl, uint8_t dir,
       RADIOLIB_ASSERT(state);
       state = this->phyLayer->setEncoding(RADIOLIB_ENCODING_WHITENING);
       RADIOLIB_ASSERT(state);
-      state = this->phyLayer->setPreambleLength(pre ? pre : 8*RADIOLIB_LORAWAN_GFSK_PREAMBLE_LEN, 16);
+      state = this->phyLayer->setPreambleLength(pre ? pre : this->band->dataRates[chnl->dr].pc.fsk.preambleLength, 16);
       RADIOLIB_ASSERT(state);
 
       syncWord[0] = (uint8_t)(RADIOLIB_LORAWAN_GFSK_SYNC_WORD >> 16);
@@ -3577,13 +3578,17 @@ int16_t LoRaWANNode::setPhyProperties(const LoRaWANChannel_t* chnl, uint8_t dir,
         state = this->phyLayer->invertIQ(false);
       }
       RADIOLIB_ASSERT(state);
-      state = this->phyLayer->setPreambleLength(pre ? pre : RADIOLIB_LORAWAN_LORA_PREAMBLE_LEN);
+      state = this->phyLayer->setPreambleLength(pre ? pre : this->band->dataRates[chnl->dr].pc.lora.preambleLength);
       RADIOLIB_ASSERT(state);
 
       syncWord[0] = RADIOLIB_LORAWAN_LORA_SYNC_WORD;
+      if(this->band->bandNum == BandISM2400) {  // 2.4GHz LoRa has 0x21 sync word
+        syncWord[0] = RADIOLIB_LORAWAN_ISM2400_SYNC_WORD;
+      }
       syncWordLen = 1;
-      RADIOLIB_DEBUG_PROTOCOL_PRINTLN("[LoRa] SF = %d, BW = %lu Hz, CR = 4/%d, IQ: %c", 
-        dr->lora.spreadingFactor, (unsigned long)dr->lora.bandwidth, dr->lora.codingRate, dir ? 'D' : 'U');
+      RADIOLIB_DEBUG_PROTOCOL_PRINTLN("[LoRa] SF = %d, BW = %lu Hz, CR = 4/%d%s, IQ: %c",
+        dr->lora.spreadingFactor, (unsigned long)dr->lora.bandwidth, dr->lora.codingRate,
+        dr->lora.longInterleave ? "LI" : "", dir ? 'D' : 'U');
 
     } break;
 
@@ -3866,7 +3871,7 @@ uint8_t LoRaWANNode::getMulticastClass() {
 uint32_t LoRaWANNode::getMulticastFrequency() {
   for(size_t i = 0; i < RADIOLIB_LORAWAN_MAX_NUM_MC_GROUPS; i++) {
     if(this->mcGroups[i].cls != RADIOLIB_LORAWAN_CLASS_A) {
-      return(this->mcGroups[i].mcFreq / 100); // convert to 100 Hz
+      return(this->mcGroups[i].mcFreq);
     }
   }
   return(this->band->rx2.freq);

@@ -4,7 +4,7 @@
 
 // local table of all supported bands
 static const LoRaWANBand_t* fuzzLoRaWANBands[RADIOLIB_LORAWAN_NUM_SUPPORTED_BANDS] = {
-  &EU868, &US915, &EU433, &AU915, &CN470, &AS923, &AS923_2, &AS923_3, &AS923_4, &KR920, &IN865,
+  &EU868, &US915, &EU433, &AU915, &CN470, &AS923, &AS923_2, &AS923_3, &AS923_4, &KR920, &IN865, &ISM2400
 };
 
 // first byte selects the variant: bit 0 = Rx2 instead of Rx1, bit 1 = LoRaWAN 1.1 instead of 1.0.x,

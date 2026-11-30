@@ -21,6 +21,7 @@
 #define RADIOLIB_LORAWAN_GFSK_SYNC_WORD                         (0xC194C1)
 #define RADIOLIB_LORAWAN_GFSK_PREAMBLE_LEN                      (5)
 #define RADIOLIB_LORAWAN_LR_FHSS_SYNC_WORD                      (0x2C0F7995)
+#define RADIOLIB_LORAWAN_ISM2400_SYNC_WORD                      (0x21)
 
 // MAC header field encoding                                                    MSB   LSB   DESCRIPTION
 #define RADIOLIB_LORAWAN_MHDR_MTYPE_JOIN_REQUEST                (0x00 << 5) //  7     5     message type: join request
@@ -336,7 +337,7 @@ struct LoRaWANChannel_t {
   /*! \brief The channel number, as specified by defaults or the network */
   uint8_t idx;
 
-  /*! \brief The channel frequency (coded in 100 Hz steps) */
+  /*! \brief The channel frequency */
   uint32_t freq;
 
   /*! \brief Minimum allowed datarate for this channel */
@@ -362,10 +363,10 @@ struct LoRaWANChannelSpan_t {
   /*! \brief Total number of channels in the span */
   uint8_t numChannels;
 
-  /*! \brief Center frequency of the first channel in span (coded in 100 Hz steps) */
+  /*! \brief Center frequency of the first channel in span */
   uint32_t freqStart;
 
-  /*! \brief Frequency step between adjacent channels (coded in 100 Hz steps) */
+  /*! \brief Frequency step between adjacent channels */
   uint32_t freqStep;
 
   /*! \brief Minimum allowed datarate for all channels in this span */
@@ -387,7 +388,7 @@ struct LoRaWANDataRate_t {
   PacketConfig_t pc;
 };
 
-#define RADIOLIB_DATARATE_NONE { .modem = RADIOLIB_MODEM_NONE, .dr = {.lora = {0, 0, 0}}, .pc = {.lora = { 8, 0, 0, 0}}}
+#define RADIOLIB_DATARATE_NONE { .modem = RADIOLIB_MODEM_NONE, .dr = {.lora = {0, 0, 0, false}}, .pc = {.lora = { 8, 0, 0, 0}}}
 
 /*!
   \struct LoRaWANBand_t
@@ -400,11 +401,14 @@ struct LoRaWANBand_t {
   /*! \brief Whether the channels are fixed per specification, or dynamically allocated through the network (plus defaults) */
   uint8_t bandType;
 
-  /*! \brief Minimum allowed frequency (coded in 100 Hz steps) */
+  /*! \brief Minimum allowed frequency */
   uint32_t freqMin;
 
-  /*! \brief Maximum allowed frequency (coded in 100 Hz steps) */
+  /*! \brief Maximum allowed frequency */
   uint32_t freqMax;
+
+  /*! \brief Multiplier for MAC frequencies (uint32 to prevent casting) */
+  uint32_t freqMul;
 
   /*! \brief Array of allowed maximum application payload lengths for each data rate (N-value) */
   uint8_t payloadLenMax[RADIOLIB_LORAWAN_CHANNEL_NUM_DATARATES];
@@ -466,6 +470,7 @@ extern const LoRaWANBand_t AS923_3;
 extern const LoRaWANBand_t AS923_4;
 extern const LoRaWANBand_t KR920;
 extern const LoRaWANBand_t IN865;
+extern const LoRaWANBand_t ISM2400;
 
 /*!
   \struct LoRaWANBandNum_t
@@ -483,6 +488,7 @@ enum LoRaWANBandNum_t {
   BandAS923_4,
   BandKR920,
   BandIN865,
+  BandISM2400,
   BandLast
 };
 
