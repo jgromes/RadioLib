@@ -1,6 +1,5 @@
 var NAVTREEINDEX7 =
 {
-"lr1120__transceiver__0202_8h_source.html":[4,0,0,1,2,0,11],
 "lr1121__transceiver__0102_8h_source.html":[4,0,0,1,2,0,12],
 "lr1121__transceiver__0103_8h.html":[4,0,0,1,2,0,13],
 "lr1121__transceiver__0103_8h.html#a41b3993acc55d29c9be76a82718c2ba4":[4,0,0,1,2,0,13,2],
@@ -249,5 +248,6 @@ var NAVTREEINDEX7 =
 "struct_multicast_group__t.html#a8e79fa4c7a4db734f1da3082313b229c":[3,0,64,5],
 "struct_multicast_group__t.html#a9f76eeb0e6e95777ff2f5f87c23a7e01":[3,0,64,8],
 "struct_multicast_group__t.html#ac54ad19d624a8e91e2c3b6eb18146d0c":[3,0,64,4],
-"struct_multicast_group__t.html#aedf821a5ddc1e3a584a6449af9a30f4f":[3,0,64,2]
+"struct_multicast_group__t.html#aedf821a5ddc1e3a584a6449af9a30f4f":[3,0,64,2],
+"struct_multicast_group__t.html#af968ab7abfabcb522304d05e4db3c52e":[3,0,64,7]
 };

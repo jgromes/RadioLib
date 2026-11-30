@@ -1,6 +1,5 @@
 var NAVTREEINDEX6 =
 {
-"functions_v.html":[3,3,0,20],
 "functions_vars.html":[3,3,2],
 "functions_vars.html":[3,3,2,0],
 "functions_vars_b.html":[3,3,2,1],
@@ -249,5 +248,6 @@ var NAVTREEINDEX6 =
 "lr1120__transceiver__0202_8h.html#a41b3993acc55d29c9be76a82718c2ba4":[4,0,0,1,2,0,11,2],
 "lr1120__transceiver__0202_8h.html#a9d71ed93e8016b97a4d70b4194f622db":[4,0,0,1,2,0,11,3],
 "lr1120__transceiver__0202_8h.html#aa6490d72623bacfc624619b3c378ac5d":[4,0,0,1,2,0,11,0],
-"lr1120__transceiver__0202_8h.html#abc3d6c6ac5598d4ced54b6429770b305":[4,0,0,1,2,0,11,1]
+"lr1120__transceiver__0202_8h.html#abc3d6c6ac5598d4ced54b6429770b305":[4,0,0,1,2,0,11,1],
+"lr1120__transceiver__0202_8h_source.html":[4,0,0,1,2,0,11]
 };
