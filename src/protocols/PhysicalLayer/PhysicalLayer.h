@@ -38,6 +38,9 @@ struct LoRaRate_t {
 
   /*! \brief LoRa coding rate denominator */
   uint8_t codingRate;
+
+  /*! \brief Whether to use the long interleaver (CR /5, /6 and /8 only) */
+  bool longInterleave;
 };
 
 /*!

@@ -151,6 +151,9 @@ int16_t LLCC68::checkDataRate(DataRate_t dr, ModemType_t modem) {
   } else if(modem == RADIOLIB_MODEM_LORA) {
     RADIOLIB_CHECK_RANGE(dr.lora.bandwidth, RADIOLIB_UNIT_KILO(125), RADIOLIB_UNIT_KILO(500), RADIOLIB_ERR_INVALID_BANDWIDTH);
     RADIOLIB_CHECK_RANGE(dr.lora.codingRate, 4, 8, RADIOLIB_ERR_INVALID_CODING_RATE);
+    if(dr.lora.longInterleave && (dr.lora.codingRate == 7)) {
+      return(RADIOLIB_ERR_INVALID_CODING_RATE);
+    }
     switch(dr.lora.bandwidth)  {
       case(RADIOLIB_UNIT_KILO(125)):
         RADIOLIB_CHECK_RANGE(dr.lora.spreadingFactor, 5, 9, RADIOLIB_ERR_INVALID_SPREADING_FACTOR);

@@ -376,7 +376,7 @@ int16_t PhysicalLayer::setDataRate(DataRate_t dr, ModemType_t modem) {
     RADIOLIB_ASSERT(state);
 
     // set the coding rate
-    state = this->setCodingRate(dr.lora.codingRate);
+    state = this->setCodingRate(dr.lora.codingRate, dr.lora.longInterleave);
   
   } else if(modem == RADIOLIB_MODEM_LRFHSS) {
     // set the basic config

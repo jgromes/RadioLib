@@ -818,6 +818,9 @@ int16_t SX128x::checkDataRate(DataRate_t dr, ModemType_t modem) {
     RADIOLIB_CHECK_RANGE(dr.lora.spreadingFactor, 5, 12, RADIOLIB_ERR_INVALID_SPREADING_FACTOR);
     RADIOLIB_CHECK_RANGE(dr.lora.bandwidth, RADIOLIB_UNIT_KILO(203), RADIOLIB_UNIT_KILO(1625), RADIOLIB_ERR_INVALID_BANDWIDTH);
     RADIOLIB_CHECK_RANGE(dr.lora.codingRate, 4, 8, RADIOLIB_ERR_INVALID_CODING_RATE);
+    if(dr.lora.longInterleave && (dr.lora.codingRate == 7)) {
+      return(RADIOLIB_ERR_INVALID_CODING_RATE);
+    }
     return(RADIOLIB_ERR_NONE);
   
   }

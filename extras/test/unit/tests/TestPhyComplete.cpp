@@ -130,7 +130,7 @@ BOOST_FIXTURE_TEST_CASE(PhyComplete_AllRadios, ModuleFixture) {
     state = radio.phy->setPreambleLength(0);
     BOOST_TEST(state != RADIOLIB_ERR_UNSUPPORTED);
 
-    DataRate_t dr = { .lora = { .spreadingFactor = 0, .bandwidth = 0, .codingRate = 0 } };
+    DataRate_t dr = { .lora = { .spreadingFactor = 0, .bandwidth = 0, .codingRate = 0, .longInterleave = false } };
     state = radio.phy->setDataRate(dr);
     BOOST_TEST(state != RADIOLIB_ERR_UNSUPPORTED);
 
