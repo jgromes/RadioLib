@@ -86,8 +86,8 @@ void loop() {
     Serial.print(F("[LoRaWAN] Datarate:\t"));
     Serial.println(downlinkEvent.datarate);
     Serial.print(F("[LoRaWAN] Frequency:\t"));
-    Serial.print(downlinkEvent.freq, 3);
-    Serial.println(F(" MHz"));
+    Serial.print(downlinkEvent.freq);
+    Serial.println(F(" Hz"));
     Serial.print(F("[LoRaWAN] Frame count:\t"));
     Serial.println(downlinkEvent.fCnt);
     Serial.print(F("[LoRaWAN] Port:\t\t"));

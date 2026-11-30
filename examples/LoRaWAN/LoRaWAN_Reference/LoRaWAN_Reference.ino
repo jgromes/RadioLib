@@ -108,8 +108,8 @@ void loop() {
 
   // you can also retrieve additional information about an uplink or 
   // downlink by passing a reference to LoRaWANEvent_t structure
-  LoRaWANEvent_t uplinkDetails;
-  LoRaWANEvent_t downlinkDetails;
+  LoRaWANEvent_t uplinkEvent;
+  LoRaWANEvent_t downlinkEvent;
   
   uint8_t fPort = 10;
 
@@ -123,9 +123,9 @@ void loop() {
     Serial.println(F("and requesting LinkCheck and DeviceTime"));
     node.sendMacCommandReq(RADIOLIB_LORAWAN_MAC_LINK_CHECK);
     node.sendMacCommandReq(RADIOLIB_LORAWAN_MAC_DEVICE_TIME);
-    state = node.sendReceive(uplinkPayload, sizeof(uplinkPayload), fPort, downlinkPayload, &downlinkSize, true, &uplinkDetails, &downlinkDetails); 
+    state = node.sendReceive(uplinkPayload, sizeof(uplinkPayload), fPort, downlinkPayload, &downlinkSize, true, &uplinkEvent, &downlinkEvent); 
   } else {
-    state = node.sendReceive(uplinkPayload, sizeof(uplinkPayload), fPort, downlinkPayload, &downlinkSize, false, &uplinkDetails, &downlinkDetails);    
+    state = node.sendReceive(uplinkPayload, sizeof(uplinkPayload), fPort, downlinkPayload, &downlinkSize, false, &uplinkEvent, &downlinkEvent);    
   }
   debug(state < RADIOLIB_ERR_NONE, F("Error in sendReceive"), state, false);
 
@@ -154,18 +154,18 @@ void loop() {
     // print extra information about the event
     Serial.println(F("[LoRaWAN] Event information:"));
     Serial.print(F("[LoRaWAN] Confirmed:\t"));
-    Serial.println(downlinkDetails.confirmed);
+    Serial.println(downlinkEvent.confirmed);
     Serial.print(F("[LoRaWAN] Confirming:\t"));
-    Serial.println(downlinkDetails.confirming);
+    Serial.println(downlinkEvent.confirming);
     Serial.print(F("[LoRaWAN] Datarate:\t"));
-    Serial.println(downlinkDetails.datarate);
+    Serial.println(downlinkEvent.datarate);
     Serial.print(F("[LoRaWAN] Frequency:\t"));
-    Serial.print(downlinkDetails.freq, 3);
-    Serial.println(F(" MHz"));
+    Serial.print(downlinkEvent.freq);
+    Serial.println(F(" Hz"));
     Serial.print(F("[LoRaWAN] Frame count:\t"));
-    Serial.println(downlinkDetails.fCnt);
+    Serial.println(downlinkEvent.fCnt);
     Serial.print(F("[LoRaWAN] Port:\t\t"));
-    Serial.println(downlinkDetails.fPort);
+    Serial.println(downlinkEvent.fPort);
     Serial.print(F("[LoRaWAN] Time-on-air: \t"));
     Serial.print(node.getLastToA());
     Serial.println(F(" ms"));
