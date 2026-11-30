@@ -416,7 +416,8 @@ int16_t LR11x0::startReceiveDutyCycleAuto(uint16_t senderPreambleLength, uint16_
     .lora = {
       .spreadingFactor = this->spreadingFactor,
       .bandwidth = this->bandwidthHz,
-      .codingRate = this->codingRate,
+      .codingRate = 0, // CR is not used for Rx DC calculation
+      .longInterleave = 0,
     }
   };
   int16_t state = calculateRxDutyCycle(senderPreambleLength, this->preambleLengthLoRa, minSymbols, &dr, &wakePeriod, &sleepPeriod);
