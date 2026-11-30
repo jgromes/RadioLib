@@ -21,13 +21,13 @@ LR11x0::LR11x0(Module* mod) : LRxxxx(mod) {
   this->irqMap[RADIOLIB_IRQ_TIMEOUT] = RADIOLIB_LR11X0_IRQ_TIMEOUT;
 }
 
-int16_t LR11x0::begin(uint32_t bw, uint8_t sf, uint8_t cr, uint8_t syncWord, uint16_t preambleLength, bool high) {
+int16_t LR11x0::begin(uint32_t bw, uint8_t sf, uint8_t cr, uint8_t syncWord, uint16_t preambleLength) {
   // set module properties and perform initial setup
   int16_t state = this->modSetup(RADIOLIB_LR11X0_PACKET_TYPE_LORA);
   RADIOLIB_ASSERT(state);
 
   // configure publicly accessible settings
-  state = setBandwidth(bw, high);
+  state = setBandwidth(bw);
   RADIOLIB_ASSERT(state);
 
   state = setSpreadingFactor(sf);
@@ -558,10 +558,6 @@ int16_t LR11x0::getChannelScanResult() {
 }
 
 int16_t LR11x0::setBandwidth(uint32_t bw) {
-  return(this->setBandwidth(bw, false));
-}
-
-int16_t LR11x0::setBandwidth(uint32_t bw, bool high) {
   // check active modem
   uint8_t type = RADIOLIB_LR11X0_PACKET_TYPE_NONE;
   int16_t state = getPacketType(&type);
@@ -571,38 +567,33 @@ int16_t LR11x0::setBandwidth(uint32_t bw, bool high) {
   }
 
   // check allowed bandwidth values
-  if(high) {
-    switch(bw) {
-      case(203125):
-        this->bandwidth = RADIOLIB_LR11X0_LORA_BW_203_125;
-        break;
-      case(406250):
-        this->bandwidth = RADIOLIB_LR11X0_LORA_BW_406_25;
-        break;
-      case(812500):
-        this->bandwidth = RADIOLIB_LR11X0_LORA_BW_812_50;
-        break;
-      default:
-        return(RADIOLIB_ERR_INVALID_BANDWIDTH);
-    }
-    
-  } else {
-    switch(bw)  {
-      case(62500):
-        this->bandwidth = RADIOLIB_LR11X0_LORA_BW_62_5;
-        break;
-      case(RADIOLIB_UNIT_KILO(125)):
-        this->bandwidth = RADIOLIB_LR11X0_LORA_BW_125_0;
-        break;
-      case(RADIOLIB_UNIT_KILO(250)):
-        this->bandwidth = RADIOLIB_LR11X0_LORA_BW_250_0;
-        break;
-      case(RADIOLIB_UNIT_KILO(500)):
-        this->bandwidth = RADIOLIB_LR11X0_LORA_BW_500_0;
-        break;
-      default:
-        return(RADIOLIB_ERR_INVALID_BANDWIDTH);
-    }
+  switch(bw)  {
+    case(62500): // exact
+      this->bandwidth = RADIOLIB_LR11X0_LORA_BW_62_5;
+      break;
+    case(203125): // exact
+    case(RADIOLIB_UNIT_KILO(203)): // approximate
+      this->bandwidth = RADIOLIB_LR11X0_LORA_BW_203_125;
+      break;
+    case(RADIOLIB_UNIT_KILO(125)): // exact
+      this->bandwidth = RADIOLIB_LR11X0_LORA_BW_125_0;
+      break;
+    case(RADIOLIB_UNIT_KILO(250)): // exact
+      this->bandwidth = RADIOLIB_LR11X0_LORA_BW_250_0;
+      break;
+    case(406250): // exact
+    case(RADIOLIB_UNIT_KILO(406)): // approximate
+      this->bandwidth = RADIOLIB_LR11X0_LORA_BW_406_25;
+      break;
+    case(RADIOLIB_UNIT_KILO(500)): // exact
+      this->bandwidth = RADIOLIB_LR11X0_LORA_BW_500_0;
+      break;
+    case(812500): // exact
+    case(RADIOLIB_UNIT_KILO(812)): // approximate
+      this->bandwidth = RADIOLIB_LR11X0_LORA_BW_812_50;
+      break;
+    default:
+      return(RADIOLIB_ERR_INVALID_BANDWIDTH);
   }
 
   // update modulation parameters

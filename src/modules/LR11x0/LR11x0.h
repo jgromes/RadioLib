@@ -92,10 +92,9 @@ class LR11x0: public LRxxxx {
       is undocumented and not recommended without your own FEC.
       \param syncWord 1-byte LoRa sync word.
       \param preambleLength LoRa preamble length in symbols
-      \param high defaults to false for Sub-GHz band, true for frequencies above 1 GHz
       \returns \ref status_codes
     */
-    int16_t begin(uint32_t bw, uint8_t sf, uint8_t cr, uint8_t syncWord, uint16_t preambleLength, bool high = false);
+    int16_t begin(uint32_t bw, uint8_t sf, uint8_t cr, uint8_t syncWord, uint16_t preambleLength);
 
     /*!
       \brief Initialization method for FSK modem.
@@ -292,19 +291,11 @@ class LR11x0: public LRxxxx {
     // configuration methods
 
     /*!
-      \brief Sets LoRa bandwidth. Allowed values are 62.5, 125.0, 250.0 and 500.0 kHz.
+      \brief Sets LoRa bandwidth. Allowed values are 62.5, 125.0, 203.125, 250.0, 406.25, 500.0 and 812.5 kHz.
       \param bw LoRa bandwidth to be set in Hz.
       \returns \ref status_codes
     */
     int16_t setBandwidth(uint32_t bw) override;
-
-    /*!
-      \brief Sets LoRa bandwidth. Allowed values are 62.5, 125.0, 250.0 and 500.0 kHz.
-      \param bw LoRa bandwidth to be set in Hz.
-      \param high if set to true, allowed bandwidth is 203.125, 406.25 and 812.5 kHz, frequency must be above 1GHz
-      \returns \ref status_codes
-    */
-    int16_t setBandwidth(uint32_t bw, bool high);
 
     /*!
       \brief Sets LoRa spreading factor. Allowed values range from 5 to 12.
