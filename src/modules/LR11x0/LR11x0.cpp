@@ -1767,7 +1767,12 @@ bool LR11x0::findChip(uint8_t ver) {
 
     // read the version
     int16_t state = getVersionInfo(&versionInfo);
-    RADIOLIB_ASSERT(state);
+    if(state != RADIOLIB_ERR_NONE) {
+      RADIOLIB_DEBUG_BASIC_PRINTLN("Version read failed, code %d (%d of 10 tries)", (int)state, (int)i);
+      this->mod->hal->delay(10);
+      i++;
+      continue;
+    }
 
     if((versionInfo.device == ver) || (versionInfo.device == RADIOLIB_LR11X0_DEVICE_BOOT)) {
       this->versionDevice = versionInfo.device;

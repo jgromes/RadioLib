@@ -749,7 +749,12 @@ bool LR2021::findChip(void) {
 
     // read the version
     int16_t state = getVersion(&fwMajor, &fwMinor);
-    RADIOLIB_ASSERT(state);
+    if(state != RADIOLIB_ERR_NONE) {
+      RADIOLIB_DEBUG_BASIC_PRINTLN("Version read failed, code %d (%d of 10 tries)", (int)state, (int)i);
+      this->mod->hal->delay(10);
+      i++;
+      continue;
+    }
 
     if((fwMajor == expMajor) && (fwMinor == expMinor)) {
       RADIOLIB_DEBUG_BASIC_PRINTLN("Found %s", this->chipName());
