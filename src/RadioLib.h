@@ -113,6 +113,7 @@
 #include "protocols/PhysicalLayer/PhysicalLayer.h"
 #include "protocols/AFSK/AFSK.h"
 #include "protocols/AX25/AX25.h"
+#include "protocols/AX25/AX25Receiver.h"
 #include "protocols/Hellschreiber/Hellschreiber.h"
 #include "protocols/Morse/Morse.h"
 #include "protocols/Pager/Pager.h"

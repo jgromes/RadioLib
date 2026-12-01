@@ -1149,6 +1149,7 @@ class PhysicalLayer {
     friend class HellClient;
     friend class SSTVClient;
     friend class AX25Client;
+    friend class AX25Receiver;
     friend class FSK4Client;
     friend class PagerClient;
     friend class BellClient;
