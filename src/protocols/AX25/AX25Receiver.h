@@ -29,9 +29,9 @@
 #endif
 
 /*!
-  \brief Typical peak deviation of 1200 Bd AFSK packet transmissions, used to estimate frequency offset.
+  \brief Typical peak deviation of 1200 Bd AFSK packet transmissions in Hz, used to estimate frequency offset.
 */
-#define RADIOLIB_AX25_RX_NOMINAL_DEVIATION                      (3000.0f)
+#define RADIOLIB_AX25_RX_NOMINAL_DEVIATION                      (3000)
 
 /*!
   \brief Maximum supported raw AX.25 frame length (10 addresses, control, PID, 256 bytes info, FCS).
@@ -97,11 +97,11 @@ class AFSKDemodulator {
 
     /*!
       \brief Get the fraction of samples that were 1 since the last call to resetDutyCycle().
-      For an FM signal centered in the radio's passband this is 0.5, any frequency offset
+      For an FM signal centered in the radio's passband this is 50 %, any frequency offset
       moves the zero crossings of the discriminator and changes the duty cycle.
-      \returns Duty cycle, 0 to 1.
+      \returns Duty cycle in units of 0.1 %, 0 to 1000 (500 when no samples were processed yet).
     */
-    float getDutyCycle() const;
+    uint16_t getDutyCycle() const;
 
 #if !RADIOLIB_GODMODE
   private:
@@ -217,7 +217,7 @@ class AX25Receiver {
       at 144 MHz that is just 14 ppm.
       \returns Estimated offset in Hz.
     */
-    float getFrequencyOffset() const;
+    int32_t getFrequencyOffset() const;
 
     /*!
       \brief Feed a single 1-bit sample. This is what the interrupt-driven path uses internally,
@@ -271,8 +271,9 @@ class AX25Receiver {
     uint8_t readyBuff[RADIOLIB_AX25_RX_MAX_FRAME_LEN];
     size_t readyLen = 0;
     bool readyAvailable = false;
-    float readyDutyCycle = 0.5f;
-    float lastDutyCycle = 0.5f;
+    // duty cycles in units of 0.1 %
+    uint16_t readyDutyCycle = 500;
+    uint16_t lastDutyCycle = 500;
 
     void processBit(uint8_t bit);
     void finishFrame();

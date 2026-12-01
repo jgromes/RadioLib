@@ -62,12 +62,12 @@ AX25Receiver receiver(&radio);
 
 // APRS frequency: 144.390 MHz in North America,
 // 144.800 MHz in Europe, check your local band plan
-const float frequency = 144.390;
+const uint32_t frequency = 144390000;
 
 // set to true to let the receiver correct
 // the module's crystal error automatically
 const bool autoTune = true;
-float correction = 0;
+int32_t correction = 0;
 
 void setup() {
   Serial.begin(115200);
@@ -78,7 +78,7 @@ void setup() {
   Serial.print(F("[SX1276] Initializing ... "));
   ConfigFSK_t config;
   config.frequency = frequency;
-  config.receiverBandwidth = 6.3;
+  config.receiverBandwidth = 6300;
   int state = radio.beginFSK(config);
   if(state == RADIOLIB_ERR_NONE) {
     Serial.println(F("success!"));
@@ -137,22 +137,22 @@ void loop() {
     Serial.println();
 
     // how far the transmitter is from where the module is tuned to
-    float offset = receiver.getFrequencyOffset();
+    int32_t offset = receiver.getFrequencyOffset();
     Serial.print(F("[AX.25] RSSI: "));
     Serial.print(radio.getRSSI());
     Serial.print(F(" dBm, frequency offset: "));
-    Serial.print(offset, 0);
+    Serial.print(offset);
     Serial.println(F(" Hz"));
 
     // the module's crystal is usually off by a few ppm, which at 144 MHz
     // can be a large part of the 3 kHz deviation; move half-way towards
     // the measured offset each time (each transmitter is a little off too)
-    if(autoTune && (fabs(offset) > 250)) {
-      correction += offset / 2.0;
-      radio.setFrequency(frequency + correction / 1000000.0);
+    if(autoTune && ((offset > 250) || (offset < -250))) {
+      correction += offset / 2;
+      radio.setFrequency(frequency + correction);
       receiver.begin(pin);
       Serial.print(F("[AX.25] Retuned by "));
-      Serial.print(correction, 0);
+      Serial.print(correction);
       Serial.println(F(" Hz"));
     }
   }

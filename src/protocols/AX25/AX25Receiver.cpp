@@ -1,7 +1,6 @@
 #include "AX25Receiver.h"
 
 #include <string.h>
-#include <math.h>
 
 #if defined(ESP_PLATFORM)
 #include "esp_attr.h"
@@ -68,8 +67,9 @@ int16_t AFSKDemodulator::begin(uint32_t sampleRate, uint16_t mark, uint16_t spac
   }
 
   this->windowLen = (uint8_t)samplesPerSymbol;
-  this->markStep = (uint32_t)(4294967296.0 * (double)mark / (double)sampleRate);
-  this->spaceStep = (uint32_t)(4294967296.0 * (double)space / (double)sampleRate);
+  // phase steps are fractions of a full turn, 2^32 = 360 degrees
+  this->markStep = (uint32_t)(((uint64_t)mark << 32) / sampleRate);
+  this->spaceStep = (uint32_t)(((uint64_t)space << 32) / sampleRate);
 
   // mean tracker time constant: about 8 symbols
   this->dcShift = 0;
@@ -78,7 +78,7 @@ int16_t AFSKDemodulator::begin(uint32_t sampleRate, uint16_t mark, uint16_t spac
   }
 
   // PLL advances by one full turn per symbol
-  this->pllStep = (uint32_t)(4294967296.0 / (double)samplesPerSymbol);
+  this->pllStep = (uint32_t)((1ULL << 32) / samplesPerSymbol);
 
   reset();
   return(RADIOLIB_ERR_NONE);
@@ -101,11 +101,19 @@ void AFSKDemodulator::resetDutyCycle() {
   this->dutyTotal = 0;
 }
 
-float AFSKDemodulator::getDutyCycle() const {
-  if(this->dutyTotal == 0) {
-    return(0.5f);
+uint16_t AFSKDemodulator::getDutyCycle() const {
+  uint32_t ones = this->dutyOnes;
+  uint32_t total = this->dutyTotal;
+  if(total == 0) {
+    return(500);
   }
-  return((float)this->dutyOnes / (float)this->dutyTotal);
+
+  // scale down so that the multiplication below can't overflow
+  while(total > 0x3FFFFFUL) {
+    ones >>= 1;
+    total >>= 1;
+  }
+  return((uint16_t)((ones*1000UL + total/2) / total));
 }
 
 int8_t AFSKDemodulator::process(uint8_t sample) {
@@ -229,7 +237,7 @@ int16_t AX25Receiver::begin(uint32_t pin, uint32_t sampleRate) {
 
   // the radio's bit synchronizer generates the data clock used for sampling,
   // so the "bit rate" is actually the sample rate
-  state = this->phyLayer->setBitRate((float)sampleRate / 1000.0f);
+  state = this->phyLayer->setBitRate(sampleRate);
   RADIOLIB_ASSERT(state);
 
   // no sync word matching, the PhysicalLayer direct mode buffer is not used at all
@@ -366,10 +374,27 @@ uint16_t AX25Receiver::fcs(const uint8_t* data, size_t len) {
   return(crc ^ 0xFFFF);
 }
 
-float AX25Receiver::getFrequencyOffset() const {
+int32_t AX25Receiver::getFrequencyOffset() const {
   // for a sinusoidal tone of deviation D and carrier offset f, the discriminator output is above zero
   // for a fraction of time d = 1 - acos(f/D)/pi, therefore f = -D*cos(pi*d)
-  return(-RADIOLIB_AX25_RX_NOMINAL_DEVIATION * cosf((float)M_PI * this->readyDutyCycle));
+  // pi*d in sine table steps (128 per pi), with 8 fractional bits: d [0.1 %] * 128 * 256 / 1000
+  uint32_t duty = this->readyDutyCycle;
+  if(duty > 1000) {
+    duty = 1000;
+  }
+  uint32_t pos = (duty*32768UL + 500) / 1000;
+  uint8_t idx = (uint8_t)(pos >> 8);
+  int32_t frac = (int32_t)(pos & 0xFF);
+
+  // linear interpolation between neighboring table entries; Q7 * Q8 = Q15
+  int32_t cos0 = RADIOLIB_AFSK_COS((uint32_t)idx << 24);
+  int32_t cos1 = RADIOLIB_AFSK_COS((uint32_t)(uint8_t)(idx + 1) << 24);
+  int32_t cosQ15 = cos0*(256 - frac) + cos1*frac;
+
+  // the table peaks at 127, not 128
+  int32_t num = -(int32_t)RADIOLIB_AX25_RX_NOMINAL_DEVIATION * cosQ15;
+  int32_t den = 127L*256L;
+  return((num >= 0) ? ((num + den/2) / den) : ((num - den/2) / den));
 }
 
 int16_t AX25Receiver::readRaw(uint8_t* data, size_t* len) {
