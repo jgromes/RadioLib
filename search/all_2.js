@@ -41,7 +41,7 @@ var searchData=
   ['codes_38',['Status Codes',['../group__status__codes.html',1,'']]],
   ['codingrate_39',['codingRate',['../struct_lo_ra_rate__t.html#ae382629257949329b2fcb01d565183df',1,'LoRaRate_t::codingRate'],['../struct_config_lo_ra__t.html#a1a16415bc92f5cabe53b516de9c3e81b',1,'ConfigLoRa_t::codingRate'],['../struct_config_l_r_f_h_s_s__t.html#a6f0a46ea2cf6bfee6ba4fe46a7e31ba6',1,'ConfigLRFHSS_t::codingRate'],['../struct_config_f_l_r_c__t.html#a0479e4259c687b1d51510e779e3fc9c3',1,'ConfigFLRC_t::codingRate']]],
   ['command_20array_40',['Position of commands in Module::spiConfig command array.',['../group__module__spi__command__pos.html',1,'']]],
-  ['commandpatch_41',['commandPatch',['../class_l_r2021.html#a2ee3c4d94913e0af53d2aa109137799a',1,'LR2021']]],
+  ['commandpatch_41',['commandPatch',['../class_l_r2021.html#a754efe8a2e9944c2e5449b865cc151d1',1,'LR2021']]],
   ['commands_20in_20module_3a_3aspiconfig_20command_20array_42',['Position of commands in Module::spiConfig command array.',['../group__module__spi__command__pos.html',1,'']]],
   ['configble_5ft_43',['ConfigBLE_t',['../struct_config_b_l_e__t.html',1,'']]],
   ['configbpsk_5ft_44',['ConfigBPSK_t',['../struct_config_b_p_s_k__t.html',1,'']]],

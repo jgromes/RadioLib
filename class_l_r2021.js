@@ -20,7 +20,7 @@ var class_l_r2021 =
     [ "clearFifoIrqFlags", "class_l_r2021.html#a2c1129b82960142fdc52d3333b659324", null ],
     [ "clearIrqFlags", "class_l_r2021.html#a21cee48cac6a64d518353aa2389f8074", null ],
     [ "clearTxBuffer", "class_l_r2021.html#accb8d61618b3063edd8d678600492a10", null ],
-    [ "commandPatch", "class_l_r2021.html#a2ee3c4d94913e0af53d2aa109137799a", null ],
+    [ "commandPatch", "class_l_r2021.html#a754efe8a2e9944c2e5449b865cc151d1", null ],
     [ "disableAddressFiltering", "class_l_r2021.html#a2f586b966393cd54bdd885ea70dd1709", null ],
     [ "enableRxFifoInterrupt", "class_l_r2021.html#a4c1663a640da3595b341e4259c2afcb0", null ],
     [ "explicitHeader", "class_l_r2021.html#a53cf216f8aee520a559b64cc03f61901", null ],
