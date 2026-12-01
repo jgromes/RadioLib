@@ -124,6 +124,8 @@ APRSClient	KEYWORD1
 # AX25
 AX25Frame	KEYWORD1
 AX25Client	KEYWORD1
+AX25Receiver	KEYWORD1
+AFSKDemodulator	KEYWORD1
 
 # BellModem
 BellModem_t	KEYWORD1
@@ -588,6 +590,13 @@ setSendSequence	KEYWORD2
 # AX25Client
 setCorrection	KEYWORD2
 setScrambler	KEYWORD2
+
+# AX25Receiver
+readFrame	KEYWORD2
+readRaw	KEYWORD2
+decodeFrame	KEYWORD2
+getFrequencyOffset	KEYWORD2
+getDutyCycle	KEYWORD2
 
 # BellClient
 write	KEYWORD2

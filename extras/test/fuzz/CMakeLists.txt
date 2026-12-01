@@ -20,6 +20,7 @@ file(GLOB_RECURSE TEST_SOURCES
   "tests/FuzzADSB.cpp"
   "tests/FuzzAX25.cpp"
   "tests/FuzzAPRS.cpp"
+  "tests/FuzzAX25Receiver.cpp"
 )
 
 # create the executable

@@ -56,5 +56,8 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
   extern int FuzzAPRS(const uint8_t* data, size_t size);
   FuzzAPRS(data, size);
 
+  extern int FuzzAX25Receiver(const uint8_t* data, size_t size);
+  FuzzAX25Receiver(data, size);
+
   return(0);
 }

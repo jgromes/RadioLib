@@ -21,7 +21,7 @@
   - PhysicalLayer protocols
     - RTTY (RTTYClient)
     - Morse Code (MorseClient)
-    - AX.25 (AX25Client)
+    - AX.25 (AX25Client, AX25Receiver)
     - SSTV (SSTVClient)
     - Hellschreiber (HellClient)
     - 4-FSK (FSK4Client)
