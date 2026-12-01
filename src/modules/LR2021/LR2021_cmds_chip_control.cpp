@@ -318,15 +318,29 @@ int16_t LR2021::setXoscCpTrim(uint8_t xta, uint8_t xtb, uint8_t startTime) {
   return(this->SPIcommand(RADIOLIB_LR2021_CMD_SET_XOSC_CP_TRIM, true, buff, sizeof(buff)));
 }
 
-int16_t LR2021::activatePram(void) {
-  uint8_t buff[] = { RADIOLIB_LR2021_CMD_NOP };
-  return(this->SPIcommand(RADIOLIB_LR2021_CMD_ACTIVATE_PRAM, true, buff, sizeof(buff)));
+int16_t LR2021::commandPatch(uint8_t cmd, uint8_t* args, size_t argsLen, uint8_t* read, size_t readLen) {
+  if(argsLen > RADIOLIB_LR2021_PRAM_MAX_ARGS) {
+    return(RADIOLIB_ERR_SPI_CMD_INVALID);
+  }
+  uint8_t req[1 + RADIOLIB_LR2021_PRAM_MAX_ARGS] = { cmd };
+  if(args != NULL && argsLen > 0) {
+    memcpy(&req[1], args, argsLen);
+  }
+  if(read != NULL && readLen > 0) {
+    return(this->SPIcommand(RADIOLIB_LR2021_CMD_ACTIVATE_PRAM, false, read, readLen, req, 1 + argsLen));
+  }
+  return(this->SPIcommand(RADIOLIB_LR2021_CMD_ACTIVATE_PRAM, true, req, 1 + argsLen));
 }
 
-int16_t LR2021::checkPramLoaded(bool* loaded) {
+int16_t LR2021::checkPatchLoaded() {
+  // while the datasheet specifies RADIOLIB_LR2021_PRAM_ADDR_LOADED as the address to use as PRAM loaded check,
+  // for custom PRAMs that might not be used, so check the first word of the RAM-mirrored PRAM section
   uint32_t val = 0;
-  int16_t state = this->readRegMem32(RADIOLIB_LR2021_PRAM_ADDR_LOADED, &val, 1);
-  if(loaded) { *loaded = (val == RADIOLIB_LR2021_PRAM_LOADED_MAGIC);  }
+  int16_t state = this->readRegMem32(RADIOLIB_LR2021_PRAM_BASE_RAM, &val, 1);
+  RADIOLIB_ASSERT(state);
+  if(val != RADIOLIB_LR2021_PRAM_LOADED_MAGIC) {
+    return(RADIOLIB_ERR_PATCH_NOT_LOADED);
+  }
   return(state);
 }
 
@@ -460,6 +474,38 @@ int16_t LR2021::enableRxFifoInterrupt(uint16_t level) {
 
   // route the interrupt source to the DIO pin
   state = this->setDioIrqConfig(this->irqDioNum, RADIOLIB_LR2021_IRQ_RX_FIFO);
+  return(state);
+}
+
+int16_t LR2021::uploadPatch(const uint32_t* patch, size_t len, bool nonvolatile) {
+  // set to standby RC mode
+  int16_t state = standby(RADIOLIB_LR2021_STANDBY_RC);
+  RADIOLIB_ASSERT(state);
+
+  // upload the patch
+  uint32_t bin = 0;
+  for(uint32_t i = 0; i < len; i++) {
+    if(nonvolatile) {
+      uint32_t* ptr = const_cast<uint32_t*>(patch) + i;
+      bin = RADIOLIB_NONVOLATILE_READ_DWORD(ptr);
+    } else {
+      bin = patch[i];
+    }
+    state = this->writeRegMem32(RADIOLIB_LR2021_PRAM_BASE + i*sizeof(uint32_t), &bin, 1);
+    RADIOLIB_ASSERT(state);
+  }
+
+  // activate the patch (command 0 with no args)
+  state = this->commandPatch(0);
+  RADIOLIB_ASSERT(state);
+
+  // check if it was activated
+  state = checkPatchLoaded();
+  if(state == RADIOLIB_ERR_PATCH_NOT_LOADED) {
+    RADIOLIB_DEBUG_BASIC_PRINTLN("Failed to activate patch after loading");
+    return(RADIOLIB_ERR_PATCH_NOT_LOADED);
+  }
+
   return(state);
 }
 

@@ -38,11 +38,13 @@
 #define RADIOLIB_LR2021_REG_POST_VBAT_CLEAR                     (0xF40500)  // write 0 to bits 9:8 after reading VBAT (Semtech workaround)
 
 // RAM addresses and magic values
+#define RADIOLIB_LR2021_PRAM_BASE_RAM                           (0x101000)
 #define RADIOLIB_LR2021_PRAM_BASE                               (0x801000)
 #define RADIOLIB_LR2021_PRAM_ADDR_LOADED                        (0x800FF8)
 #define RADIOLIB_LR2021_PRAM_LOADED_MAGIC                       (0x600DB002)
 #define RADIOLIB_LR2021_PRAM_ADDR_VERSION                       (0x800FFC)
 #define RADIOLIB_LR2021_SRAM_BASE                               (0x802000)
+#define RADIOLIB_LR2021_PRAM_MAX_ARGS                           (64) // not a real limit, but we need something reasonable
 
 // FIFO base addresses
 #define RADIOLIB_LR2021_RX_FIFO_BASE_ADDR                       (0x00804400)

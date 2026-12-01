@@ -667,6 +667,17 @@
 */
 #define RADIOLIB_ERR_INVALID_SIDE_DETECT                        (-1301)
 
+/*!
+  \brief Patch RAM has not been loaded yet.
+*/
+#define RADIOLIB_ERR_PATCH_NOT_LOADED                           (-1302)
+
+/*!
+  \brief Attempted to load a new patch RAM version while one is already executing.
+  Doing this would cause the chip to hang.
+*/
+#define RADIOLIB_ERR_PATCH_COLLISION                            (-1303)
+
 // ADS-B-specific status codes
 /*!
   \brief The message type is invalid for this operation.
