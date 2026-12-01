@@ -970,7 +970,7 @@ class LR2021: public LRxxxx {
       \param readLen Length of the reply to read out.
       \returns \ref status_codes or PRAM return code.
     */
-    int16_t commandPatch(uint8_t cmd, uint8_t* args = NULL, size_t argsLen = 0, uint8_t* read = NULL, size_t readLen = 0);
+    int16_t commandPatch(uint8_t cmd, const uint8_t* args = NULL, size_t argsLen = 0, uint8_t* read = NULL, size_t readLen = 0);
 
     /*!
       \brief Check whether the PRAM binary blob is loaded.
