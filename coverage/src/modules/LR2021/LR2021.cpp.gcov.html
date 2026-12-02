@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Date:</td>
-            <td class="headerValue">2026-12-01 22:05:02</td>
+            <td class="headerValue">2026-12-02 21:37:35</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntry">35</td>
@@ -272,7 +272,7 @@
 <a name="210"><span class="lineNum">     210 </span><span class="lineNoCov">          0 :       return(RADIOLIB_ERR_PACKET_TOO_LONG);</span></a>
 <a name="211"><span class="lineNum">     211 </span>            :     }  </a>
 <a name="212"><span class="lineNum">     212 </span>            :   } </a>
-<a name="213"><span class="lineNum">     213 </span><span class="lineNoCov">          0 :   if(len &gt; RADIOLIB_LR2021_MAX_PACKET_LENGTH) {</span></a>
+<a name="213"><span class="lineNum">     213 </span><span class="lineNoCov">          0 :   if(len &gt; RADIOLIB_LR2021_FIFO_MAX_SIZE) {</span></a>
 <a name="214"><span class="lineNum">     214 </span><span class="lineNoCov">          0 :     return(RADIOLIB_ERR_PACKET_TOO_LONG);</span></a>
 <a name="215"><span class="lineNum">     215 </span>            :   }</a>
 <a name="216"><span class="lineNum">     216 </span>            : </a>
@@ -1110,7 +1110,7 @@
 <a name="1048"><span class="lineNum">    1048 </span>            :   </a>
 <a name="1049"><span class="lineNum">    1049 </span><span class="lineCov">          2 :     case(RADIOLIB_RADIO_MODE_TX): {</span></a>
 <a name="1050"><span class="lineNum">    1050 </span>            :       // check packet length</a>
-<a name="1051"><span class="lineNum">    1051 </span><span class="lineCov">          2 :       if(cfg-&gt;transmit.len &gt; RADIOLIB_LR2021_MAX_PACKET_LENGTH) {</span></a>
+<a name="1051"><span class="lineNum">    1051 </span><span class="lineCov">          2 :       if(cfg-&gt;transmit.len &gt; RADIOLIB_LR2021_FIFO_MAX_SIZE) {</span></a>
 <a name="1052"><span class="lineNum">    1052 </span><span class="lineCov">          2 :         return(RADIOLIB_ERR_PACKET_TOO_LONG);</span></a>
 <a name="1053"><span class="lineNum">    1053 </span>            :       }</a>
 <a name="1054"><span class="lineNum">    1054 </span>            : </a>
@@ -1179,7 +1179,7 @@
 <a name="1117"><span class="lineNum">    1117 </span><span class="lineCov">          2 :   if(data == NULL) {</span></a>
 <a name="1118"><span class="lineNum">    1118 </span><span class="lineNoCov">          0 :     return(RADIOLIB_ERR_NULL_POINTER);</span></a>
 <a name="1119"><span class="lineNum">    1119 </span>            :   }</a>
-<a name="1120"><span class="lineNum">    1120 </span><span class="lineCov">          2 :   if(len &gt; RADIOLIB_LR2021_MAX_PACKET_LENGTH) {</span></a>
+<a name="1120"><span class="lineNum">    1120 </span><span class="lineCov">          2 :   if(len &gt; RADIOLIB_LR2021_FIFO_MAX_SIZE) {</span></a>
 <a name="1121"><span class="lineNum">    1121 </span><span class="lineNoCov">          0 :     return(RADIOLIB_ERR_PACKET_TOO_LONG);</span></a>
 <a name="1122"><span class="lineNum">    1122 </span>            :   }</a>
 <a name="1123"><span class="lineNum">    1123 </span>            : </a>
