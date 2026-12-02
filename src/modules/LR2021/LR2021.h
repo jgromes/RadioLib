@@ -11,6 +11,7 @@
 #include "../LR11x0/LR_common.h"
 #include "LR2021_commands.h"
 #include "LR2021_types.h"
+#include "LR2021_registers.h"
 
 // LR2021 physical layer properties
 #define RADIOLIB_LR2021_FREQUENCY_STEP_SIZE                     1.0

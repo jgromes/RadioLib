@@ -49,6 +49,7 @@
 // FIFO base addresses
 #define RADIOLIB_LR2021_RX_FIFO_BASE_ADDR                       (0x00804400)
 #define RADIOLIB_LR2021_TX_FIFO_BASE_ADDR                       (0x00804000)
+#define RADIOLIB_LR2021_FIFO_MAX_SIZE                           (1024)
 
 #endif
 

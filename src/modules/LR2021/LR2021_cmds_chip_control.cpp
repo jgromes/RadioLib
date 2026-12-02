@@ -421,12 +421,12 @@ int16_t LR2021::setFifoSize(bool rx, size_t size) {
   // and seem to suggest different size limits
   uint32_t fifo_size;
   if(rx) {
-    if((size < 24) || (size > 1024)) {
+    if((size < 24) || (size > RADIOLIB_LR2021_FIFO_MAX_SIZE)) {
       return(RADIOLIB_ERR_PACKET_TOO_LONG);
     }
     fifo_size = size - 24; 
   } else {
-    if((size < 4) || (size > 1024)) {
+    if((size < 4) || (size > RADIOLIB_LR2021_FIFO_MAX_SIZE)) {
       return(RADIOLIB_ERR_PACKET_TOO_LONG);
     }
     fifo_size = size - 4; 
