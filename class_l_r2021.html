@@ -232,10 +232,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a99bda2205aacb19befd05f5bdd021a65"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets time-bandwidth product of Gaussian filter applied for shaping. Allowed values are RADIOLIB_SHAPING_0_3, RADIOLIB_SHAPING_0_5, RADIOLIB_SHAPING_0_7 or RADIOLIB_SHAPING_1_0. Set to RADIOLIB_SHAPING_NONE to disable data shaping.  <br /></td></tr>
 <tr class="memitem:a6a65db5e1dbe5f3ff72021e4acad6c40" id="r_a6a65db5e1dbe5f3ff72021e4acad6c40"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6a65db5e1dbe5f3ff72021e4acad6c40">setEncoding</a> (uint8_t encoding) override</td></tr>
 <tr class="memdesc:a6a65db5e1dbe5f3ff72021e4acad6c40"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets transmission encoding. Available in GFSK mode only. Serves only as alias for <a class="el" href="class_physical_layer.html" title="Provides common interface for protocols that run on LoRa/FSK modules, such as RTTY or LoRaWAN....">PhysicalLayer</a> compatibility.  <br /></td></tr>
-<tr class="memitem:a934a871e6f92b290541fe975f6f32bae" id="r_a934a871e6f92b290541fe975f6f32bae"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a934a871e6f92b290541fe975f6f32bae">fixedPacketLengthMode</a> (uint8_t len=RADIOLIB_LR2021_MAX_PACKET_LENGTH)</td></tr>
-<tr class="memdesc:a934a871e6f92b290541fe975f6f32bae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set modem in fixed packet length mode. Available in GFSK mode only.  <br /></td></tr>
-<tr class="memitem:a68728e2b6347b49bae942a9360f40988" id="r_a68728e2b6347b49bae942a9360f40988"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a68728e2b6347b49bae942a9360f40988">variablePacketLengthMode</a> (uint8_t maxLen=RADIOLIB_LR2021_MAX_PACKET_LENGTH)</td></tr>
-<tr class="memdesc:a68728e2b6347b49bae942a9360f40988"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set modem in variable packet length mode. Available in GFSK mode only.  <br /></td></tr>
+<tr class="memitem:ace179d9f17a328b9856eb2337acf912f" id="r_ace179d9f17a328b9856eb2337acf912f"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ace179d9f17a328b9856eb2337acf912f">fixedPacketLengthMode</a> (uint16_t len=RADIOLIB_LR2021_MAX_PACKET_LENGTH)</td></tr>
+<tr class="memdesc:ace179d9f17a328b9856eb2337acf912f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set modem in fixed packet length mode. Available in GFSK mode only.  <br /></td></tr>
+<tr class="memitem:a6ae9af1dfd45769d782417145d4f33e5" id="r_a6ae9af1dfd45769d782417145d4f33e5"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6ae9af1dfd45769d782417145d4f33e5">variablePacketLengthMode</a> (uint16_t maxLen=RADIOLIB_LR2021_MAX_PACKET_LENGTH)</td></tr>
+<tr class="memdesc:a6ae9af1dfd45769d782417145d4f33e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set modem in variable packet length mode. Available in GFSK mode only.  <br /></td></tr>
 <tr class="memitem:a7d641cb6dc009ab1999fe4e68e2aea97" id="r_a7d641cb6dc009ab1999fe4e68e2aea97"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7d641cb6dc009ab1999fe4e68e2aea97">setWhitening</a> (bool enabled, uint16_t initial=0x01FF)</td></tr>
 <tr class="memdesc:a7d641cb6dc009ab1999fe4e68e2aea97"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets GFSK whitening parameters.  <br /></td></tr>
 <tr class="memitem:a2271630945521d4a1eaa3a29dcffac1b" id="r_a2271630945521d4a1eaa3a29dcffac1b"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2271630945521d4a1eaa3a29dcffac1b">checkDataRate</a> (<a class="el" href="union_data_rate__t.html">DataRate_t</a> dr, ModemType_t modem=RADIOLIB_MODEM_NONE) override</td></tr>
@@ -952,8 +952,8 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="a934a871e6f92b290541fe975f6f32bae" name="a934a871e6f92b290541fe975f6f32bae"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a934a871e6f92b290541fe975f6f32bae">&#9670;&#160;</a></span>fixedPacketLengthMode()</h2>
+<a id="ace179d9f17a328b9856eb2337acf912f" name="ace179d9f17a328b9856eb2337acf912f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace179d9f17a328b9856eb2337acf912f">&#9670;&#160;</a></span>fixedPacketLengthMode()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -961,7 +961,7 @@ Additional Inherited Members</h2></td></tr>
         <tr>
           <td class="memname">int16_t LR2021::fixedPacketLengthMode </td>
           <td>(</td>
-          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span><span class="paramdefsep"> = </span><span class="paramdefval">RADIOLIB_LR2021_MAX_PACKET_LENGTH</span></td><td>)</td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span><span class="paramdefsep"> = </span><span class="paramdefval">RADIOLIB_LR2021_MAX_PACKET_LENGTH</span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -4106,8 +4106,8 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="a68728e2b6347b49bae942a9360f40988" name="a68728e2b6347b49bae942a9360f40988"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a68728e2b6347b49bae942a9360f40988">&#9670;&#160;</a></span>variablePacketLengthMode()</h2>
+<a id="a6ae9af1dfd45769d782417145d4f33e5" name="a6ae9af1dfd45769d782417145d4f33e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ae9af1dfd45769d782417145d4f33e5">&#9670;&#160;</a></span>variablePacketLengthMode()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -4115,7 +4115,7 @@ Additional Inherited Members</h2></td></tr>
         <tr>
           <td class="memname">int16_t LR2021::variablePacketLengthMode </td>
           <td>(</td>
-          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>maxLen</em></span><span class="paramdefsep"> = </span><span class="paramdefval">RADIOLIB_LR2021_MAX_PACKET_LENGTH</span></td><td>)</td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>maxLen</em></span><span class="paramdefsep"> = </span><span class="paramdefval">RADIOLIB_LR2021_MAX_PACKET_LENGTH</span></td><td>)</td>
           <td></td>
         </tr>
       </table>
