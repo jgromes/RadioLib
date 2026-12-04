@@ -858,11 +858,11 @@ int16_t LR2021::setEncoding(uint8_t encoding) {
   return(state);
 }
 
-int16_t LR2021::fixedPacketLengthMode(uint8_t len) {
+int16_t LR2021::fixedPacketLengthMode(uint16_t len) {
   return(setPacketMode(RADIOLIB_LR2021_GFSK_OOK_PACKET_FORMAT_FIXED, len));
 }
 
-int16_t LR2021::variablePacketLengthMode(uint8_t maxLen) {
+int16_t LR2021::variablePacketLengthMode(uint16_t maxLen) {
   return(setPacketMode(RADIOLIB_LR2021_GFSK_OOK_PACKET_FORMAT_VARIABLE_8BIT, maxLen));
 }
 
@@ -959,7 +959,7 @@ int16_t LR2021::setRxBoostedGainMode(uint8_t level) {
   return(this->setRxPath(this->highFreq ? RADIOLIB_LR2021_RX_PATH_HF : RADIOLIB_LR2021_RX_PATH_LF, this->highFreq ? this->gainModeHf : this->gainModeLf));
 }
 
-int16_t LR2021::setPacketMode(uint8_t mode, uint8_t len) {
+int16_t LR2021::setPacketMode(uint8_t mode, uint16_t len) {
   // check active modem
   uint8_t type = RADIOLIB_LR2021_PACKET_TYPE_NONE;
   int16_t state = getPacketType(&type);
