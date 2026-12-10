@@ -12,6 +12,7 @@
 #define RADIOLIB_LR11X0_REG_GFSK_FIX1                           (0x00F20344)
 #define RADIOLIB_LR11X0_REG_GFSK_FIX2                           (0x00F20348)
 #define RADIOLIB_LR11X0_REG_GFSK_FIX3                           (0x00F20244)
+#define RADIOLIB_LR11X0_REG_FREQ_ERR                            (0x00F20484)
 
 // LR11X0 SPI register variables
 

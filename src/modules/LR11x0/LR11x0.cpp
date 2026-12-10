@@ -1140,6 +1140,28 @@ float LR11x0::getSNR() {
   return(val);
 }
 
+int32_t LR11x0::getFrequencyError() {
+  uint32_t raw = 0;
+  int16_t state = this->readRegMem32(RADIOLIB_LR11X0_REG_FREQ_ERR, &raw, 1);
+  if(state != RADIOLIB_ERR_NONE) {
+    return(0);
+  }
+  raw &= 0x0FFFFF;
+
+  // check the first bit
+  int32_t error;
+  if (raw & 0x80000) {
+    // frequency error is negative
+    raw |= (uint32_t) 0xFFF00000;
+    raw = ~raw + 1;
+    error = raw * this->bandwidthHz * (155.0f / -160000000.0f);
+  } else {
+    error = raw * this->bandwidthHz * (155.0f / 160000000.0f);
+  }
+
+  return(error);
+}
+
 float LR11x0::getVoltage() {
   float val;
   int16_t state = getVbat(&val);

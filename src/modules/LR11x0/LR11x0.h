@@ -487,6 +487,12 @@ class LR11x0: public LRxxxx {
       \returns SNR of the last received packet in dB.
     */
     float getSNR() override;
+    
+    /*!
+      \brief Gets frequency error of the latest received packet.
+      \returns Frequency error in Hz.
+    */
+    int32_t getFrequencyError();
 
     /*!
       \brief Read the supply voltage on the Vbat pin.
