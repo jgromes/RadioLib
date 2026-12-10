@@ -1,5 +1,6 @@
 var NAVTREEINDEX8 =
 {
+"struct_multicast_group__t.html#a5ca056ea4106e4223eb6a0137d6e5192":[3,0,64,0],
 "struct_multicast_group__t.html#a8e79fa4c7a4db734f1da3082313b229c":[3,0,64,5],
 "struct_multicast_group__t.html#a9f76eeb0e6e95777ff2f5f87c23a7e01":[3,0,64,8],
 "struct_multicast_group__t.html#ac54ad19d624a8e91e2c3b6eb18146d0c":[3,0,64,4],

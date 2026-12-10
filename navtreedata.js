@@ -56,13 +56,13 @@ var NAVTREEINDEX =
 [
 "_a_d_s_b_8h_source.html",
 "class_l_l_c_c68.html#afb9817ac3f8470dc2a5ac5a73b501392",
-"class_l_rxxxx.html",
-"class_r_f69.html",
-"class_s_x126x.html#a423c69b84a17ee7ff5bbc0effc03733b",
-"class_s_x128x.html",
-"functions_type.html",
-"lr1120__transceiver__0202_8h.html#a41b3993acc55d29c9be76a82718c2ba4",
-"struct_multicast_group__t.html#a8e79fa4c7a4db734f1da3082313b229c"
+"class_l_r2021.html#afffb84c840f9dcc6f472b6de8647b0a5",
+"class_pi_hal.html#afb13f79080b95925ea61576696abaa63",
+"class_s_x126x.html#a420c23bb1861646e29f44c0f4c646ee8",
+"class_s_x1282.html#ae90b7dcd7167c4cbe20e33ced04e4232",
+"functions_t.html",
+"lr1120__transceiver__0202_8h.html",
+"struct_multicast_group__t.html#a5ca056ea4106e4223eb6a0137d6e5192"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

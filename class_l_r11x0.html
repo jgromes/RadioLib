@@ -227,6 +227,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a34bf9148cd5c0f31de8daec226a6c0dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets RSSI (Received Signal Strength Indicator).  <br /></td></tr>
 <tr class="memitem:a004782e6e5c6ad213c3b0c677bb8642d" id="r_a004782e6e5c6ad213c3b0c677bb8642d"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a004782e6e5c6ad213c3b0c677bb8642d">getSNR</a> () override</td></tr>
 <tr class="memdesc:a004782e6e5c6ad213c3b0c677bb8642d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets SNR (Signal to Noise Ratio) of the last received packet. Only available for LoRa modem.  <br /></td></tr>
+<tr class="memitem:a79678797f4bc5961fe3fc066b319155a" id="r_a79678797f4bc5961fe3fc066b319155a"><td class="memItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a79678797f4bc5961fe3fc066b319155a">getFrequencyError</a> ()</td></tr>
+<tr class="memdesc:a79678797f4bc5961fe3fc066b319155a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets frequency error of the latest received packet.  <br /></td></tr>
 <tr class="memitem:af9da260368be7c609a853164583aff6e" id="r_af9da260368be7c609a853164583aff6e"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af9da260368be7c609a853164583aff6e">getVoltage</a> ()</td></tr>
 <tr class="memdesc:af9da260368be7c609a853164583aff6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read the supply voltage on the Vbat pin.  <br /></td></tr>
 <tr class="memitem:a85668bd2867956868422eaad0c8dbd26" id="r_a85668bd2867956868422eaad0c8dbd26"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a85668bd2867956868422eaad0c8dbd26">getTemperature</a> ()</td></tr>
@@ -955,6 +957,26 @@ Additional Inherited Members</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="group__status__codes.html">Status Codes</a> </dd></dl>
 
 <p>Reimplemented from <a class="el" href="class_physical_layer.html#a63979795a7b53557560bb95b65480906">PhysicalLayer</a>.</p>
+
+</div>
+</div>
+<a id="a79678797f4bc5961fe3fc066b319155a" name="a79678797f4bc5961fe3fc066b319155a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79678797f4bc5961fe3fc066b319155a">&#9670;&#160;</a></span>getFrequencyError()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t LR11x0::getFrequencyError </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Gets frequency error of the latest received packet. </p>
+<dl class="section return"><dt>Returns</dt><dd>Frequency error in Hz. </dd></dl>
 
 </div>
 </div>
