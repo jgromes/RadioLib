@@ -882,12 +882,13 @@ int16_t SX128x::setBitRate(uint32_t br) {
       case(RADIOLIB_UNIT_KILO(650)):
         this->bitRate = RADIOLIB_SX128X_FLRC_BR_0_650_BW_0_6;
         break;
-      case(RADIOLIB_UNIT_KILO(1000)):
-        this->bitRate = RADIOLIB_SX128X_FLRC_BR_1_000_BW_1_2;
+      case(RADIOLIB_UNIT_KILO(1040)):
+        this->bitRate = RADIOLIB_SX128X_FLRC_BR_1_040_BW_1_2;
         break;
       case(RADIOLIB_UNIT_KILO(1300)):
         this->bitRate = RADIOLIB_SX128X_FLRC_BR_1_300_BW_1_2;
         break;
+      //! \todo[SX128x] Confirm whether FLRC BW 2.4 MHz is real or not
       default:
         return(RADIOLIB_ERR_INVALID_BIT_RATE);
     }
@@ -929,6 +930,40 @@ int16_t SX128x::setFrequencyDeviation(uint32_t freqDev) {
   this->frequencyDev = newFreqDev;
   this->modIndex = modInd;
   return(setModulationParams(this->bitRate, this->modIndex, this->shaping));
+}
+
+int16_t SX128x::setRxBandwidth(uint32_t rxBw) {
+  // check active modem
+  uint8_t modem = getPacketType();
+
+  // GFSK/BLE
+  if((modem == RADIOLIB_SX128X_PACKET_TYPE_GFSK) || (modem == RADIOLIB_SX128X_PACKET_TYPE_BLE)) {
+    // the raw config value can be constructed:
+    // * bits 7 - 5 are bit rate    (000: 2.0 Mbps ... 111: 0.125 Mbps)
+    // * bits 1 - 0 are bandwidth   ( 00: 2.4 MHz  ...  11: 0.3 MHz)
+    // * bits 4 - 2 are BW/BR ratio (001: 1.2      ... 100: 3.0)
+
+    // check this is one of the supported values
+    uint32_t val = RADIOLIB_UNIT_KILO(2400);
+    uint8_t bw_raw = 0;
+    while(val != rxBw) {
+      if(val == RADIOLIB_UNIT_KILO(300)) {
+        return(RADIOLIB_ERR_INVALID_RX_BANDWIDTH);
+      }
+      val >>= 1;
+      bw_raw++;
+    }
+
+    // get the bit rate bits
+    uint8_t br_code = this->bitRate >> 5;
+    uint8_t ratio = br_code + (br_code == 7) - 2 * bw_raw;
+
+    // update modulation parameters
+    this->bitRate = (this->bitRate & 0xE0) | ((ratio + 1) << 2) | bw_raw;
+    return(setModulationParams(this->bitRate, this->modIndex, this->shaping));
+  }
+
+  return(RADIOLIB_ERR_WRONG_MODEM);
 }
 
 int16_t SX128x::setDataShaping(uint8_t sh) {

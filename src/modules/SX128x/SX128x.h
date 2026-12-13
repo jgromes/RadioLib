@@ -207,6 +207,18 @@
 #define RADIOLIB_SX128X_BLE_GFSK_BR_0_250_BW_0_6                0xCE        //  7     0                                            0.25 Mbps  0.6 MHz
 #define RADIOLIB_SX128X_BLE_GFSK_BR_0_250_BW_0_3                0xC7        //  7     0                                            0.25 Mbps  0.3 MHz
 #define RADIOLIB_SX128X_BLE_GFSK_BR_0_125_BW_0_3                0xEF        //  7     0                                            0.125 Mbps 0.3 MHz
+#define RADIOLIB_SX128X_BLE_GFSK_BR_2_000                       0x00        //  7     5   raw GFSK/BLE bit rate bits: 2.0 Mbps
+#define RADIOLIB_SX128X_BLE_GFSK_BR_1_600                       0x20        //  7     5                               1.6 Mbps
+#define RADIOLIB_SX128X_BLE_GFSK_BR_1_000                       0x40        //  7     5                               1.0 Mbps
+#define RADIOLIB_SX128X_BLE_GFSK_BR_0_800                       0x60        //  7     5                               0.8 Mbps
+#define RADIOLIB_SX128X_BLE_GFSK_BR_0_500                       0x80        //  7     5                               0.5 Mbps
+#define RADIOLIB_SX128X_BLE_GFSK_BR_0_400                       0xA0        //  7     5                               0.4 Mbps
+#define RADIOLIB_SX128X_BLE_GFSK_BR_0_250                       0xC0        //  7     5                               0.25 Mbps
+#define RADIOLIB_SX128X_BLE_GFSK_BR_0_125                       0xE0        //  7     5                               0.125 Mbps
+#define RADIOLIB_SX128X_BLE_GFSK_BW_2_4                         0x00        //  1     0   raw GFSK/BLE bandwidth bits: 2.4 MHz
+#define RADIOLIB_SX128X_BLE_GFSK_BW_1_2                         0x01        //  1     0                                1.2 MHz
+#define RADIOLIB_SX128X_BLE_GFSK_BW_0_6                         0x02        //  1     0                                0.6 MHz
+#define RADIOLIB_SX128X_BLE_GFSK_BW_0_3                         0x03        //  1     0                                0.3 MHz
 #define RADIOLIB_SX128X_BLE_GFSK_MOD_IND_0_35                   0x00        //  7     0   GFSK/BLE modulation index: 0.35
 #define RADIOLIB_SX128X_BLE_GFSK_MOD_IND_0_50                   0x01        //  7     0                              0.50
 #define RADIOLIB_SX128X_BLE_GFSK_MOD_IND_0_75                   0x02        //  7     0                              0.75
@@ -227,11 +239,17 @@
 #define RADIOLIB_SX128X_BLE_GFSK_BT_1_0                         0x10        //  7     0                                    1.0
 #define RADIOLIB_SX128X_BLE_GFSK_BT_0_5                         0x20        //  7     0                                    0.5
 #define RADIOLIB_SX128X_FLRC_BR_1_300_BW_1_2                    0x45        //  7     0   FLRC bit rate and bandwidth setting: 1.3 Mbps   1.2 MHz
-#define RADIOLIB_SX128X_FLRC_BR_1_000_BW_1_2                    0x69        //  7     0                                        1.04 Mbps  1.2 MHz
+#define RADIOLIB_SX128X_FLRC_BR_1_040_BW_1_2                    0x69        //  7     0                                        1.04 Mbps  1.2 MHz
 #define RADIOLIB_SX128X_FLRC_BR_0_650_BW_0_6                    0x86        //  7     0                                        0.65 Mbps  0.6 MHz
 #define RADIOLIB_SX128X_FLRC_BR_0_520_BW_0_6                    0xAA        //  7     0                                        0.52 Mbps  0.6 MHz
 #define RADIOLIB_SX128X_FLRC_BR_0_325_BW_0_3                    0xC7        //  7     0                                        0.325 Mbps 0.3 MHz
 #define RADIOLIB_SX128X_FLRC_BR_0_260_BW_0_3                    0xEB        //  7     0                                        0.260 Mbps 0.3 MHz
+#define RADIOLIB_SX128X_FLRC_BR_LOWER                           0x08        //  4     2   FLRC bit rate value: lower
+#define RADIOLIB_SX128X_FLRC_BR_HIGHER                          0x04        //  4     2                        higher
+#define RADIOLIB_SX128X_FLRC_BW_2_400                           0x00        //  1     0   raw FLRC bandwidth bits: 2.4 MHz
+#define RADIOLIB_SX128X_FLRC_BW_1_200                           0x01        //  1     0                            1.2 MHz
+#define RADIOLIB_SX128X_FLRC_BW_0_600                           0x10        //  1     0                            0.6 MHz
+#define RADIOLIB_SX128X_FLRC_BW_0_300                           0x11        //  1     0                            0.3 MHz
 #define RADIOLIB_SX128X_FLRC_CR_1_2                             0x00        //  7     0   FLRC coding rate: 1/2
 #define RADIOLIB_SX128X_FLRC_CR_3_4                             0x02        //  7     0                     3/4
 #define RADIOLIB_SX128X_FLRC_CR_1_0                             0x04        //  7     0                     1/1
@@ -700,6 +718,18 @@ class SX128x: public PhysicalLayer {
       \returns \ref status_codes
     */
     int16_t setSyncWord(uint8_t syncWord, uint8_t controlBits = 0x44);
+
+    /*!
+      \brief Sets the FSK receiver bandwidth.
+      \param rxBw Receiver bandwidth to be set (in Hz). Supported values are 2.4 MHz, 1.2 MHz, 
+      0.6 MHz and 0.3 MHz for GFSK/BLE modems. For FLRC, bandwidth is configured via bit rate.
+      NOTE: On SX128x, only certain combinations of bit rate and bandwidth are supported
+      (specifically those with bandwidth / bit rate ratio of 1.2 to 3.0 for the GFSK modem).
+      Bit rate (configured via setBitRate) is considered to be the driving parameter,
+      and is used to calculate valid bandwidth range. Therefore, it must be configuerd first!
+      \returns \ref status_codes
+    */
+    int16_t setRxBandwidth(uint32_t rxBw) override;
 
     /*!
       \brief Sets CRC configuration.
