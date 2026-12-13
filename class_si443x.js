@@ -4,7 +4,7 @@ var class_si443x =
     [ "begin", "class_si443x.html#abe95dc71478e90c5fdf3473a84f89149", null ],
     [ "clearIrqFlags", "class_si443x.html#a1cf4a145680562c66474267cbcf5c630", null ],
     [ "finishReceive", "class_si443x.html#a63e632595e968202190396e92cb70897", null ],
-    [ "fixedPacketLengthMode", "class_si443x.html#ad2b3a961a99d9e8f3a7ead6e8b69e858", null ],
+    [ "fixedPacketLengthMode", "class_si443x.html#ab84e407b9f913d517a9525372a53c274", null ],
     [ "getChipVersion", "class_si443x.html#a55252bda74e8c67636a8c1fa0e9f58d3", null ],
     [ "getIrqFlags", "class_si443x.html#adaf6256b4de1607da2122c23c528de3a", null ],
     [ "getPacketLength", "class_si443x.html#a2d944669dc69ccd47f9e6c360f2ffd10", null ],
@@ -17,12 +17,13 @@ var class_si443x =
     [ "reset", "class_si443x.html#ae782ee06e2c463c24f22f5d4c3dd8d97", null ],
     [ "setBitRate", "class_si443x.html#a8c8b65dd06a07efe7bb8043be8d6e132", null ],
     [ "setCRC", "class_si443x.html#acfed9533c8830ecf1253fab3625ca6d2", null ],
+    [ "setCRC", "class_si443x.html#a88ff7255f927a4791069ea09d64122ea", null ],
     [ "setDataShaping", "class_si443x.html#ade08c79074c7e4414d34eefa25cee168", null ],
     [ "setDirectAction", "class_si443x.html#a48a59ff1ddc7c8ec820328174955de43", null ],
     [ "setEncoding", "class_si443x.html#a1382fc3b68f447e381613e6670747128", null ],
     [ "setFrequencyDeviation", "class_si443x.html#a8cfe8e70f1d675bf9ad8617769e05030", null ],
     [ "setPreambleLength", "class_si443x.html#a465deeab204ea10837ac77bffc149094", null ],
-    [ "setRxBandwidth", "class_si443x.html#ab8d517e3f768207dd87a925e3a2b5e1e", null ],
+    [ "setRxBandwidth", "class_si443x.html#a6a540978a8fa96ab9d47ad8adbd9a7cd", null ],
     [ "setSyncWord", "class_si443x.html#af257fb09afaa6162e1506cfe87b219b3", null ],
     [ "sleep", "class_si443x.html#ab0cc51d6b4264acf8e3e49a3a490dee9", null ],
     [ "standby", "class_si443x.html#ac45d2776df3ff338db154ead143fb7b8", null ],
@@ -34,5 +35,5 @@ var class_si443x =
     [ "transmit", "class_si443x.html#a492b2d057dd803c3884fa1adc8e22534", null ],
     [ "transmit", "class_si443x.html#a379fb39c9ab79aa67601c84736b1fec4", null ],
     [ "transmitDirect", "class_si443x.html#a5a86a2032c4b876c1c8e4a7cf4730c99", null ],
-    [ "variablePacketLengthMode", "class_si443x.html#abcca8ab4a1229efb5e7c6b09e564a48a", null ]
+    [ "variablePacketLengthMode", "class_si443x.html#a7b15697a058b94adb1924107970680fa", null ]
 ];

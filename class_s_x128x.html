@@ -201,8 +201,10 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>clearDio1Action</b> (
 <tr class="memdesc:a6eef935cc2170908aae1ec356d70dc5d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets FSK/FLRC sync word in the form of array of up to 5 bytes (FSK). For FLRC modem, the sync word must be exactly 4 bytes long.  <br /></td></tr>
 <tr class="memitem:a1bef6b6f3058be6b1681c78334342bc1" id="r_a1bef6b6f3058be6b1681c78334342bc1"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1bef6b6f3058be6b1681c78334342bc1">setSyncWord</a> (uint8_t syncWord, uint8_t controlBits=0x44)</td></tr>
 <tr class="memdesc:a1bef6b6f3058be6b1681c78334342bc1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets LoRa sync word.  <br /></td></tr>
-<tr class="memitem:aa4b1e0b96347011522e053f30202c0fe" id="r_aa4b1e0b96347011522e053f30202c0fe"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa4b1e0b96347011522e053f30202c0fe">setCRC</a> (uint8_t len, uint32_t initial=0x1D0F, uint16_t polynomial=0x1021)</td></tr>
-<tr class="memdesc:aa4b1e0b96347011522e053f30202c0fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets CRC configuration.  <br /></td></tr>
+<tr class="memitem:ae8b4f52e2eea3aba7c4cdf9975491495" id="r_ae8b4f52e2eea3aba7c4cdf9975491495"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae8b4f52e2eea3aba7c4cdf9975491495">setRxBandwidth</a> (uint32_t rxBw) override</td></tr>
+<tr class="memdesc:ae8b4f52e2eea3aba7c4cdf9975491495"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the FSK receiver bandwidth.  <br /></td></tr>
+<tr class="memitem:acb8855a9f8530c2f5a92bcd1c8f1a96f" id="r_acb8855a9f8530c2f5a92bcd1c8f1a96f"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acb8855a9f8530c2f5a92bcd1c8f1a96f">setCRC</a> (uint8_t len, uint32_t initial=0x1D0F, uint32_t polynomial=0x1021, bool inverted=true) override</td></tr>
+<tr class="memdesc:acb8855a9f8530c2f5a92bcd1c8f1a96f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets CRC configuration.  <br /></td></tr>
 <tr class="memitem:a8b3eea268f21bf911b6eaf37c5eb0b5f" id="r_a8b3eea268f21bf911b6eaf37c5eb0b5f"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8b3eea268f21bf911b6eaf37c5eb0b5f">setWhitening</a> (bool enabled)</td></tr>
 <tr class="memdesc:a8b3eea268f21bf911b6eaf37c5eb0b5f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets whitening parameters, not available for LoRa or FLRC modem.  <br /></td></tr>
 <tr class="memitem:a9346490a6c56edcff2e12ae0369a8df5" id="r_a9346490a6c56edcff2e12ae0369a8df5"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9346490a6c56edcff2e12ae0369a8df5">setAccessAddress</a> (uint32_t addr)</td></tr>
@@ -225,10 +227,10 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>clearDio1Action</b> (
 <tr class="memdesc:a67ab0acd97f81e509af80a31f1fa7dc4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query modem for the packet length of received payload and Rx buffer offset.  <br /></td></tr>
 <tr class="memitem:a94261294f3d5ee501cf9580522e51087" id="r_a94261294f3d5ee501cf9580522e51087"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a94261294f3d5ee501cf9580522e51087">getLoRaRxHeaderInfo</a> (uint8_t *cr, bool *hasCRC)</td></tr>
 <tr class="memdesc:a94261294f3d5ee501cf9580522e51087"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get LoRa header information from last received packet. Only valid in explicit header mode.  <br /></td></tr>
-<tr class="memitem:a30ce92d381006888fc46c19553bd805c" id="r_a30ce92d381006888fc46c19553bd805c"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a30ce92d381006888fc46c19553bd805c">fixedPacketLengthMode</a> (uint8_t len=RADIOLIB_SX128X_MAX_PACKET_LENGTH)</td></tr>
-<tr class="memdesc:a30ce92d381006888fc46c19553bd805c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set modem in fixed packet length mode. Available in GFSK and FLRC modes only.  <br /></td></tr>
-<tr class="memitem:a5ddb01757b3b9f3fa1b82b9419fc9340" id="r_a5ddb01757b3b9f3fa1b82b9419fc9340"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5ddb01757b3b9f3fa1b82b9419fc9340">variablePacketLengthMode</a> (uint8_t maxLen=RADIOLIB_SX128X_MAX_PACKET_LENGTH)</td></tr>
-<tr class="memdesc:a5ddb01757b3b9f3fa1b82b9419fc9340"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set modem in variable packet length mode. Available in GFSK and FLRC modes only.  <br /></td></tr>
+<tr class="memitem:a9f8547e12acab5e08f4c203989c41b7f" id="r_a9f8547e12acab5e08f4c203989c41b7f"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9f8547e12acab5e08f4c203989c41b7f">fixedPacketLengthMode</a> (size_t len=RADIOLIB_SX128X_MAX_PACKET_LENGTH) override</td></tr>
+<tr class="memdesc:a9f8547e12acab5e08f4c203989c41b7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set modem in fixed packet length mode. Available in GFSK and FLRC modes only.  <br /></td></tr>
+<tr class="memitem:a081506619f62cd1b87c7c78811a38d29" id="r_a081506619f62cd1b87c7c78811a38d29"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a081506619f62cd1b87c7c78811a38d29">variablePacketLengthMode</a> (size_t maxLen=RADIOLIB_SX128X_MAX_PACKET_LENGTH) override</td></tr>
+<tr class="memdesc:a081506619f62cd1b87c7c78811a38d29"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set modem in variable packet length mode. Available in GFSK and FLRC modes only.  <br /></td></tr>
 <tr class="memitem:a4b458bf709ee126106b53e9478ad4c96" id="r_a4b458bf709ee126106b53e9478ad4c96"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__typedefs.html#ga210f31dd2bff7fb80563275648a5bbbd">RadioLibTime_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4b458bf709ee126106b53e9478ad4c96">calculateTimeOnAir</a> (ModemType_t modem, <a class="el" href="union_data_rate__t.html">DataRate_t</a> dr, <a class="el" href="union_packet_config__t.html">PacketConfig_t</a> pc, size_t len) override</td></tr>
 <tr class="memdesc:a4b458bf709ee126106b53e9478ad4c96"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculate the expected time-on-air for a given modem, data rate, packet configuration and payload size.  <br /></td></tr>
 <tr class="memitem:ae7d3676df8f28c79b9bee23df884fa55" id="r_ae7d3676df8f28c79b9bee23df884fa55"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__typedefs.html#ga210f31dd2bff7fb80563275648a5bbbd">RadioLibTime_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae7d3676df8f28c79b9bee23df884fa55">getTimeOnAir</a> (size_t len) override</td></tr>
@@ -736,19 +738,27 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>resetOnStartup</b> = 
 
 </div>
 </div>
-<a id="a30ce92d381006888fc46c19553bd805c" name="a30ce92d381006888fc46c19553bd805c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a30ce92d381006888fc46c19553bd805c">&#9670;&#160;</a></span>fixedPacketLengthMode()</h2>
+<a id="a9f8547e12acab5e08f4c203989c41b7f" name="a9f8547e12acab5e08f4c203989c41b7f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f8547e12acab5e08f4c203989c41b7f">&#9670;&#160;</a></span>fixedPacketLengthMode()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">int16_t SX128x::fixedPacketLengthMode </td>
           <td>(</td>
-          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span><span class="paramdefsep"> = </span><span class="paramdefval">RADIOLIB_SX128X_MAX_PACKET_LENGTH</span></td><td>)</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span><span class="paramdefsep"> = </span><span class="paramdefval">RADIOLIB_SX128X_MAX_PACKET_LENGTH</span></td><td>)</td>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Set modem in fixed packet length mode. Available in GFSK and FLRC modes only. </p>
@@ -759,6 +769,8 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>resetOnStartup</b> = 
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="group__status__codes.html">Status Codes</a> </dd></dl>
+
+<p>Reimplemented from <a class="el" href="class_physical_layer.html#ae2bf76b958c0690094257b6ba55d5212">PhysicalLayer</a>.</p>
 
 </div>
 </div>
@@ -1608,6 +1620,7 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>resetOnStartup</b> = 
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="group__status__codes.html">Status Codes</a> </dd></dl>
+<dl class="todo"><dt><b><a class="el" href="todo.html#_todo000011">Todo</a></b></dt><dd>[<a class="el" href="class_s_x128x.html" title="Base class for SX128x series. All derived classes for SX128x (e.g. SX1280 or SX1281) inherit from thi...">SX128x</a>] Confirm whether FLRC BW 2.4 MHz is real or not </dd></dl>
 
 <p>Reimplemented from <a class="el" href="class_physical_layer.html#a83e1213e3553b00a3261572c53af6492">PhysicalLayer</a>.</p>
 
@@ -1654,11 +1667,14 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>resetOnStartup</b> = 
 
 </div>
 </div>
-<a id="aa4b1e0b96347011522e053f30202c0fe" name="aa4b1e0b96347011522e053f30202c0fe"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa4b1e0b96347011522e053f30202c0fe">&#9670;&#160;</a></span>setCRC()</h2>
+<a id="acb8855a9f8530c2f5a92bcd1c8f1a96f" name="acb8855a9f8530c2f5a92bcd1c8f1a96f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb8855a9f8530c2f5a92bcd1c8f1a96f">&#9670;&#160;</a></span>setCRC()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">int16_t SX128x::setCRC </td>
@@ -1673,9 +1689,19 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>resetOnStartup</b> = 
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>polynomial</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0x1021</span>&#160;)</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>polynomial</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0x1021</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>inverted</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;)</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Sets CRC configuration. </p>
@@ -1684,10 +1710,13 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>resetOnStartup</b> = 
     <tr><td class="paramname">len</td><td>CRC length in bytes, Allowed values are 1, 2 or 3, set to 0 to disable CRC. </td></tr>
     <tr><td class="paramname">initial</td><td>Initial CRC value. Defaults to 0x1D0F (CCIT CRC), not available for LoRa modem. </td></tr>
     <tr><td class="paramname">polynomial</td><td>Polynomial for CRC calculation. Defaults to 0x1021 (CCIT CRC), not available for LoRa or BLE modem. </td></tr>
+    <tr><td class="paramname">inverted</td><td>Invert CRC bytes. Not available on this module (ignored). Defaults to true. </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="group__status__codes.html">Status Codes</a> </dd></dl>
+
+<p>Reimplemented from <a class="el" href="class_physical_layer.html#a122378f4633648dd25f63919dfa2ffd4">PhysicalLayer</a>.</p>
 
 </div>
 </div>
@@ -2096,6 +2125,42 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>resetOnStartup</b> = 
 
 </div>
 </div>
+<a id="ae8b4f52e2eea3aba7c4cdf9975491495" name="ae8b4f52e2eea3aba7c4cdf9975491495"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae8b4f52e2eea3aba7c4cdf9975491495">&#9670;&#160;</a></span>setRxBandwidth()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int16_t SX128x::setRxBandwidth </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>rxBw</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the FSK receiver bandwidth. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rxBw</td><td>Receiver bandwidth to be set (in Hz). Supported values are 2.4 MHz, 1.2 MHz, 0.6 MHz and 0.3 MHz for GFSK/BLE modems. For FLRC, bandwidth is configured via bit rate. NOTE: On <a class="el" href="class_s_x128x.html" title="Base class for SX128x series. All derived classes for SX128x (e.g. SX1280 or SX1281) inherit from thi...">SX128x</a>, only certain combinations of bit rate and bandwidth are supported (specifically those with bandwidth / bit rate ratio of 1.2 to 3.0 for the GFSK modem). Bit rate (configured via setBitRate) is considered to be the driving parameter, and is used to calculate valid bandwidth range. Therefore, it must be configuerd first! </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="group__status__codes.html">Status Codes</a> </dd></dl>
+
+<p>Reimplemented from <a class="el" href="class_physical_layer.html#afe0f3ab955fe5f064327e480d8c8d766">PhysicalLayer</a>.</p>
+
+</div>
+</div>
 <a id="a6cef3c5f46b97c2ff2037dd6b92a0cf4" name="a6cef3c5f46b97c2ff2037dd6b92a0cf4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6cef3c5f46b97c2ff2037dd6b92a0cf4">&#9670;&#160;</a></span>setSpreadingFactor()</h2>
 
@@ -2194,7 +2259,7 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>resetOnStartup</b> = 
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="group__status__codes.html">Status Codes</a> </dd></dl>
-<dl class="todo"><dt><b><a class="el" href="todo.html#_todo000011">Todo</a></b></dt><dd>add support for multiple sync words </dd></dl>
+<dl class="todo"><dt><b><a class="el" href="todo.html#_todo000012">Todo</a></b></dt><dd>add support for multiple sync words </dd></dl>
 
 <p>Reimplemented from <a class="el" href="class_physical_layer.html#a6c71cdc1238e1368274670758431a977">PhysicalLayer</a>.</p>
 
@@ -2792,19 +2857,27 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>resetOnStartup</b> = 
 
 </div>
 </div>
-<a id="a5ddb01757b3b9f3fa1b82b9419fc9340" name="a5ddb01757b3b9f3fa1b82b9419fc9340"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5ddb01757b3b9f3fa1b82b9419fc9340">&#9670;&#160;</a></span>variablePacketLengthMode()</h2>
+<a id="a081506619f62cd1b87c7c78811a38d29" name="a081506619f62cd1b87c7c78811a38d29"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a081506619f62cd1b87c7c78811a38d29">&#9670;&#160;</a></span>variablePacketLengthMode()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">int16_t SX128x::variablePacketLengthMode </td>
           <td>(</td>
-          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>maxLen</em></span><span class="paramdefsep"> = </span><span class="paramdefval">RADIOLIB_SX128X_MAX_PACKET_LENGTH</span></td><td>)</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>maxLen</em></span><span class="paramdefsep"> = </span><span class="paramdefval">RADIOLIB_SX128X_MAX_PACKET_LENGTH</span></td><td>)</td>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Set modem in variable packet length mode. Available in GFSK and FLRC modes only. </p>
@@ -2815,6 +2888,8 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>resetOnStartup</b> = 
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="group__status__codes.html">Status Codes</a> </dd></dl>
+
+<p>Reimplemented from <a class="el" href="class_physical_layer.html#a53f2989869e1f8514173eb67ced44c25">PhysicalLayer</a>.</p>
 
 </div>
 </div>

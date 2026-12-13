@@ -199,16 +199,16 @@ virtual void&#160;</td><td class="memItemRight" valign="bottom"><b>clearDio1Acti
 <tr class="memdesc:a7c0192968ccc12299b0a4b5d7d2ebedc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets FSK bit rate. Allowed values range from 600 bps to 300 kbps.  <br /></td></tr>
 <tr class="memitem:a368d7cde58790cc3d09c50cac0c1619f" id="r_a368d7cde58790cc3d09c50cac0c1619f"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a368d7cde58790cc3d09c50cac0c1619f">checkDataRate</a> (<a class="el" href="union_data_rate__t.html">DataRate_t</a> dr, ModemType_t modem=RADIOLIB_MODEM_NONE) override</td></tr>
 <tr class="memdesc:a368d7cde58790cc3d09c50cac0c1619f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check the data rate can be configured by this module.  <br /></td></tr>
-<tr class="memitem:a02979e5079747e8a35393aecceb305d3" id="r_a02979e5079747e8a35393aecceb305d3"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a02979e5079747e8a35393aecceb305d3">setRxBandwidth</a> (uint32_t rxBw)</td></tr>
-<tr class="memdesc:a02979e5079747e8a35393aecceb305d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets FSK receiver bandwidth. Allowed values are 4.8, 5.8, 7.3, 9.7, 11.7, 14.6, 19.5, 23.4, 29.3, 39.0, 46.9, 58.6, 78.2, 93.8, 117.3, 156.2, 187.2, 234.3, 312.0, 373.6 and 467.0 kHz.  <br /></td></tr>
+<tr class="memitem:a4a2f208bd7d5a5585d628cb25143748b" id="r_a4a2f208bd7d5a5585d628cb25143748b"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4a2f208bd7d5a5585d628cb25143748b">setRxBandwidth</a> (uint32_t rxBw) override</td></tr>
+<tr class="memdesc:a4a2f208bd7d5a5585d628cb25143748b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets FSK receiver bandwidth. Allowed values are 4.8, 5.8, 7.3, 9.7, 11.7, 14.6, 19.5, 23.4, 29.3, 39.0, 46.9, 58.6, 78.2, 93.8, 117.3, 156.2, 187.2, 234.3, 312.0, 373.6 and 467.0 kHz.  <br /></td></tr>
 <tr class="memitem:a920aa76ff5f0f579424ef6de92e588c8" id="r_a920aa76ff5f0f579424ef6de92e588c8"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a920aa76ff5f0f579424ef6de92e588c8">setRxBoostedGainMode</a> (bool rxbgm, bool persist=true)</td></tr>
 <tr class="memdesc:a920aa76ff5f0f579424ef6de92e588c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enables or disables Rx Boosted Gain mode as described in <a class="el" href="class_s_x126x.html" title="Base class for SX126x series. All derived classes for SX126x (e.g. SX1262 or SX1268) inherit from thi...">SX126x</a> datasheet section 9.6 (SX1261/2 v2.1, <a class="el" href="class_s_x1268.html" title="Derived class for SX1268 modules.">SX1268</a> v1.1).  <br /></td></tr>
 <tr class="memitem:a1d8f4deb555844b24c2426dd86e69676" id="r_a1d8f4deb555844b24c2426dd86e69676"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1d8f4deb555844b24c2426dd86e69676">setDataShaping</a> (uint8_t sh) override</td></tr>
 <tr class="memdesc:a1d8f4deb555844b24c2426dd86e69676"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets time-bandwidth product of Gaussian filter applied for shaping. Allowed values are RADIOLIB_SHAPING_0_3, RADIOLIB_SHAPING_0_5, RADIOLIB_SHAPING_0_7 or RADIOLIB_SHAPING_1_0. Set to RADIOLIB_SHAPING_NONE to disable data shaping.  <br /></td></tr>
 <tr class="memitem:a827a4754ea53388513d263e5d9171395" id="r_a827a4754ea53388513d263e5d9171395"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a827a4754ea53388513d263e5d9171395">setSyncWord</a> (uint8_t *syncWord, size_t len) override</td></tr>
 <tr class="memdesc:a827a4754ea53388513d263e5d9171395"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets FSK sync word in the form of array of up to 8 bytes. Can also set LR-FHSS sync word, but its length must be 4 bytes.  <br /></td></tr>
-<tr class="memitem:a95007639c2648a1dbb614493224606f1" id="r_a95007639c2648a1dbb614493224606f1"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a95007639c2648a1dbb614493224606f1">setCRC</a> (uint8_t len, uint16_t initial=0x1D0F, uint16_t polynomial=0x1021, bool inverted=true)</td></tr>
-<tr class="memdesc:a95007639c2648a1dbb614493224606f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets CRC configuration.  <br /></td></tr>
+<tr class="memitem:a8e0ecc2649b1247b9a7bf299404a6592" id="r_a8e0ecc2649b1247b9a7bf299404a6592"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8e0ecc2649b1247b9a7bf299404a6592">setCRC</a> (uint8_t len, uint32_t initial=0x1D0F, uint32_t polynomial=0x1021, bool inverted=true) override</td></tr>
+<tr class="memdesc:a8e0ecc2649b1247b9a7bf299404a6592"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets CRC configuration.  <br /></td></tr>
 <tr class="memitem:ae500bad45638a47264b7e5955a93107d" id="r_ae500bad45638a47264b7e5955a93107d"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae500bad45638a47264b7e5955a93107d">setWhitening</a> (bool enabled, uint16_t initial=0x01FF)</td></tr>
 <tr class="memdesc:ae500bad45638a47264b7e5955a93107d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets FSK whitening parameters.  <br /></td></tr>
 <tr class="memitem:a85defbb00d11726c9f3da0e42e887543" id="r_a85defbb00d11726c9f3da0e42e887543"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a85defbb00d11726c9f3da0e42e887543">setTCXO</a> (RadioLibTCXOVoltage_t voltage, uint32_t delay=5000)</td></tr>
@@ -229,10 +229,10 @@ virtual void&#160;</td><td class="memItemRight" valign="bottom"><b>clearDio1Acti
 <tr class="memdesc:a121a0c8bc8548b58019c9ccbbe5181c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query modem for the packet length of received payload and Rx buffer offset. In LoRa implicit header mode or FSK fixed length mode, this method always returns the user-configured packet length.  <br /></td></tr>
 <tr class="memitem:a1631a3b8ce88da58d0a1fb5179319daf" id="r_a1631a3b8ce88da58d0a1fb5179319daf"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1631a3b8ce88da58d0a1fb5179319daf">getLoRaRxHeaderInfo</a> (uint8_t *cr, bool *hasCRC)</td></tr>
 <tr class="memdesc:a1631a3b8ce88da58d0a1fb5179319daf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get LoRa header information from last received packet. Only valid in explicit header mode.  <br /></td></tr>
-<tr class="memitem:abc3a4f9213b2a7052e97c2e3a0bf45a5" id="r_abc3a4f9213b2a7052e97c2e3a0bf45a5"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abc3a4f9213b2a7052e97c2e3a0bf45a5">fixedPacketLengthMode</a> (uint8_t len=RADIOLIB_SX126X_MAX_PACKET_LENGTH)</td></tr>
-<tr class="memdesc:abc3a4f9213b2a7052e97c2e3a0bf45a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set modem in fixed packet length mode. Available in FSK mode only.  <br /></td></tr>
-<tr class="memitem:a92c157efe751b4ae73d22ff44115285d" id="r_a92c157efe751b4ae73d22ff44115285d"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a92c157efe751b4ae73d22ff44115285d">variablePacketLengthMode</a> (uint8_t maxLen=RADIOLIB_SX126X_MAX_PACKET_LENGTH)</td></tr>
-<tr class="memdesc:a92c157efe751b4ae73d22ff44115285d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set modem in variable packet length mode. Available in FSK mode only.  <br /></td></tr>
+<tr class="memitem:a742463138fa1c8f82a00ed8cff2edc27" id="r_a742463138fa1c8f82a00ed8cff2edc27"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a742463138fa1c8f82a00ed8cff2edc27">fixedPacketLengthMode</a> (size_t len=RADIOLIB_SX126X_MAX_PACKET_LENGTH) override</td></tr>
+<tr class="memdesc:a742463138fa1c8f82a00ed8cff2edc27"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set modem in fixed packet length mode. Available in FSK mode only.  <br /></td></tr>
+<tr class="memitem:aa364ca5ec4ec632b07671e192abe7fd2" id="r_aa364ca5ec4ec632b07671e192abe7fd2"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa364ca5ec4ec632b07671e192abe7fd2">variablePacketLengthMode</a> (size_t maxLen=RADIOLIB_SX126X_MAX_PACKET_LENGTH) override</td></tr>
+<tr class="memdesc:aa364ca5ec4ec632b07671e192abe7fd2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set modem in variable packet length mode. Available in FSK mode only.  <br /></td></tr>
 <tr class="memitem:a16eb0bdb051f3cf288db752d18182ae2" id="r_a16eb0bdb051f3cf288db752d18182ae2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__typedefs.html#ga210f31dd2bff7fb80563275648a5bbbd">RadioLibTime_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a16eb0bdb051f3cf288db752d18182ae2">getTimeOnAir</a> (size_t len) override</td></tr>
 <tr class="memdesc:a16eb0bdb051f3cf288db752d18182ae2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get expected time-on-air for a given size of payload.  <br /></td></tr>
 <tr class="memitem:a19f3c26d7a7959e302fc8174fc88a6d4" id="r_a19f3c26d7a7959e302fc8174fc88a6d4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__typedefs.html#ga210f31dd2bff7fb80563275648a5bbbd">RadioLibTime_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a19f3c26d7a7959e302fc8174fc88a6d4">calculateRxTimeout</a> (<a class="el" href="group__typedefs.html#ga210f31dd2bff7fb80563275648a5bbbd">RadioLibTime_t</a> timeoutUs) override</td></tr>
@@ -877,19 +877,27 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="abc3a4f9213b2a7052e97c2e3a0bf45a5" name="abc3a4f9213b2a7052e97c2e3a0bf45a5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abc3a4f9213b2a7052e97c2e3a0bf45a5">&#9670;&#160;</a></span>fixedPacketLengthMode()</h2>
+<a id="a742463138fa1c8f82a00ed8cff2edc27" name="a742463138fa1c8f82a00ed8cff2edc27"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a742463138fa1c8f82a00ed8cff2edc27">&#9670;&#160;</a></span>fixedPacketLengthMode()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">int16_t SX126x::fixedPacketLengthMode </td>
           <td>(</td>
-          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span><span class="paramdefsep"> = </span><span class="paramdefval">RADIOLIB_SX126X_MAX_PACKET_LENGTH</span></td><td>)</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span><span class="paramdefsep"> = </span><span class="paramdefval">RADIOLIB_SX126X_MAX_PACKET_LENGTH</span></td><td>)</td>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Set modem in fixed packet length mode. Available in FSK mode only. </p>
@@ -900,6 +908,8 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="group__status__codes.html">Status Codes</a> </dd></dl>
+
+<p>Reimplemented from <a class="el" href="class_physical_layer.html#ae2bf76b958c0690094257b6ba55d5212">PhysicalLayer</a>.</p>
 
 </div>
 </div>
@@ -1841,11 +1851,14 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="a95007639c2648a1dbb614493224606f1" name="a95007639c2648a1dbb614493224606f1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a95007639c2648a1dbb614493224606f1">&#9670;&#160;</a></span>setCRC()</h2>
+<a id="a8e0ecc2649b1247b9a7bf299404a6592" name="a8e0ecc2649b1247b9a7bf299404a6592"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e0ecc2649b1247b9a7bf299404a6592">&#9670;&#160;</a></span>setCRC()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">int16_t SX126x::setCRC </td>
@@ -1855,12 +1868,12 @@ Additional Inherited Members</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>initial</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0x1D0F</span>, </td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>initial</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0x1D0F</span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>polynomial</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0x1021</span>, </td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>polynomial</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0x1021</span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1868,6 +1881,11 @@ Additional Inherited Members</h2></td></tr>
           <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>inverted</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;)</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Sets CRC configuration. </p>
@@ -1881,6 +1899,8 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="group__status__codes.html">Status Codes</a> </dd></dl>
+
+<p>Reimplemented from <a class="el" href="class_physical_layer.html#a122378f4633648dd25f63919dfa2ffd4">PhysicalLayer</a>.</p>
 
 </div>
 </div>
@@ -2449,11 +2469,14 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="a02979e5079747e8a35393aecceb305d3" name="a02979e5079747e8a35393aecceb305d3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a02979e5079747e8a35393aecceb305d3">&#9670;&#160;</a></span>setRxBandwidth()</h2>
+<a id="a4a2f208bd7d5a5585d628cb25143748b" name="a4a2f208bd7d5a5585d628cb25143748b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a2f208bd7d5a5585d628cb25143748b">&#9670;&#160;</a></span>setRxBandwidth()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">int16_t SX126x::setRxBandwidth </td>
@@ -2462,6 +2485,11 @@ Additional Inherited Members</h2></td></tr>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Sets FSK receiver bandwidth. Allowed values are 4.8, 5.8, 7.3, 9.7, 11.7, 14.6, 19.5, 23.4, 29.3, 39.0, 46.9, 58.6, 78.2, 93.8, 117.3, 156.2, 187.2, 234.3, 312.0, 373.6 and 467.0 kHz. </p>
@@ -2472,6 +2500,8 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="group__status__codes.html">Status Codes</a> </dd></dl>
+
+<p>Reimplemented from <a class="el" href="class_physical_layer.html#afe0f3ab955fe5f064327e480d8c8d766">PhysicalLayer</a>.</p>
 
 </div>
 </div>
@@ -3449,19 +3479,27 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="a92c157efe751b4ae73d22ff44115285d" name="a92c157efe751b4ae73d22ff44115285d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a92c157efe751b4ae73d22ff44115285d">&#9670;&#160;</a></span>variablePacketLengthMode()</h2>
+<a id="aa364ca5ec4ec632b07671e192abe7fd2" name="aa364ca5ec4ec632b07671e192abe7fd2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa364ca5ec4ec632b07671e192abe7fd2">&#9670;&#160;</a></span>variablePacketLengthMode()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">int16_t SX126x::variablePacketLengthMode </td>
           <td>(</td>
-          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>maxLen</em></span><span class="paramdefsep"> = </span><span class="paramdefval">RADIOLIB_SX126X_MAX_PACKET_LENGTH</span></td><td>)</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>maxLen</em></span><span class="paramdefsep"> = </span><span class="paramdefval">RADIOLIB_SX126X_MAX_PACKET_LENGTH</span></td><td>)</td>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Set modem in variable packet length mode. Available in FSK mode only. </p>
@@ -3472,6 +3510,8 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="group__status__codes.html">Status Codes</a> </dd></dl>
+
+<p>Reimplemented from <a class="el" href="class_physical_layer.html#a53f2989869e1f8514173eb67ced44c25">PhysicalLayer</a>.</p>
 
 </div>
 </div>

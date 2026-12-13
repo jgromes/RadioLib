@@ -13,7 +13,7 @@ var class_s_x128x =
     [ "clearTxBuffer", "class_s_x128x.html#ac3ac95c65e58180cb42bdc5b669163a7", null ],
     [ "explicitHeader", "class_s_x128x.html#a94b7fb26cc99385d30b0c98b76d8188d", null ],
     [ "finishReceive", "class_s_x128x.html#a64241c3e766c03b5b4008e6e0cdb5b48", null ],
-    [ "fixedPacketLengthMode", "class_s_x128x.html#a30ce92d381006888fc46c19553bd805c", null ],
+    [ "fixedPacketLengthMode", "class_s_x128x.html#a9f8547e12acab5e08f4c203989c41b7f", null ],
     [ "getChannelScanResult", "class_s_x128x.html#ac39f77b77a2e4124cc30aeae08b4c653", null ],
     [ "getFrequencyError", "class_s_x128x.html#a2f36cd1c71b7463a3cb0993c523559f3", null ],
     [ "getIrqFlags", "class_s_x128x.html#aa17ffcb939f6b2eb0712e63b6ee7a71f", null ],
@@ -42,7 +42,7 @@ var class_s_x128x =
     [ "setBandwidth", "class_s_x128x.html#a7aa5dcf6b2466276c073136c4afdbb95", null ],
     [ "setBitRate", "class_s_x128x.html#afb5f294946a219da04ac04b52f46f7d3", null ],
     [ "setCodingRate", "class_s_x128x.html#aad92d76d8a41091b20444f4866eb3702", null ],
-    [ "setCRC", "class_s_x128x.html#aa4b1e0b96347011522e053f30202c0fe", null ],
+    [ "setCRC", "class_s_x128x.html#acb8855a9f8530c2f5a92bcd1c8f1a96f", null ],
     [ "setDataShaping", "class_s_x128x.html#a99491c705e88dddc820f884b778f1660", null ],
     [ "setDio1Action", "class_s_x128x.html#a0759fb31b3ce5bf1c832259c9c2245ed", null ],
     [ "setDirectAction", "class_s_x128x.html#a2326cf28c385b8dd709cb62c9f665000", null ],
@@ -55,6 +55,7 @@ var class_s_x128x =
     [ "setModem", "class_s_x128x.html#a209d69e710a785da2c69474f94fdccf3", null ],
     [ "setOutputPower", "class_s_x128x.html#a205949b9cec981af3b1d6cc7cdfcb1be", null ],
     [ "setPreambleLength", "class_s_x128x.html#adafa3c8e7199c38e67640cc01b11dcf0", null ],
+    [ "setRxBandwidth", "class_s_x128x.html#ae8b4f52e2eea3aba7c4cdf9975491495", null ],
     [ "setSpreadingFactor", "class_s_x128x.html#a6cef3c5f46b97c2ff2037dd6b92a0cf4", null ],
     [ "setStandbyXOSC", "class_s_x128x.html#a97a0a4580ecd0e58a468c765a1ac793d", null ],
     [ "setSyncWord", "class_s_x128x.html#a6eef935cc2170908aae1ec356d70dc5d", null ],
@@ -75,6 +76,6 @@ var class_s_x128x =
     [ "transmit", "class_s_x128x.html#a492b2d057dd803c3884fa1adc8e22534", null ],
     [ "transmit", "class_s_x128x.html#a45f4ac293d869a35ad737032efa8e884", null ],
     [ "transmitDirect", "class_s_x128x.html#a53892566b0259d348158efe3c3c3601a", null ],
-    [ "variablePacketLengthMode", "class_s_x128x.html#a5ddb01757b3b9f3fa1b82b9419fc9340", null ],
+    [ "variablePacketLengthMode", "class_s_x128x.html#a081506619f62cd1b87c7c78811a38d29", null ],
     [ "writeTxBuffer", "class_s_x128x.html#aaf5580cb3d5662f50abd9832aa38d4fd", null ]
 ];

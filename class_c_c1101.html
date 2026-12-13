@@ -167,8 +167,8 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>clearGdo2Action</b> (
 <tr class="memdesc:a708cc0e9acbedc170f518a47382ddfdb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets bit rate. Allowed values range from 25 bps to 600 kbps.  <br /></td></tr>
 <tr class="memitem:adc76af01dbc9171b3fdd7570624a4d4f" id="r_adc76af01dbc9171b3fdd7570624a4d4f"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adc76af01dbc9171b3fdd7570624a4d4f">setBitRateTolerance</a> (uint8_t brt)</td></tr>
 <tr class="memdesc:adc76af01dbc9171b3fdd7570624a4d4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets bit rate tolerance in BSCFG register. Allowed values are 0:(0%), 1(3,125%), 2:(6,25%) and 3:(12,5%).  <br /></td></tr>
-<tr class="memitem:a1725192aa9e68e9cc2f52feb144dbfa4" id="r_a1725192aa9e68e9cc2f52feb144dbfa4"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1725192aa9e68e9cc2f52feb144dbfa4">setRxBandwidth</a> (uint32_t rxBw)</td></tr>
-<tr class="memdesc:a1725192aa9e68e9cc2f52feb144dbfa4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets receiver bandwidth. Allowed values are 58, 68, 81, 102, 116, 135, 162, 203, 232, 270, 325, 406, 464, 541, 650 and 812 kHz.  <br /></td></tr>
+<tr class="memitem:a888eefcc76af5b81a10d3dc9cbf4607a" id="r_a888eefcc76af5b81a10d3dc9cbf4607a"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a888eefcc76af5b81a10d3dc9cbf4607a">setRxBandwidth</a> (uint32_t rxBw) override</td></tr>
+<tr class="memdesc:a888eefcc76af5b81a10d3dc9cbf4607a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets receiver bandwidth. Allowed values are 58, 68, 81, 102, 116, 135, 162, 203, 232, 270, 325, 406, 464, 541, 650 and 812 kHz.  <br /></td></tr>
 <tr class="memitem:a476adec156ae39974e70ef17b9af7db3" id="r_a476adec156ae39974e70ef17b9af7db3"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a476adec156ae39974e70ef17b9af7db3">autoSetRxBandwidth</a> ()</td></tr>
 <tr class="memdesc:a476adec156ae39974e70ef17b9af7db3"><td class="mdescLeft">&#160;</td><td class="mdescRight">calculates and sets Rx bandwidth based on the freq, baud and freq uncertainty. Reimplement of atlas0fd00m's (RfCat) CalculatePktChanBw function. Modified for worse ppm with the <a class="el" href="class_c_c1101.html" title="Control class for CC1101 module.">CC1101</a>, and adjusted for the supportted <a class="el" href="class_c_c1101.html" title="Control class for CC1101 module.">CC1101</a> bw.  <br /></td></tr>
 <tr class="memitem:adf901344540c0821d513aed4a156628c" id="r_adf901344540c0821d513aed4a156628c"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adf901344540c0821d513aed4a156628c">setFrequencyDeviation</a> (uint32_t freqDev) override</td></tr>
@@ -199,10 +199,10 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>clearGdo2Action</b> (
 <tr class="memdesc:a59ca9e8956e308159949638bf327e5fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets LQI (Link Quality Indicator) of the last received packet.  <br /></td></tr>
 <tr class="memitem:a122281f6a915b77ee9dafc9926e731a0" id="r_a122281f6a915b77ee9dafc9926e731a0"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a122281f6a915b77ee9dafc9926e731a0">getPacketLength</a> (bool update=true) override</td></tr>
 <tr class="memdesc:a122281f6a915b77ee9dafc9926e731a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query modem for the packet length of received payload.  <br /></td></tr>
-<tr class="memitem:ad25ad96cddf62273bffd601384d22275" id="r_ad25ad96cddf62273bffd601384d22275"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad25ad96cddf62273bffd601384d22275">fixedPacketLengthMode</a> (uint8_t len=RADIOLIB_CC1101_MAX_PACKET_LENGTH)</td></tr>
-<tr class="memdesc:ad25ad96cddf62273bffd601384d22275"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set modem in fixed packet length mode.  <br /></td></tr>
-<tr class="memitem:a50b9e73d2d82a4cd03841f465825b73f" id="r_a50b9e73d2d82a4cd03841f465825b73f"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a50b9e73d2d82a4cd03841f465825b73f">variablePacketLengthMode</a> (uint8_t maxLen=RADIOLIB_CC1101_MAX_PACKET_LENGTH)</td></tr>
-<tr class="memdesc:a50b9e73d2d82a4cd03841f465825b73f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set modem in variable packet length mode.  <br /></td></tr>
+<tr class="memitem:a94f5147809bb26cdbe6fe43e7964ca9e" id="r_a94f5147809bb26cdbe6fe43e7964ca9e"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a94f5147809bb26cdbe6fe43e7964ca9e">fixedPacketLengthMode</a> (size_t len=RADIOLIB_CC1101_MAX_PACKET_LENGTH) override</td></tr>
+<tr class="memdesc:a94f5147809bb26cdbe6fe43e7964ca9e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set modem in fixed packet length mode.  <br /></td></tr>
+<tr class="memitem:a5623b7717bec0d7abd224f0939eacfa7" id="r_a5623b7717bec0d7abd224f0939eacfa7"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5623b7717bec0d7abd224f0939eacfa7">variablePacketLengthMode</a> (size_t maxLen=RADIOLIB_CC1101_MAX_PACKET_LENGTH) override</td></tr>
+<tr class="memdesc:a5623b7717bec0d7abd224f0939eacfa7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set modem in variable packet length mode.  <br /></td></tr>
 <tr class="memitem:a770a84c72e16909de76965fded8a2bd5" id="r_a770a84c72e16909de76965fded8a2bd5"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a770a84c72e16909de76965fded8a2bd5">enableSyncWordFiltering</a> (uint8_t maxErrBits=0, bool requireCarrierSense=false, bool repeatSync=false)</td></tr>
 <tr class="memdesc:a770a84c72e16909de76965fded8a2bd5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enable sync word filtering and generation.  <br /></td></tr>
 <tr class="memitem:a4f2dc4176b62a0636636088e31b8e85b" id="r_a4f2dc4176b62a0636636088e31b8e85b"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4f2dc4176b62a0636636088e31b8e85b">disableSyncWordFiltering</a> (bool requireCarrierSense=false)</td></tr>
@@ -260,6 +260,8 @@ virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~PhysicalLayer</b>
 <tr class="memdesc:ac5f1e0c24d8bf878f2c9fe729b6e1610 inherit pub_methods_class_physical_layer"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set data rate. Must be implemented in module class if the module supports it.  <br /></td></tr>
 <tr class="memitem:a9c5c902d9f8ffe9866b7f178b14d34f6 inherit pub_methods_class_physical_layer" id="r_a9c5c902d9f8ffe9866b7f178b14d34f6"><td class="memItemLeft" align="right" valign="top">virtual int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_physical_layer.html#a9c5c902d9f8ffe9866b7f178b14d34f6">checkDataRate</a> (<a class="el" href="union_data_rate__t.html">DataRate_t</a> dr, ModemType_t modem=RADIOLIB_MODEM_NONE)</td></tr>
 <tr class="memdesc:a9c5c902d9f8ffe9866b7f178b14d34f6 inherit pub_methods_class_physical_layer"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check the data rate can be configured by this module. Must be implemented in module class if the module supports it.  <br /></td></tr>
+<tr class="memitem:a122378f4633648dd25f63919dfa2ffd4 inherit pub_methods_class_physical_layer" id="r_a122378f4633648dd25f63919dfa2ffd4"><td class="memItemLeft" align="right" valign="top">virtual int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_physical_layer.html#a122378f4633648dd25f63919dfa2ffd4">setCRC</a> (uint8_t len, uint32_t initial=0x1D0F, uint32_t polynomial=0x1021, bool inverted=true)</td></tr>
+<tr class="memdesc:a122378f4633648dd25f63919dfa2ffd4 inherit pub_methods_class_physical_layer"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets CRC configuration. Must be implemented in module class.  <br /></td></tr>
 <tr class="memitem:aedddaf9460941b90e43e9005035faa0f inherit pub_methods_class_physical_layer" id="r_aedddaf9460941b90e43e9005035faa0f"><td class="memItemLeft" align="right" valign="top">virtual float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_physical_layer.html#aedddaf9460941b90e43e9005035faa0f">getSNR</a> ()</td></tr>
 <tr class="memdesc:aedddaf9460941b90e43e9005035faa0f inherit pub_methods_class_physical_layer"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets SNR (Signal to Noise Ratio) of the last received packet. Only available for LoRa modem.  <br /></td></tr>
 <tr class="memitem:ac1974cb6218782c557a673aeb4a99928 inherit pub_methods_class_physical_layer" id="r_ac1974cb6218782c557a673aeb4a99928"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="group__typedefs.html#ga210f31dd2bff7fb80563275648a5bbbd">RadioLibTime_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_physical_layer.html#ac1974cb6218782c557a673aeb4a99928">calculateTimeOnAir</a> (ModemType_t modem, <a class="el" href="union_data_rate__t.html">DataRate_t</a> dr, <a class="el" href="union_packet_config__t.html">PacketConfig_t</a> pc, size_t len)</td></tr>
@@ -623,19 +625,27 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>resetOnStartup</b> = 
 
 </div>
 </div>
-<a id="ad25ad96cddf62273bffd601384d22275" name="ad25ad96cddf62273bffd601384d22275"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad25ad96cddf62273bffd601384d22275">&#9670;&#160;</a></span>fixedPacketLengthMode()</h2>
+<a id="a94f5147809bb26cdbe6fe43e7964ca9e" name="a94f5147809bb26cdbe6fe43e7964ca9e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94f5147809bb26cdbe6fe43e7964ca9e">&#9670;&#160;</a></span>fixedPacketLengthMode()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">int16_t CC1101::fixedPacketLengthMode </td>
           <td>(</td>
-          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span><span class="paramdefsep"> = </span><span class="paramdefval">RADIOLIB_CC1101_MAX_PACKET_LENGTH</span></td><td>)</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span><span class="paramdefsep"> = </span><span class="paramdefval">RADIOLIB_CC1101_MAX_PACKET_LENGTH</span></td><td>)</td>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Set modem in fixed packet length mode. </p>
@@ -646,6 +656,8 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>resetOnStartup</b> = 
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="group__status__codes.html">Status Codes</a> </dd></dl>
+
+<p>Reimplemented from <a class="el" href="class_physical_layer.html#ae2bf76b958c0690094257b6ba55d5212">PhysicalLayer</a>.</p>
 
 </div>
 </div>
@@ -1527,11 +1539,14 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>resetOnStartup</b> = 
 
 </div>
 </div>
-<a id="a1725192aa9e68e9cc2f52feb144dbfa4" name="a1725192aa9e68e9cc2f52feb144dbfa4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1725192aa9e68e9cc2f52feb144dbfa4">&#9670;&#160;</a></span>setRxBandwidth()</h2>
+<a id="a888eefcc76af5b81a10d3dc9cbf4607a" name="a888eefcc76af5b81a10d3dc9cbf4607a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a888eefcc76af5b81a10d3dc9cbf4607a">&#9670;&#160;</a></span>setRxBandwidth()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">int16_t CC1101::setRxBandwidth </td>
@@ -1540,6 +1555,11 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>resetOnStartup</b> = 
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Sets receiver bandwidth. Allowed values are 58, 68, 81, 102, 116, 135, 162, 203, 232, 270, 325, 406, 464, 541, 650 and 812 kHz. </p>
@@ -1550,6 +1570,8 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>resetOnStartup</b> = 
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="group__status__codes.html">Status Codes</a> </dd></dl>
+
+<p>Reimplemented from <a class="el" href="class_physical_layer.html#afe0f3ab955fe5f064327e480d8c8d766">PhysicalLayer</a>.</p>
 
 </div>
 </div>
@@ -2089,19 +2111,27 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>resetOnStartup</b> = 
 
 </div>
 </div>
-<a id="a50b9e73d2d82a4cd03841f465825b73f" name="a50b9e73d2d82a4cd03841f465825b73f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a50b9e73d2d82a4cd03841f465825b73f">&#9670;&#160;</a></span>variablePacketLengthMode()</h2>
+<a id="a5623b7717bec0d7abd224f0939eacfa7" name="a5623b7717bec0d7abd224f0939eacfa7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5623b7717bec0d7abd224f0939eacfa7">&#9670;&#160;</a></span>variablePacketLengthMode()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">int16_t CC1101::variablePacketLengthMode </td>
           <td>(</td>
-          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>maxLen</em></span><span class="paramdefsep"> = </span><span class="paramdefval">RADIOLIB_CC1101_MAX_PACKET_LENGTH</span></td><td>)</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>maxLen</em></span><span class="paramdefsep"> = </span><span class="paramdefval">RADIOLIB_CC1101_MAX_PACKET_LENGTH</span></td><td>)</td>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Set modem in variable packet length mode. </p>
@@ -2112,6 +2142,8 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>resetOnStartup</b> = 
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="group__status__codes.html">Status Codes</a> </dd></dl>
+
+<p>Reimplemented from <a class="el" href="class_physical_layer.html#a53f2989869e1f8514173eb67ced44c25">PhysicalLayer</a>.</p>
 
 </div>
 </div>

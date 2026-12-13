@@ -17,7 +17,7 @@ var class_r_f69 =
     [ "fifoAdd", "class_r_f69.html#ab6d98f3f2d964d1833e20da246a5be89", null ],
     [ "fifoGet", "class_r_f69.html#aa6886410230c654400c76ec7710d623c", null ],
     [ "finishReceive", "class_r_f69.html#a3682d05847394fe2a0758213ebb0347a", null ],
-    [ "fixedPacketLengthMode", "class_r_f69.html#a0de2a07f264839cda945faebf7319e0e", null ],
+    [ "fixedPacketLengthMode", "class_r_f69.html#a6f19435e45057049857a45e08abe02df", null ],
     [ "getChipVersion", "class_r_f69.html#a0c30202b2d52eb32f43066bc0f938638", null ],
     [ "getFrequency", "class_r_f69.html#a9dcfc774b32226bbd3a9319311dc0b20", null ],
     [ "getFrequencyDeviation", "class_r_f69.html#a75d51b91fe79aa9daf3e552923834364", null ],
@@ -58,7 +58,7 @@ var class_r_f69 =
     [ "setPreambleLength", "class_r_f69.html#ad256af61cae368ee4b14265ebb1d14fa", null ],
     [ "setPromiscuousMode", "class_r_f69.html#ae004326d663a9d6a9c30e792aa368b49", null ],
     [ "setRSSIThreshold", "class_r_f69.html#afcb723ae58d6519e5b95d017d2beb78a", null ],
-    [ "setRxBandwidth", "class_r_f69.html#ab1ab4bdb53396188bf93e889b3b6ddfd", null ],
+    [ "setRxBandwidth", "class_r_f69.html#ac8f1fc3d4feaceab4563e278c9a20351", null ],
     [ "setSyncWord", "class_r_f69.html#abac36a862c95b2c88e63fbce78953c46", null ],
     [ "setSyncWord", "class_r_f69.html#a53cfd97f9d8d365d76d0b4aa03b96a1e", null ],
     [ "sleep", "class_r_f69.html#adec9debf69f5ee846a5b6e34831ade3c", null ],
@@ -71,5 +71,5 @@ var class_r_f69 =
     [ "transmit", "class_r_f69.html#a492b2d057dd803c3884fa1adc8e22534", null ],
     [ "transmit", "class_r_f69.html#a8d68f041b20ed765f2ff2fbdff06171f", null ],
     [ "transmitDirect", "class_r_f69.html#a222682569338abb49d6952430b6eebdd", null ],
-    [ "variablePacketLengthMode", "class_r_f69.html#af434c67aabe02258ee6696a59973617b", null ]
+    [ "variablePacketLengthMode", "class_r_f69.html#aee7d5b72c6d25685890939a838e78fbb", null ]
 ];

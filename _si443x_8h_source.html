@@ -699,7 +699,7 @@ $(function(){initNavTree('_si443x_8h_source.html','',''); });
 <div class="line"><a id="l00704" name="l00704"></a><span class="lineno">  704</span></div>
 <div class="line"><a id="l00710" name="l00710"></a><span class="lineno">  710</span>    int16_t <a class="code hl_function" href="class_si443x.html#a8cfe8e70f1d675bf9ad8617769e05030">setFrequencyDeviation</a>(uint32_t freqDev) <span class="keyword">override</span>;</div>
 <div class="line"><a id="l00711" name="l00711"></a><span class="lineno">  711</span></div>
-<div class="line"><a id="l00717" name="l00717"></a><span class="lineno">  717</span>    int16_t <a class="code hl_function" href="class_si443x.html#ab8d517e3f768207dd87a925e3a2b5e1e">setRxBandwidth</a>(uint32_t rxBw);</div>
+<div class="line"><a id="l00717" name="l00717"></a><span class="lineno">  717</span>    int16_t <a class="code hl_function" href="class_si443x.html#a6a540978a8fa96ab9d47ad8adbd9a7cd">setRxBandwidth</a>(uint32_t rxBw) <span class="keyword">override</span>;</div>
 <div class="line"><a id="l00718" name="l00718"></a><span class="lineno">  718</span></div>
 <div class="line"><a id="l00724" name="l00724"></a><span class="lineno">  724</span>    int16_t <a class="code hl_function" href="class_si443x.html#af257fb09afaa6162e1506cfe87b219b3">setSyncWord</a>(uint8_t* syncWord, <span class="keywordtype">size_t</span> len) <span class="keyword">override</span>;</div>
 <div class="line"><a id="l00725" name="l00725"></a><span class="lineno">  725</span></div>
@@ -721,53 +721,55 @@ $(function(){initNavTree('_si443x_8h_source.html','',''); });
 <div class="line"><a id="l00781" name="l00781"></a><span class="lineno">  781</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_si443x.html#a2bff9ba621ad00964bdfc72dd374a50b">readBit</a>(uint32_t pin) <span class="keyword">override</span>;</div>
 <div class="line"><a id="l00782" name="l00782"></a><span class="lineno">  782</span><span class="preprocessor">    #endif</span></div>
 <div class="line"><a id="l00783" name="l00783"></a><span class="lineno">  783</span></div>
-<div class="line"><a id="l00789" name="l00789"></a><span class="lineno">  789</span>    int16_t <a class="code hl_function" href="class_si443x.html#ad2b3a961a99d9e8f3a7ead6e8b69e858">fixedPacketLengthMode</a>(uint8_t len = RADIOLIB_SI443X_MAX_PACKET_LENGTH);</div>
+<div class="line"><a id="l00789" name="l00789"></a><span class="lineno">  789</span>    int16_t <a class="code hl_function" href="class_si443x.html#ab84e407b9f913d517a9525372a53c274">fixedPacketLengthMode</a>(<span class="keywordtype">size_t</span> len = RADIOLIB_SI443X_MAX_PACKET_LENGTH) <span class="keyword">override</span>;</div>
 <div class="line"><a id="l00790" name="l00790"></a><span class="lineno">  790</span></div>
-<div class="line"><a id="l00796" name="l00796"></a><span class="lineno">  796</span>    int16_t <a class="code hl_function" href="class_si443x.html#abcca8ab4a1229efb5e7c6b09e564a48a">variablePacketLengthMode</a>(uint8_t maxLen = RADIOLIB_SI443X_MAX_PACKET_LENGTH);</div>
+<div class="line"><a id="l00796" name="l00796"></a><span class="lineno">  796</span>    int16_t <a class="code hl_function" href="class_si443x.html#a7b15697a058b94adb1924107970680fa">variablePacketLengthMode</a>(<span class="keywordtype">size_t</span> maxLen = RADIOLIB_SI443X_MAX_PACKET_LENGTH) <span class="keyword">override</span>;</div>
 <div class="line"><a id="l00797" name="l00797"></a><span class="lineno">  797</span></div>
 <div class="line"><a id="l00802" name="l00802"></a><span class="lineno">  802</span>    uint32_t <a class="code hl_function" href="class_si443x.html#adaf6256b4de1607da2122c23c528de3a">getIrqFlags</a>() <span class="keyword">override</span>;</div>
 <div class="line"><a id="l00803" name="l00803"></a><span class="lineno">  803</span></div>
 <div class="line"><a id="l00809" name="l00809"></a><span class="lineno">  809</span>    int16_t <a class="code hl_function" href="class_si443x.html#a1cf4a145680562c66474267cbcf5c630">clearIrqFlags</a>(uint32_t irq) <span class="keyword">override</span>;</div>
 <div class="line"><a id="l00810" name="l00810"></a><span class="lineno">  810</span></div>
 <div class="line"><a id="l00817" name="l00817"></a><span class="lineno">  817</span>    int16_t <a class="code hl_function" href="class_si443x.html#acfed9533c8830ecf1253fab3625ca6d2">setCRC</a>(<span class="keywordtype">bool</span> enable, <span class="keywordtype">bool</span> mode = <span class="keyword">false</span>);</div>
-<div class="line"><a id="l00818" name="l00818"></a><span class="lineno">  818</span> </div>
-<div class="line"><a id="l00819" name="l00819"></a><span class="lineno">  819</span><span class="preprocessor">#if !RADIOLIB_GODMODE &amp;&amp; !RADIOLIB_LOW_LEVEL</span></div>
-<div class="line"><a id="l00820" name="l00820"></a><span class="lineno">  820</span>  <span class="keyword">protected</span>:</div>
-<div class="line"><a id="l00821" name="l00821"></a><span class="lineno">  821</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00822" name="l00822"></a><span class="lineno">  822</span>    <a class="code hl_class" href="class_module.html">Module</a>* getMod() <span class="keyword">override</span>;</div>
-<div class="line"><a id="l00823" name="l00823"></a><span class="lineno">  823</span> </div>
-<div class="line"><a id="l00824" name="l00824"></a><span class="lineno">  824</span><span class="preprocessor">#if !RADIOLIB_GODMODE</span></div>
-<div class="line"><a id="l00825" name="l00825"></a><span class="lineno">  825</span>  <span class="keyword">protected</span>:</div>
-<div class="line"><a id="l00826" name="l00826"></a><span class="lineno">  826</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00827" name="l00827"></a><span class="lineno">  827</span>    int16_t setFrequencyRaw(uint32_t newFreq);</div>
-<div class="line"><a id="l00828" name="l00828"></a><span class="lineno">  828</span> </div>
-<div class="line"><a id="l00829" name="l00829"></a><span class="lineno">  829</span><span class="preprocessor">#if !RADIOLIB_GODMODE</span></div>
-<div class="line"><a id="l00830" name="l00830"></a><span class="lineno">  830</span>  <span class="keyword">private</span>:</div>
-<div class="line"><a id="l00831" name="l00831"></a><span class="lineno">  831</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00832" name="l00832"></a><span class="lineno">  832</span>    <a class="code hl_class" href="class_module.html">Module</a>* mod;</div>
-<div class="line"><a id="l00833" name="l00833"></a><span class="lineno">  833</span> </div>
-<div class="line"><a id="l00834" name="l00834"></a><span class="lineno">  834</span>    uint32_t bitRate = 0;</div>
-<div class="line"><a id="l00835" name="l00835"></a><span class="lineno">  835</span>    uint32_t frequencyDev = 0;</div>
-<div class="line"><a id="l00836" name="l00836"></a><span class="lineno">  836</span>    uint32_t frequency = 0;</div>
-<div class="line"><a id="l00837" name="l00837"></a><span class="lineno">  837</span> </div>
-<div class="line"><a id="l00838" name="l00838"></a><span class="lineno">  838</span>    <span class="keywordtype">size_t</span> packetLength = 0;</div>
-<div class="line"><a id="l00839" name="l00839"></a><span class="lineno">  839</span>    <span class="keywordtype">bool</span> packetLengthQueried = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00840" name="l00840"></a><span class="lineno">  840</span>    uint8_t packetLengthConfig = RADIOLIB_SI443X_FIXED_PACKET_LENGTH_ON;</div>
-<div class="line"><a id="l00841" name="l00841"></a><span class="lineno">  841</span>    <span class="keywordtype">bool</span> crcEnabled = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00842" name="l00842"></a><span class="lineno">  842</span> </div>
-<div class="line"><a id="l00843" name="l00843"></a><span class="lineno">  843</span>    <span class="keywordtype">bool</span> findChip();</div>
-<div class="line"><a id="l00844" name="l00844"></a><span class="lineno">  844</span>    <span class="keywordtype">void</span> clearIrqStatus();</div>
-<div class="line"><a id="l00845" name="l00845"></a><span class="lineno">  845</span>    <span class="keywordtype">void</span> clearFIFO(<span class="keywordtype">size_t</span> count);</div>
-<div class="line"><a id="l00846" name="l00846"></a><span class="lineno">  846</span>    int16_t config();</div>
-<div class="line"><a id="l00847" name="l00847"></a><span class="lineno">  847</span>    int16_t updateClockRecovery();</div>
-<div class="line"><a id="l00848" name="l00848"></a><span class="lineno">  848</span>    int16_t directMode();</div>
-<div class="line"><a id="l00849" name="l00849"></a><span class="lineno">  849</span>    int16_t setPacketMode(uint8_t mode, uint8_t len);</div>
-<div class="line"><a id="l00850" name="l00850"></a><span class="lineno">  850</span>};</div>
+<div class="line"><a id="l00818" name="l00818"></a><span class="lineno">  818</span></div>
+<div class="line"><a id="l00830" name="l00830"></a><span class="lineno">  830</span>    int16_t <a class="code hl_function" href="class_si443x.html#acfed9533c8830ecf1253fab3625ca6d2">setCRC</a>(uint8_t len, uint32_t initial = 0x1D0F, uint32_t polynomial = 0x1021, <span class="keywordtype">bool</span> inverted = <span class="keyword">true</span>) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00831" name="l00831"></a><span class="lineno">  831</span> </div>
+<div class="line"><a id="l00832" name="l00832"></a><span class="lineno">  832</span><span class="preprocessor">#if !RADIOLIB_GODMODE &amp;&amp; !RADIOLIB_LOW_LEVEL</span></div>
+<div class="line"><a id="l00833" name="l00833"></a><span class="lineno">  833</span>  <span class="keyword">protected</span>:</div>
+<div class="line"><a id="l00834" name="l00834"></a><span class="lineno">  834</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00835" name="l00835"></a><span class="lineno">  835</span>    <a class="code hl_class" href="class_module.html">Module</a>* getMod() <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00836" name="l00836"></a><span class="lineno">  836</span> </div>
+<div class="line"><a id="l00837" name="l00837"></a><span class="lineno">  837</span><span class="preprocessor">#if !RADIOLIB_GODMODE</span></div>
+<div class="line"><a id="l00838" name="l00838"></a><span class="lineno">  838</span>  <span class="keyword">protected</span>:</div>
+<div class="line"><a id="l00839" name="l00839"></a><span class="lineno">  839</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00840" name="l00840"></a><span class="lineno">  840</span>    int16_t setFrequencyRaw(uint32_t newFreq);</div>
+<div class="line"><a id="l00841" name="l00841"></a><span class="lineno">  841</span> </div>
+<div class="line"><a id="l00842" name="l00842"></a><span class="lineno">  842</span><span class="preprocessor">#if !RADIOLIB_GODMODE</span></div>
+<div class="line"><a id="l00843" name="l00843"></a><span class="lineno">  843</span>  <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00844" name="l00844"></a><span class="lineno">  844</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00845" name="l00845"></a><span class="lineno">  845</span>    <a class="code hl_class" href="class_module.html">Module</a>* mod;</div>
+<div class="line"><a id="l00846" name="l00846"></a><span class="lineno">  846</span> </div>
+<div class="line"><a id="l00847" name="l00847"></a><span class="lineno">  847</span>    uint32_t bitRate = 0;</div>
+<div class="line"><a id="l00848" name="l00848"></a><span class="lineno">  848</span>    uint32_t frequencyDev = 0;</div>
+<div class="line"><a id="l00849" name="l00849"></a><span class="lineno">  849</span>    uint32_t frequency = 0;</div>
+<div class="line"><a id="l00850" name="l00850"></a><span class="lineno">  850</span> </div>
+<div class="line"><a id="l00851" name="l00851"></a><span class="lineno">  851</span>    <span class="keywordtype">size_t</span> packetLength = 0;</div>
+<div class="line"><a id="l00852" name="l00852"></a><span class="lineno">  852</span>    <span class="keywordtype">bool</span> packetLengthQueried = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00853" name="l00853"></a><span class="lineno">  853</span>    uint8_t packetLengthConfig = RADIOLIB_SI443X_FIXED_PACKET_LENGTH_ON;</div>
+<div class="line"><a id="l00854" name="l00854"></a><span class="lineno">  854</span>    <span class="keywordtype">bool</span> crcEnabled = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00855" name="l00855"></a><span class="lineno">  855</span> </div>
+<div class="line"><a id="l00856" name="l00856"></a><span class="lineno">  856</span>    <span class="keywordtype">bool</span> findChip();</div>
+<div class="line"><a id="l00857" name="l00857"></a><span class="lineno">  857</span>    <span class="keywordtype">void</span> clearIrqStatus();</div>
+<div class="line"><a id="l00858" name="l00858"></a><span class="lineno">  858</span>    <span class="keywordtype">void</span> clearFIFO(<span class="keywordtype">size_t</span> count);</div>
+<div class="line"><a id="l00859" name="l00859"></a><span class="lineno">  859</span>    int16_t config();</div>
+<div class="line"><a id="l00860" name="l00860"></a><span class="lineno">  860</span>    int16_t updateClockRecovery();</div>
+<div class="line"><a id="l00861" name="l00861"></a><span class="lineno">  861</span>    int16_t directMode();</div>
+<div class="line"><a id="l00862" name="l00862"></a><span class="lineno">  862</span>    int16_t setPacketMode(uint8_t mode, <span class="keywordtype">size_t</span> len);</div>
+<div class="line"><a id="l00863" name="l00863"></a><span class="lineno">  863</span>};</div>
 </div>
-<div class="line"><a id="l00851" name="l00851"></a><span class="lineno">  851</span> </div>
-<div class="line"><a id="l00852" name="l00852"></a><span class="lineno">  852</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00853" name="l00853"></a><span class="lineno">  853</span> </div>
-<div class="line"><a id="l00854" name="l00854"></a><span class="lineno">  854</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00864" name="l00864"></a><span class="lineno">  864</span> </div>
+<div class="line"><a id="l00865" name="l00865"></a><span class="lineno">  865</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00866" name="l00866"></a><span class="lineno">  866</span> </div>
+<div class="line"><a id="l00867" name="l00867"></a><span class="lineno">  867</span><span class="preprocessor">#endif</span></div>
 <div class="ttc" id="aclass_module_html"><div class="ttname"><a href="class_module.html">Module</a></div><div class="ttdoc">Implements all common low-level methods to control the wireless module. Every module class contains o...</div><div class="ttdef"><b>Definition</b> Module.h:74</div></div>
 <div class="ttc" id="aclass_physical_layer_html_a3563453988a83d22dd07d4691543a300"><div class="ttname"><a href="class_physical_layer.html#a3563453988a83d22dd07d4691543a300">PhysicalLayer::readData</a></div><div class="ttdeci">virtual int16_t readData(uint8_t *data, size_t len)</div><div class="ttdoc">Reads data that was received after calling startReceive method.</div><div class="ttdef"><b>Definition</b> PhysicalLayer.cpp:255</div></div>
 <div class="ttc" id="aclass_physical_layer_html_a492b2d057dd803c3884fa1adc8e22534"><div class="ttname"><a href="class_physical_layer.html#a492b2d057dd803c3884fa1adc8e22534">PhysicalLayer::transmit</a></div><div class="ttdeci">int16_t transmit(const char *str, uint8_t addr=0)</div><div class="ttdoc">C-string transmit method.</div><div class="ttdef"><b>Definition</b> PhysicalLayer.cpp:53</div></div>
@@ -789,16 +791,16 @@ $(function(){initNavTree('_si443x_8h_source.html','',''); });
 <div class="ttc" id="aclass_si443x_html_a5a86a2032c4b876c1c8e4a7cf4730c99"><div class="ttname"><a href="class_si443x.html#a5a86a2032c4b876c1c8e4a7cf4730c99">Si443x::transmitDirect</a></div><div class="ttdeci">int16_t transmitDirect(uint32_t frf=0) override</div><div class="ttdoc">Enables direct transmission mode. While in direct mode, the module will not be able to transmit or re...</div><div class="ttdef"><b>Definition</b> Si443x.cpp:153</div></div>
 <div class="ttc" id="aclass_si443x_html_a616eb24c4b11c5d39caaade160be8092"><div class="ttname"><a href="class_si443x.html#a616eb24c4b11c5d39caaade160be8092">Si443x::packetMode</a></div><div class="ttdeci">int16_t packetMode()</div><div class="ttdoc">Disables direct mode and enables packet mode, allowing the module to receive packets.</div><div class="ttdef"><b>Definition</b> Si443x.cpp:208</div></div>
 <div class="ttc" id="aclass_si443x_html_a63e632595e968202190396e92cb70897"><div class="ttname"><a href="class_si443x.html#a63e632595e968202190396e92cb70897">Si443x::finishReceive</a></div><div class="ttdeci">int16_t finishReceive() override</div><div class="ttdoc">Clean up after reception is done.</div><div class="ttdef"><b>Definition</b> Si443x.cpp:324</div></div>
+<div class="ttc" id="aclass_si443x_html_a6a540978a8fa96ab9d47ad8adbd9a7cd"><div class="ttname"><a href="class_si443x.html#a6a540978a8fa96ab9d47ad8adbd9a7cd">Si443x::setRxBandwidth</a></div><div class="ttdeci">int16_t setRxBandwidth(uint32_t rxBw) override</div><div class="ttdoc">Sets receiver bandwidth. Allowed values range from 2.6 to 620.7 kHz.</div><div class="ttdef"><b>Definition</b> Si443x.cpp:380</div></div>
+<div class="ttc" id="aclass_si443x_html_a7b15697a058b94adb1924107970680fa"><div class="ttname"><a href="class_si443x.html#a7b15697a058b94adb1924107970680fa">Si443x::variablePacketLengthMode</a></div><div class="ttdeci">int16_t variablePacketLengthMode(size_t maxLen=RADIOLIB_SI443X_MAX_PACKET_LENGTH) override</div><div class="ttdoc">Set modem in variable packet length mode.</div><div class="ttdef"><b>Definition</b> Si443x.cpp:560</div></div>
 <div class="ttc" id="aclass_si443x_html_a8c8b65dd06a07efe7bb8043be8d6e132"><div class="ttname"><a href="class_si443x.html#a8c8b65dd06a07efe7bb8043be8d6e132">Si443x::setBitRate</a></div><div class="ttdeci">int16_t setBitRate(uint32_t br) override</div><div class="ttdoc">Sets FSK bit rate. Allowed values range from 123 bps to 256 kbps.</div><div class="ttdef"><b>Definition</b> Si443x.cpp:333</div></div>
 <div class="ttc" id="aclass_si443x_html_a8cfe8e70f1d675bf9ad8617769e05030"><div class="ttname"><a href="class_si443x.html#a8cfe8e70f1d675bf9ad8617769e05030">Si443x::setFrequencyDeviation</a></div><div class="ttdeci">int16_t setFrequencyDeviation(uint32_t freqDev) override</div><div class="ttdoc">Sets FSK frequency deviation from carrier frequency. Allowed values range from 625 Hz to 320 kHz.</div><div class="ttdef"><b>Definition</b> Si443x.cpp:362</div></div>
 <div class="ttc" id="aclass_si443x_html_ab0cc51d6b4264acf8e3e49a3a490dee9"><div class="ttname"><a href="class_si443x.html#ab0cc51d6b4264acf8e3e49a3a490dee9">Si443x::sleep</a></div><div class="ttdeci">int16_t sleep() override</div><div class="ttdoc">Sets the module to sleep to save power. Module will not be able to transmit or receive any data while...</div><div class="ttdef"><b>Definition</b> Si443x.cpp:127</div></div>
-<div class="ttc" id="aclass_si443x_html_ab8d517e3f768207dd87a925e3a2b5e1e"><div class="ttname"><a href="class_si443x.html#ab8d517e3f768207dd87a925e3a2b5e1e">Si443x::setRxBandwidth</a></div><div class="ttdeci">int16_t setRxBandwidth(uint32_t rxBw)</div><div class="ttdoc">Sets receiver bandwidth. Allowed values range from 2.6 to 620.7 kHz.</div><div class="ttdef"><b>Definition</b> Si443x.cpp:380</div></div>
-<div class="ttc" id="aclass_si443x_html_abcca8ab4a1229efb5e7c6b09e564a48a"><div class="ttname"><a href="class_si443x.html#abcca8ab4a1229efb5e7c6b09e564a48a">Si443x::variablePacketLengthMode</a></div><div class="ttdeci">int16_t variablePacketLengthMode(uint8_t maxLen=RADIOLIB_SI443X_MAX_PACKET_LENGTH)</div><div class="ttdoc">Set modem in variable packet length mode.</div><div class="ttdef"><b>Definition</b> Si443x.cpp:560</div></div>
+<div class="ttc" id="aclass_si443x_html_ab84e407b9f913d517a9525372a53c274"><div class="ttname"><a href="class_si443x.html#ab84e407b9f913d517a9525372a53c274">Si443x::fixedPacketLengthMode</a></div><div class="ttdeci">int16_t fixedPacketLengthMode(size_t len=RADIOLIB_SI443X_MAX_PACKET_LENGTH) override</div><div class="ttdoc">Set modem in fixed packet length mode.</div><div class="ttdef"><b>Definition</b> Si443x.cpp:556</div></div>
 <div class="ttc" id="aclass_si443x_html_abe95dc71478e90c5fdf3473a84f89149"><div class="ttname"><a href="class_si443x.html#abe95dc71478e90c5fdf3473a84f89149">Si443x::begin</a></div><div class="ttdeci">int16_t begin(uint32_t br, uint32_t freqDev, uint32_t rxBw, uint8_t preambleLen)</div><div class="ttdoc">Initialization method.</div><div class="ttdef"><b>Definition</b> Si443x.cpp:12</div></div>
 <div class="ttc" id="aclass_si443x_html_ac45d2776df3ff338db154ead143fb7b8"><div class="ttname"><a href="class_si443x.html#ac45d2776df3ff338db154ead143fb7b8">Si443x::standby</a></div><div class="ttdeci">int16_t standby() override</div><div class="ttdoc">Sets the module to standby (with XTAL on).</div><div class="ttdef"><b>Definition</b> Si443x.cpp:143</div></div>
 <div class="ttc" id="aclass_si443x_html_acfed9533c8830ecf1253fab3625ca6d2"><div class="ttname"><a href="class_si443x.html#acfed9533c8830ecf1253fab3625ca6d2">Si443x::setCRC</a></div><div class="ttdeci">int16_t setCRC(bool enable, bool mode=false)</div><div class="ttdoc">Enables/disables CRC of transmitted or received packets.</div><div class="ttdef"><b>Definition</b> Si443x.cpp:576</div></div>
 <div class="ttc" id="aclass_si443x_html_ad00ff8b58c68118ad74fee82028aa71e"><div class="ttname"><a href="class_si443x.html#ad00ff8b58c68118ad74fee82028aa71e">Si443x::readData</a></div><div class="ttdeci">int16_t readData(uint8_t *data, size_t len) override</div><div class="ttdoc">Reads data that was received after calling startReceive method. When the packet length is not known i...</div><div class="ttdef"><b>Definition</b> Si443x.cpp:290</div></div>
-<div class="ttc" id="aclass_si443x_html_ad2b3a961a99d9e8f3a7ead6e8b69e858"><div class="ttname"><a href="class_si443x.html#ad2b3a961a99d9e8f3a7ead6e8b69e858">Si443x::fixedPacketLengthMode</a></div><div class="ttdeci">int16_t fixedPacketLengthMode(uint8_t len=RADIOLIB_SI443X_MAX_PACKET_LENGTH)</div><div class="ttdoc">Set modem in fixed packet length mode.</div><div class="ttdef"><b>Definition</b> Si443x.cpp:556</div></div>
 <div class="ttc" id="aclass_si443x_html_adaf6256b4de1607da2122c23c528de3a"><div class="ttname"><a href="class_si443x.html#adaf6256b4de1607da2122c23c528de3a">Si443x::getIrqFlags</a></div><div class="ttdeci">uint32_t getIrqFlags() override</div><div class="ttdoc">Read currently active IRQ flags.</div><div class="ttdef"><b>Definition</b> Si443x.cpp:564</div></div>
 <div class="ttc" id="aclass_si443x_html_ade08c79074c7e4414d34eefa25cee168"><div class="ttname"><a href="class_si443x.html#ade08c79074c7e4414d34eefa25cee168">Si443x::setDataShaping</a></div><div class="ttdeci">int16_t setDataShaping(uint8_t sh) override</div><div class="ttdoc">Sets Gaussian filter bandwidth-time product that will be used for data shaping. Only available in FSK...</div><div class="ttdef"><b>Definition</b> Si443x.cpp:507</div></div>
 <div class="ttc" id="aclass_si443x_html_ae188dec3175a3aec96844a613e911500"><div class="ttname"><a href="class_si443x.html#ae188dec3175a3aec96844a613e911500">Si443x::startReceive</a></div><div class="ttdeci">int16_t startReceive() override</div><div class="ttdoc">Interrupt-driven receive method. IRQ will be activated when full valid packet is received.</div><div class="ttdef"><b>Definition</b> Si443x.cpp:256</div></div>

@@ -169,6 +169,12 @@ virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~PhysicalLayer</b>
 <tr class="memdesc:a4653baad41c2808c4ffd1c5c31b3cccb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets LR-FHSS configuration. Must be implemented in module class.  <br /></td></tr>
 <tr class="memitem:aeba04366a0cf05ff3d8227c4f7c8e1e9" id="r_aeba04366a0cf05ff3d8227c4f7c8e1e9"><td class="memItemLeft" align="right" valign="top">virtual int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeba04366a0cf05ff3d8227c4f7c8e1e9">setDataShaping</a> (uint8_t sh)</td></tr>
 <tr class="memdesc:aeba04366a0cf05ff3d8227c4f7c8e1e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets GFSK data shaping. Only available in FSK mode. Must be implemented in module class.  <br /></td></tr>
+<tr class="memitem:afe0f3ab955fe5f064327e480d8c8d766" id="r_afe0f3ab955fe5f064327e480d8c8d766"><td class="memItemLeft" align="right" valign="top">virtual int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afe0f3ab955fe5f064327e480d8c8d766">setRxBandwidth</a> (uint32_t rxBw)</td></tr>
+<tr class="memdesc:afe0f3ab955fe5f064327e480d8c8d766"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the FSK receiver bandwidth. Must be implemented in module class.  <br /></td></tr>
+<tr class="memitem:ae2bf76b958c0690094257b6ba55d5212" id="r_ae2bf76b958c0690094257b6ba55d5212"><td class="memItemLeft" align="right" valign="top">virtual int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae2bf76b958c0690094257b6ba55d5212">fixedPacketLengthMode</a> (size_t len)</td></tr>
+<tr class="memdesc:ae2bf76b958c0690094257b6ba55d5212"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the modem to fixed packet length mode. Must be implemented in module class.  <br /></td></tr>
+<tr class="memitem:a53f2989869e1f8514173eb67ced44c25" id="r_a53f2989869e1f8514173eb67ced44c25"><td class="memItemLeft" align="right" valign="top">virtual int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a53f2989869e1f8514173eb67ced44c25">variablePacketLengthMode</a> (size_t maxLen)</td></tr>
+<tr class="memdesc:a53f2989869e1f8514173eb67ced44c25"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the modem to variable packet length mode. Must be implemented in module class.  <br /></td></tr>
 <tr class="memitem:acb45b2342400a03a914a91d2ac7fb488" id="r_acb45b2342400a03a914a91d2ac7fb488"><td class="memItemLeft" align="right" valign="top">virtual int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acb45b2342400a03a914a91d2ac7fb488">setEncoding</a> (uint8_t encoding)</td></tr>
 <tr class="memdesc:acb45b2342400a03a914a91d2ac7fb488"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets FSK data encoding. Only available in FSK mode. Must be implemented in module class.  <br /></td></tr>
 <tr class="memitem:a11b4c6d0bf3ae7b9ca04e9434180feab" id="r_a11b4c6d0bf3ae7b9ca04e9434180feab"><td class="memItemLeft" align="right" valign="top">virtual int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a11b4c6d0bf3ae7b9ca04e9434180feab">invertIQ</a> (bool enable)</td></tr>
@@ -187,6 +193,8 @@ virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~PhysicalLayer</b>
 <tr class="memdesc:ac5f1e0c24d8bf878f2c9fe729b6e1610"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set data rate. Must be implemented in module class if the module supports it.  <br /></td></tr>
 <tr class="memitem:a9c5c902d9f8ffe9866b7f178b14d34f6" id="r_a9c5c902d9f8ffe9866b7f178b14d34f6"><td class="memItemLeft" align="right" valign="top">virtual int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9c5c902d9f8ffe9866b7f178b14d34f6">checkDataRate</a> (<a class="el" href="union_data_rate__t.html">DataRate_t</a> dr, ModemType_t modem=RADIOLIB_MODEM_NONE)</td></tr>
 <tr class="memdesc:a9c5c902d9f8ffe9866b7f178b14d34f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check the data rate can be configured by this module. Must be implemented in module class if the module supports it.  <br /></td></tr>
+<tr class="memitem:a122378f4633648dd25f63919dfa2ffd4" id="r_a122378f4633648dd25f63919dfa2ffd4"><td class="memItemLeft" align="right" valign="top">virtual int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a122378f4633648dd25f63919dfa2ffd4">setCRC</a> (uint8_t len, uint32_t initial=0x1D0F, uint32_t polynomial=0x1021, bool inverted=true)</td></tr>
+<tr class="memdesc:a122378f4633648dd25f63919dfa2ffd4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets CRC configuration. Must be implemented in module class.  <br /></td></tr>
 <tr class="memitem:a2fe95169b5cdc8cabe1f2af66cad6ef6" id="r_a2fe95169b5cdc8cabe1f2af66cad6ef6"><td class="memItemLeft" align="right" valign="top">virtual size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2fe95169b5cdc8cabe1f2af66cad6ef6">getPacketLength</a> (bool update=true)</td></tr>
 <tr class="memdesc:a2fe95169b5cdc8cabe1f2af66cad6ef6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query modem for the packet length of received payload. Must be implemented in module class.  <br /></td></tr>
 <tr class="memitem:aabc94ab27a9ee6daaafa9b47dde5f75b" id="r_aabc94ab27a9ee6daaafa9b47dde5f75b"><td class="memItemLeft" align="right" valign="top">virtual float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aabc94ab27a9ee6daaafa9b47dde5f75b">getRSSI</a> ()</td></tr>
@@ -701,6 +709,42 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>M17Client</b></td></
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="group__status__codes.html">Status Codes</a> </dd></dl>
 
 <p>Reimplemented in <a class="el" href="class_c_c1101.html#af70ea860154cd6d2b2e2a6962e161c8f">CC1101</a>, and <a class="el" href="class_s_x127x.html#a7fd9cec52b7fbd0c69cbd861dc17549f">SX127x</a>.</p>
+
+</div>
+</div>
+<a id="ae2bf76b958c0690094257b6ba55d5212" name="ae2bf76b958c0690094257b6ba55d5212"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2bf76b958c0690094257b6ba55d5212">&#9670;&#160;</a></span>fixedPacketLengthMode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int16_t PhysicalLayer::fixedPacketLengthMode </td>
+          <td>(</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the modem to fixed packet length mode. Must be implemented in module class. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">len</td><td>Packet length in bytes. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="group__status__codes.html">Status Codes</a> </dd></dl>
+
+<p>Reimplemented in <a class="el" href="class_c_c1101.html#a94f5147809bb26cdbe6fe43e7964ca9e">CC1101</a>, <a class="el" href="class_l_r11x0.html#ad37f67caee1583819969f88b6481dd0e">LR11x0</a>, <a class="el" href="class_l_r2021.html#af5b65d8178f9ae8094e54c5ccb849245">LR2021</a>, <a class="el" href="class_r_f69.html#a6f19435e45057049857a45e08abe02df">RF69</a>, <a class="el" href="class_si443x.html#ab84e407b9f913d517a9525372a53c274">Si443x</a>, <a class="el" href="class_s_x126x.html#a742463138fa1c8f82a00ed8cff2edc27">SX126x</a>, <a class="el" href="class_s_x127x.html#ab4a005f02a2b11495859a72ddd0bbe48">SX127x</a>, and <a class="el" href="class_s_x128x.html#a9f8547e12acab5e08f4c203989c41b7f">SX128x</a>.</p>
 
 </div>
 </div>
@@ -1606,6 +1650,59 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>M17Client</b></td></
 
 </div>
 </div>
+<a id="a122378f4633648dd25f63919dfa2ffd4" name="a122378f4633648dd25f63919dfa2ffd4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a122378f4633648dd25f63919dfa2ffd4">&#9670;&#160;</a></span>setCRC()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int16_t PhysicalLayer::setCRC </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>initial</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0x1D0F</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>polynomial</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0x1021</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>inverted</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets CRC configuration. Must be implemented in module class. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">len</td><td>CRC length in bytes, set to 0 to disable CRC. </td></tr>
+    <tr><td class="paramname">initial</td><td>Initial CRC value. Defaults to 0x1D0F (CCIT CRC). </td></tr>
+    <tr><td class="paramname">polynomial</td><td>Polynomial for CRC calculation. Defaults to 0x1021 (CCIT CRC). </td></tr>
+    <tr><td class="paramname">inverted</td><td>Invert CRC bytes. Defaults to true (CCIT CRC). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="group__status__codes.html">Status Codes</a> </dd></dl>
+
+<p>Reimplemented in <a class="el" href="class_l_r11x0.html#a6441d83b2a32e978e73748fa6024757b">LR11x0</a>, <a class="el" href="class_l_r2021.html#a10a4b1c5b9c965c1681937c8ddec43db">LR2021</a>, <a class="el" href="class_si443x.html#a88ff7255f927a4791069ea09d64122ea">Si443x</a>, <a class="el" href="class_s_x126x.html#a8e0ecc2649b1247b9a7bf299404a6592">SX126x</a>, <a class="el" href="class_s_x1272.html#adf31c27d5f924a9e82ae959361ae998c">SX1272</a>, <a class="el" href="class_s_x1278.html#adf31c27d5f924a9e82ae959361ae998c">SX1278</a>, <a class="el" href="class_s_x127x.html#adf31c27d5f924a9e82ae959361ae998c">SX127x</a>, and <a class="el" href="class_s_x128x.html#acb8855a9f8530c2f5a92bcd1c8f1a96f">SX128x</a>.</p>
+
+</div>
+</div>
 <a id="ac5f1e0c24d8bf878f2c9fe729b6e1610" name="ac5f1e0c24d8bf878f2c9fe729b6e1610"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac5f1e0c24d8bf878f2c9fe729b6e1610">&#9670;&#160;</a></span>setDataRate()</h2>
 
@@ -2275,6 +2372,42 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>M17Client</b></td></
 </div><!-- fragment -->    
 </div>
 </div>
+<a id="afe0f3ab955fe5f064327e480d8c8d766" name="afe0f3ab955fe5f064327e480d8c8d766"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afe0f3ab955fe5f064327e480d8c8d766">&#9670;&#160;</a></span>setRxBandwidth()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int16_t PhysicalLayer::setRxBandwidth </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>rxBw</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the FSK receiver bandwidth. Must be implemented in module class. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rxBw</td><td>Receiver bandwidth to be set (in Hz). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="group__status__codes.html">Status Codes</a> </dd></dl>
+
+<p>Reimplemented in <a class="el" href="class_c_c1101.html#a888eefcc76af5b81a10d3dc9cbf4607a">CC1101</a>, <a class="el" href="class_l_r11x0.html#ad7d0659b9886f4d2da959d04fd068a2a">LR11x0</a>, <a class="el" href="class_l_r2021.html#a35a19bbbb6b69d69fba23796e28295fd">LR2021</a>, <a class="el" href="class_r_f69.html#ac8f1fc3d4feaceab4563e278c9a20351">RF69</a>, <a class="el" href="class_si443x.html#a6a540978a8fa96ab9d47ad8adbd9a7cd">Si443x</a>, <a class="el" href="class_s_x126x.html#a4a2f208bd7d5a5585d628cb25143748b">SX126x</a>, <a class="el" href="class_s_x127x.html#a7e49ad5ada4fecda29f88cab113a72b9">SX127x</a>, and <a class="el" href="class_s_x128x.html#ae8b4f52e2eea3aba7c4cdf9975491495">SX128x</a>.</p>
+
+</div>
+</div>
 <a id="a907472cb180263007e080b1ae6c07e8c" name="a907472cb180263007e080b1ae6c07e8c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a907472cb180263007e080b1ae6c07e8c">&#9670;&#160;</a></span>setSpreadingFactor()</h2>
 
@@ -2841,6 +2974,42 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>M17Client</b></td></
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="group__status__codes.html">Status Codes</a> </dd></dl>
 
 <p>Reimplemented in <a class="el" href="class_c_c1101.html#a240eef8fa7d838d76f3c11086dc50e46">CC1101</a>, <a class="el" href="class_external_radio.html#a25be77aea48cfbdcae05ed32b660daef">ExternalRadio</a>, <a class="el" href="class_l_r11x0.html#ae077957969f6274a53f63b314b6f1359">LR11x0</a>, <a class="el" href="class_l_r2021.html#a670691f6a40a82f2e6b25e90c4200f57">LR2021</a>, <a class="el" href="classn_r_f24.html#a090bb64f65309efabfa1ffd86daa2303">nRF24</a>, <a class="el" href="class_r_f69.html#a222682569338abb49d6952430b6eebdd">RF69</a>, <a class="el" href="class_si443x.html#a5a86a2032c4b876c1c8e4a7cf4730c99">Si443x</a>, <a class="el" href="class_s_x126x.html#a921aa8afb8d33b2660731c1f8d67664b">SX126x</a>, <a class="el" href="class_s_x127x.html#aefeeb9f7192e11a75b5dfb1ab8488e84">SX127x</a>, and <a class="el" href="class_s_x128x.html#a53892566b0259d348158efe3c3c3601a">SX128x</a>.</p>
+
+</div>
+</div>
+<a id="a53f2989869e1f8514173eb67ced44c25" name="a53f2989869e1f8514173eb67ced44c25"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a53f2989869e1f8514173eb67ced44c25">&#9670;&#160;</a></span>variablePacketLengthMode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int16_t PhysicalLayer::variablePacketLengthMode </td>
+          <td>(</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>maxLen</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the modem to variable packet length mode. Must be implemented in module class. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">maxLen</td><td>Maximum packet length in bytes. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="group__status__codes.html">Status Codes</a> </dd></dl>
+
+<p>Reimplemented in <a class="el" href="class_c_c1101.html#a5623b7717bec0d7abd224f0939eacfa7">CC1101</a>, <a class="el" href="class_l_r11x0.html#a7d41544392937cc780a344aa02749b76">LR11x0</a>, <a class="el" href="class_l_r2021.html#ada985d5c53e87e7b0953813cedd69eb1">LR2021</a>, <a class="el" href="class_r_f69.html#aee7d5b72c6d25685890939a838e78fbb">RF69</a>, <a class="el" href="class_si443x.html#a7b15697a058b94adb1924107970680fa">Si443x</a>, <a class="el" href="class_s_x126x.html#aa364ca5ec4ec632b07671e192abe7fd2">SX126x</a>, <a class="el" href="class_s_x127x.html#af75b00742b4d4b62ca0d2d7fa9c5935d">SX127x</a>, and <a class="el" href="class_s_x128x.html#a081506619f62cd1b87c7c78811a38d29">SX128x</a>.</p>
 
 </div>
 </div>

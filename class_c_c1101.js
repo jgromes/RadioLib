@@ -12,7 +12,7 @@ var class_c_c1101 =
     [ "enableSyncWordFiltering", "class_c_c1101.html#a770a84c72e16909de76965fded8a2bd5", null ],
     [ "finishReceive", "class_c_c1101.html#aebd7dac7d846ff25a86b5a3f6e196a6b", null ],
     [ "finishTransmit", "class_c_c1101.html#af70ea860154cd6d2b2e2a6962e161c8f", null ],
-    [ "fixedPacketLengthMode", "class_c_c1101.html#ad25ad96cddf62273bffd601384d22275", null ],
+    [ "fixedPacketLengthMode", "class_c_c1101.html#a94f5147809bb26cdbe6fe43e7964ca9e", null ],
     [ "getChipVersion", "class_c_c1101.html#a2a4c6e622dffd2788d8ac52d708b0705", null ],
     [ "getFrequencyDeviation", "class_c_c1101.html#a6e3ff67eafcabf8fdf8bf9ed1ce6cf28", null ],
     [ "getLQI", "class_c_c1101.html#a59ca9e8956e308159949638bf327e5fb", null ],
@@ -43,7 +43,7 @@ var class_c_c1101 =
     [ "setOutputPower", "class_c_c1101.html#a5d6dce30fc7da668975b6da663784cdf", null ],
     [ "setPreambleLength", "class_c_c1101.html#adfbf959601f2aab540f38a75f625dcbb", null ],
     [ "setPromiscuousMode", "class_c_c1101.html#ac1155543b27e46fa27aa4c9180da18bb", null ],
-    [ "setRxBandwidth", "class_c_c1101.html#a1725192aa9e68e9cc2f52feb144dbfa4", null ],
+    [ "setRxBandwidth", "class_c_c1101.html#a888eefcc76af5b81a10d3dc9cbf4607a", null ],
     [ "setSyncWord", "class_c_c1101.html#aa41a718b6165c6d3561ab0cd46bf17cc", null ],
     [ "setSyncWord", "class_c_c1101.html#ab299f0802f004c89ddab7c9192cd52ac", null ],
     [ "setSyncWord", "class_c_c1101.html#a3cd89952e0f6c4e463ec550ab226a428", null ],
@@ -58,5 +58,5 @@ var class_c_c1101 =
     [ "transmit", "class_c_c1101.html#a5086eb8a27aa842e94d1df54f385c39b", null ],
     [ "transmitDirect", "class_c_c1101.html#a240eef8fa7d838d76f3c11086dc50e46", null ],
     [ "transmitDirectAsync", "class_c_c1101.html#aef7c152858537a40e71cf133962cb893", null ],
-    [ "variablePacketLengthMode", "class_c_c1101.html#a50b9e73d2d82a4cd03841f465825b73f", null ]
+    [ "variablePacketLengthMode", "class_c_c1101.html#a5623b7717bec0d7abd224f0939eacfa7", null ]
 ];

@@ -210,16 +210,16 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a3c78e103fcf6e6fd9bd7e654041e2b98"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets preamble length for LoRa or GFSK modem. Allowed values range from 1 to 65535.  <br /></td></tr>
 <tr class="memitem:a6a0d035d07550c989ad1a21f26e67afc" id="r_a6a0d035d07550c989ad1a21f26e67afc"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6a0d035d07550c989ad1a21f26e67afc">setTCXO</a> (RadioLibTCXOVoltage_t voltage, uint32_t delay=1000000)</td></tr>
 <tr class="memdesc:a6a0d035d07550c989ad1a21f26e67afc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets TCXO (Temperature Compensated Crystal Oscillator) configuration.  <br /></td></tr>
-<tr class="memitem:a508d4b44df2968fee363102c3fa528fc" id="r_a508d4b44df2968fee363102c3fa528fc"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a508d4b44df2968fee363102c3fa528fc">setCRC</a> (uint8_t len, uint32_t initial=0x00001D0FUL, uint32_t polynomial=0x00001021UL, bool inverted=true)</td></tr>
-<tr class="memdesc:a508d4b44df2968fee363102c3fa528fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets CRC configuration.  <br /></td></tr>
+<tr class="memitem:a10a4b1c5b9c965c1681937c8ddec43db" id="r_a10a4b1c5b9c965c1681937c8ddec43db"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a10a4b1c5b9c965c1681937c8ddec43db">setCRC</a> (uint8_t len, uint32_t initial=0x00001D0FUL, uint32_t polynomial=0x00001021UL, bool inverted=true) override</td></tr>
+<tr class="memdesc:a10a4b1c5b9c965c1681937c8ddec43db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets CRC configuration.  <br /></td></tr>
 <tr class="memitem:a6f382f3585b68e5329e7392a3026acb5" id="r_a6f382f3585b68e5329e7392a3026acb5"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6f382f3585b68e5329e7392a3026acb5">invertIQ</a> (bool enable) override</td></tr>
 <tr class="memdesc:a6f382f3585b68e5329e7392a3026acb5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enable/disable inversion of the I and Q signals.  <br /></td></tr>
 <tr class="memitem:a3ec0662cb9286caefb5b3cccd47e1121" id="r_a3ec0662cb9286caefb5b3cccd47e1121"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3ec0662cb9286caefb5b3cccd47e1121">setBitRate</a> (uint32_t br) override</td></tr>
 <tr class="memdesc:a3ec0662cb9286caefb5b3cccd47e1121"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets GFSK bit rate. Allowed values range from 500 bps to 2 Mbps.  <br /></td></tr>
 <tr class="memitem:a18085cd4ab97627f99a4cb38d45faaaf" id="r_a18085cd4ab97627f99a4cb38d45faaaf"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a18085cd4ab97627f99a4cb38d45faaaf">setFrequencyDeviation</a> (uint32_t freqDev) override</td></tr>
 <tr class="memdesc:a18085cd4ab97627f99a4cb38d45faaaf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets GFSK frequency deviation. Allowed values range from 600 Hz to 500 kHz.  <br /></td></tr>
-<tr class="memitem:a32cbb883c654e59d19b50b5eae36c992" id="r_a32cbb883c654e59d19b50b5eae36c992"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a32cbb883c654e59d19b50b5eae36c992">setRxBandwidth</a> (uint32_t rxBw)</td></tr>
-<tr class="memdesc:a32cbb883c654e59d19b50b5eae36c992"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets GFSK receiver bandwidth. Allowed values are 4.8, 5.8, 7.3, 9.7, 11.7, 14.6, 19.5, 23.4, 29.3, 39.0, 46.9, 58.6, 78.2, 93.8, 117.3, 156.2, 187.2, 234.3, 312.0, 373.6 and 467.0 kHz.  <br /></td></tr>
+<tr class="memitem:a35a19bbbb6b69d69fba23796e28295fd" id="r_a35a19bbbb6b69d69fba23796e28295fd"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a35a19bbbb6b69d69fba23796e28295fd">setRxBandwidth</a> (uint32_t rxBw) override</td></tr>
+<tr class="memdesc:a35a19bbbb6b69d69fba23796e28295fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets GFSK receiver bandwidth. Allowed values are 4.8, 5.8, 7.3, 9.7, 11.7, 14.6, 19.5, 23.4, 29.3, 39.0, 46.9, 58.6, 78.2, 93.8, 117.3, 156.2, 187.2, 234.3, 312.0, 373.6 and 467.0 kHz.  <br /></td></tr>
 <tr class="memitem:ab67fef9d1e4719d51871100e058be93d" id="r_ab67fef9d1e4719d51871100e058be93d"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab67fef9d1e4719d51871100e058be93d">setSyncWord</a> (uint8_t *syncWord, size_t len) override</td></tr>
 <tr class="memdesc:ab67fef9d1e4719d51871100e058be93d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets GFSK sync word in the form of array of up to 8 bytes.  <br /></td></tr>
 <tr class="memitem:abecc461944b46e15a4573288a752a4c2" id="r_abecc461944b46e15a4573288a752a4c2"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abecc461944b46e15a4573288a752a4c2">setNodeAddress</a> (uint8_t nodeAddr)</td></tr>
@@ -232,10 +232,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a99bda2205aacb19befd05f5bdd021a65"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets time-bandwidth product of Gaussian filter applied for shaping. Allowed values are RADIOLIB_SHAPING_0_3, RADIOLIB_SHAPING_0_5, RADIOLIB_SHAPING_0_7 or RADIOLIB_SHAPING_1_0. Set to RADIOLIB_SHAPING_NONE to disable data shaping.  <br /></td></tr>
 <tr class="memitem:a6a65db5e1dbe5f3ff72021e4acad6c40" id="r_a6a65db5e1dbe5f3ff72021e4acad6c40"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6a65db5e1dbe5f3ff72021e4acad6c40">setEncoding</a> (uint8_t encoding) override</td></tr>
 <tr class="memdesc:a6a65db5e1dbe5f3ff72021e4acad6c40"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets transmission encoding. Available in GFSK mode only. Serves only as alias for <a class="el" href="class_physical_layer.html" title="Provides common interface for protocols that run on LoRa/FSK modules, such as RTTY or LoRaWAN....">PhysicalLayer</a> compatibility.  <br /></td></tr>
-<tr class="memitem:ace179d9f17a328b9856eb2337acf912f" id="r_ace179d9f17a328b9856eb2337acf912f"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ace179d9f17a328b9856eb2337acf912f">fixedPacketLengthMode</a> (uint16_t len=RADIOLIB_LR2021_MAX_PACKET_LENGTH)</td></tr>
-<tr class="memdesc:ace179d9f17a328b9856eb2337acf912f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set modem in fixed packet length mode. Available in GFSK mode only.  <br /></td></tr>
-<tr class="memitem:a6ae9af1dfd45769d782417145d4f33e5" id="r_a6ae9af1dfd45769d782417145d4f33e5"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6ae9af1dfd45769d782417145d4f33e5">variablePacketLengthMode</a> (uint16_t maxLen=RADIOLIB_LR2021_MAX_PACKET_LENGTH)</td></tr>
-<tr class="memdesc:a6ae9af1dfd45769d782417145d4f33e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set modem in variable packet length mode. Available in GFSK mode only.  <br /></td></tr>
+<tr class="memitem:af5b65d8178f9ae8094e54c5ccb849245" id="r_af5b65d8178f9ae8094e54c5ccb849245"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af5b65d8178f9ae8094e54c5ccb849245">fixedPacketLengthMode</a> (size_t len=RADIOLIB_LR2021_MAX_PACKET_LENGTH) override</td></tr>
+<tr class="memdesc:af5b65d8178f9ae8094e54c5ccb849245"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set modem in fixed packet length mode. Available in GFSK mode only.  <br /></td></tr>
+<tr class="memitem:ada985d5c53e87e7b0953813cedd69eb1" id="r_ada985d5c53e87e7b0953813cedd69eb1"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ada985d5c53e87e7b0953813cedd69eb1">variablePacketLengthMode</a> (size_t maxLen=RADIOLIB_LR2021_MAX_PACKET_LENGTH) override</td></tr>
+<tr class="memdesc:ada985d5c53e87e7b0953813cedd69eb1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set modem in variable packet length mode. Available in GFSK mode only.  <br /></td></tr>
 <tr class="memitem:a7d641cb6dc009ab1999fe4e68e2aea97" id="r_a7d641cb6dc009ab1999fe4e68e2aea97"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7d641cb6dc009ab1999fe4e68e2aea97">setWhitening</a> (bool enabled, uint16_t initial=0x01FF)</td></tr>
 <tr class="memdesc:a7d641cb6dc009ab1999fe4e68e2aea97"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets GFSK whitening parameters.  <br /></td></tr>
 <tr class="memitem:a2271630945521d4a1eaa3a29dcffac1b" id="r_a2271630945521d4a1eaa3a29dcffac1b"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2271630945521d4a1eaa3a29dcffac1b">checkDataRate</a> (<a class="el" href="union_data_rate__t.html">DataRate_t</a> dr, ModemType_t modem=RADIOLIB_MODEM_NONE) override</td></tr>
@@ -952,19 +952,27 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="ace179d9f17a328b9856eb2337acf912f" name="ace179d9f17a328b9856eb2337acf912f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ace179d9f17a328b9856eb2337acf912f">&#9670;&#160;</a></span>fixedPacketLengthMode()</h2>
+<a id="af5b65d8178f9ae8094e54c5ccb849245" name="af5b65d8178f9ae8094e54c5ccb849245"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af5b65d8178f9ae8094e54c5ccb849245">&#9670;&#160;</a></span>fixedPacketLengthMode()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">int16_t LR2021::fixedPacketLengthMode </td>
           <td>(</td>
-          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span><span class="paramdefsep"> = </span><span class="paramdefval">RADIOLIB_LR2021_MAX_PACKET_LENGTH</span></td><td>)</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span><span class="paramdefsep"> = </span><span class="paramdefval">RADIOLIB_LR2021_MAX_PACKET_LENGTH</span></td><td>)</td>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Set modem in fixed packet length mode. Available in GFSK mode only. </p>
@@ -975,6 +983,8 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="group__status__codes.html">Status Codes</a> </dd></dl>
+
+<p>Reimplemented from <a class="el" href="class_physical_layer.html#ae2bf76b958c0690094257b6ba55d5212">PhysicalLayer</a>.</p>
 
 </div>
 </div>
@@ -2382,11 +2392,14 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="a508d4b44df2968fee363102c3fa528fc" name="a508d4b44df2968fee363102c3fa528fc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a508d4b44df2968fee363102c3fa528fc">&#9670;&#160;</a></span>setCRC()</h2>
+<a id="a10a4b1c5b9c965c1681937c8ddec43db" name="a10a4b1c5b9c965c1681937c8ddec43db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10a4b1c5b9c965c1681937c8ddec43db">&#9670;&#160;</a></span>setCRC()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">int16_t LR2021::setCRC </td>
@@ -2409,6 +2422,11 @@ Additional Inherited Members</h2></td></tr>
           <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>inverted</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;)</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Sets CRC configuration. </p>
@@ -2422,6 +2440,8 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="group__status__codes.html">Status Codes</a> </dd></dl>
+
+<p>Reimplemented from <a class="el" href="class_physical_layer.html#a122378f4633648dd25f63919dfa2ffd4">PhysicalLayer</a>.</p>
 
 </div>
 </div>
@@ -3057,11 +3077,14 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="a32cbb883c654e59d19b50b5eae36c992" name="a32cbb883c654e59d19b50b5eae36c992"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a32cbb883c654e59d19b50b5eae36c992">&#9670;&#160;</a></span>setRxBandwidth()</h2>
+<a id="a35a19bbbb6b69d69fba23796e28295fd" name="a35a19bbbb6b69d69fba23796e28295fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a35a19bbbb6b69d69fba23796e28295fd">&#9670;&#160;</a></span>setRxBandwidth()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">int16_t LR2021::setRxBandwidth </td>
@@ -3070,6 +3093,11 @@ Additional Inherited Members</h2></td></tr>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Sets GFSK receiver bandwidth. Allowed values are 4.8, 5.8, 7.3, 9.7, 11.7, 14.6, 19.5, 23.4, 29.3, 39.0, 46.9, 58.6, 78.2, 93.8, 117.3, 156.2, 187.2, 234.3, 312.0, 373.6 and 467.0 kHz. </p>
@@ -3080,6 +3108,8 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="group__status__codes.html">Status Codes</a> </dd></dl>
+
+<p>Reimplemented from <a class="el" href="class_physical_layer.html#afe0f3ab955fe5f064327e480d8c8d766">PhysicalLayer</a>.</p>
 
 </div>
 </div>
@@ -4106,19 +4136,27 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="a6ae9af1dfd45769d782417145d4f33e5" name="a6ae9af1dfd45769d782417145d4f33e5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6ae9af1dfd45769d782417145d4f33e5">&#9670;&#160;</a></span>variablePacketLengthMode()</h2>
+<a id="ada985d5c53e87e7b0953813cedd69eb1" name="ada985d5c53e87e7b0953813cedd69eb1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada985d5c53e87e7b0953813cedd69eb1">&#9670;&#160;</a></span>variablePacketLengthMode()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">int16_t LR2021::variablePacketLengthMode </td>
           <td>(</td>
-          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>maxLen</em></span><span class="paramdefsep"> = </span><span class="paramdefval">RADIOLIB_LR2021_MAX_PACKET_LENGTH</span></td><td>)</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>maxLen</em></span><span class="paramdefsep"> = </span><span class="paramdefval">RADIOLIB_LR2021_MAX_PACKET_LENGTH</span></td><td>)</td>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Set modem in variable packet length mode. Available in GFSK mode only. </p>
@@ -4129,6 +4167,8 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="group__status__codes.html">Status Codes</a> </dd></dl>
+
+<p>Reimplemented from <a class="el" href="class_physical_layer.html#a53f2989869e1f8514173eb67ced44c25">PhysicalLayer</a>.</p>
 
 </div>
 </div>
