@@ -237,6 +237,8 @@ class SX1272: public SX127x {
     */
     float getRSSI(bool packet, bool skipReceive = false);
 
+    using SX127x::setCRC;
+
     /*!
       \brief Enables/disables CRC check of received packets.
       \param enable Enable (true) or disable (false) CRC.
@@ -247,7 +249,7 @@ class SX1272: public SX127x {
       Only valid in FSK mode.
       \returns \ref status_codes
     */
-    int16_t setCRC(bool enable, bool mode = false);
+    int16_t setCRC(bool enable, bool mode = false) override;
 
     /*!
       \brief Forces LoRa low data rate optimization. Only available in LoRa mode. After calling this method, LDRO will always be set to
@@ -269,13 +271,13 @@ class SX1272: public SX127x {
       \param len Payload length in bytes.
       \returns \ref status_codes
     */
-    int16_t implicitHeader(size_t len);
+    int16_t implicitHeader(size_t len) override;
 
     /*!
       \brief Set explicit header mode for future reception/transmission.
       \returns \ref status_codes
     */
-    int16_t explicitHeader();
+    int16_t explicitHeader() override;
     
     /*!
       \brief Set modem for the radio to use. Will perform full reset and reconfigure the radio

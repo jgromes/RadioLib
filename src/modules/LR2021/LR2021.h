@@ -490,7 +490,7 @@ class LR2021: public LRxxxx {
       \param inverted Invert CRC bytes. GFSK only. Defaults to true (CCITT CRC).
       \returns \ref status_codes
     */
-    int16_t setCRC(uint8_t len, uint32_t initial = 0x00001D0FUL, uint32_t polynomial = 0x00001021UL, bool inverted = true);
+    int16_t setCRC(uint8_t len, uint32_t initial = 0x00001D0FUL, uint32_t polynomial = 0x00001021UL, bool inverted = true) override;
 
     /*!
       \brief Enable/disable inversion of the I and Q signals
@@ -520,7 +520,7 @@ class LR2021: public LRxxxx {
       with the supported values, the closest match will be selected.
       \returns \ref status_codes
     */
-    int16_t setRxBandwidth(uint32_t rxBw);
+    int16_t setRxBandwidth(uint32_t rxBw) override;
     
     /*!
       \brief Sets GFSK sync word in the form of array of up to 8 bytes.
@@ -572,14 +572,14 @@ class LR2021: public LRxxxx {
       \param len Packet length.
       \returns \ref status_codes
     */
-    int16_t fixedPacketLengthMode(uint16_t len = RADIOLIB_LR2021_MAX_PACKET_LENGTH);
+    int16_t fixedPacketLengthMode(size_t len = RADIOLIB_LR2021_MAX_PACKET_LENGTH) override;
 
     /*!
       \brief Set modem in variable packet length mode. Available in GFSK mode only.
       \param maxLen Maximum packet length.
       \returns \ref status_codes
     */
-    int16_t variablePacketLengthMode(uint16_t maxLen = RADIOLIB_LR2021_MAX_PACKET_LENGTH);
+    int16_t variablePacketLengthMode(size_t maxLen = RADIOLIB_LR2021_MAX_PACKET_LENGTH) override;
 
     /*!
       \brief Sets GFSK whitening parameters.
@@ -1011,7 +1011,7 @@ class LR2021: public LRxxxx {
     const char* chipName(void) const;
     bool subGhzOnly(void) const;
     int16_t config(uint8_t modem);
-    int16_t setPacketMode(uint8_t mode, uint16_t len);
+    int16_t setPacketMode(uint8_t mode, size_t len);
     int16_t startCad(uint8_t symbolNum, uint8_t detPeak, bool fast, uint8_t exitMode, RadioLibTime_t timeout);
     void updatePowerLimits(bool highFreq);
 

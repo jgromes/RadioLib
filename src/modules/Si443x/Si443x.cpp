@@ -553,11 +553,11 @@ void Si443x::readBit(uint32_t pin) {
 }
 #endif
 
-int16_t Si443x::fixedPacketLengthMode(uint8_t len) {
+int16_t Si443x::fixedPacketLengthMode(size_t len) {
   return(Si443x::setPacketMode(RADIOLIB_SI443X_FIXED_PACKET_LENGTH_ON, len));
 }
 
-int16_t Si443x::variablePacketLengthMode(uint8_t maxLen) {
+int16_t Si443x::variablePacketLengthMode(size_t maxLen) {
   return(Si443x::setPacketMode(RADIOLIB_SI443X_FIXED_PACKET_LENGTH_OFF, maxLen));
 }
 
@@ -578,6 +578,14 @@ int16_t Si443x::setCRC(bool enable, bool mode) {
   uint8_t crcEn = enable ? RADIOLIB_SI443X_CRC_ON : RADIOLIB_SI443X_CRC_OFF;
   uint8_t crcCfg = mode ? RADIOLIB_SI443X_CRC_IBM_CRC16 : RADIOLIB_SI443X_CRC_CCITT;
   return(this->mod->SPIsetRegValue(RADIOLIB_SI443X_REG_DATA_ACCESS_CONTROL, crcEn | crcCfg, 2, 0));
+}
+
+int16_t Si443x::setCRC(uint8_t len, uint32_t initial, uint32_t polynomial, bool inverted) {
+  // the CRC is calculated in hardware and the initial value is fixed, only the CCITT and IBM CRC-16 profiles are supported
+  if((len > 2) || ((len == 2) && ((initial != 0x1D0F) || (polynomial != 0x1021) || (inverted)) && ((initial != 0xFFFF) || (polynomial != 0x8005) || (!inverted)))) {
+    return(RADIOLIB_ERR_INVALID_CRC_CONFIGURATION);
+  }
+  return(this->setCRC(len > 0, (len > 0) && (polynomial == 0x8005)));
 }
 
 Module* Si443x::getMod() {
@@ -611,7 +619,7 @@ int16_t Si443x::setFrequencyRaw(uint32_t newFreq) {
   return(state);
 }
 
-int16_t Si443x::setPacketMode(uint8_t mode, uint8_t len) {
+int16_t Si443x::setPacketMode(uint8_t mode, size_t len) {
   // check packet length
   if(len > RADIOLIB_SI443X_MAX_PACKET_LENGTH) {
     return(RADIOLIB_ERR_PACKET_TOO_LONG);

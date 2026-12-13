@@ -312,6 +312,21 @@ int16_t PhysicalLayer::setDataShaping(uint8_t sh) {
   return(RADIOLIB_ERR_UNSUPPORTED);
 }
 
+int16_t PhysicalLayer::setRxBandwidth(uint32_t rxBw) {
+  (void)rxBw;
+  return(RADIOLIB_ERR_UNSUPPORTED);
+}
+
+int16_t PhysicalLayer::fixedPacketLengthMode(size_t len) {
+  (void)len;
+  return(RADIOLIB_ERR_UNSUPPORTED);
+}
+
+int16_t PhysicalLayer::variablePacketLengthMode(size_t maxLen) {
+  (void)maxLen;
+  return(RADIOLIB_ERR_UNSUPPORTED);
+}
+
 int16_t PhysicalLayer::setEncoding(uint8_t encoding) {
   (void)encoding;
   return(RADIOLIB_ERR_UNSUPPORTED);
@@ -389,6 +404,14 @@ int16_t PhysicalLayer::setDataRate(DataRate_t dr, ModemType_t modem) {
 int16_t PhysicalLayer::checkDataRate(DataRate_t dr, ModemType_t modem) {
   (void)dr;
   (void)modem;
+  return(RADIOLIB_ERR_UNSUPPORTED);
+}
+
+int16_t PhysicalLayer::setCRC(uint8_t len, uint32_t initial, uint32_t polynomial, bool inverted) {
+  (void)len;
+  (void)initial;
+  (void)polynomial;
+  (void)inverted;
   return(RADIOLIB_ERR_UNSUPPORTED);
 }
 

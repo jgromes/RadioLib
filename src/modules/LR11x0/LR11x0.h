@@ -351,7 +351,7 @@ class LR11x0: public LRxxxx {
       with the supported values, the closest match will be selected.
       \returns \ref status_codes
     */
-    int16_t setRxBandwidth(uint32_t rxBw);
+    int16_t setRxBandwidth(uint32_t rxBw) override;
     
     /*!
       \brief Sets GFSK sync word in the form of array of up to 8 bytes.
@@ -403,14 +403,14 @@ class LR11x0: public LRxxxx {
       \param len Packet length.
       \returns \ref status_codes
     */
-    int16_t fixedPacketLengthMode(uint8_t len = RADIOLIB_LR11X0_MAX_PACKET_LENGTH);
+    int16_t fixedPacketLengthMode(size_t len = RADIOLIB_LR11X0_MAX_PACKET_LENGTH) override;
 
     /*!
       \brief Set modem in variable packet length mode. Available in GFSK mode only.
       \param maxLen Maximum packet length.
       \returns \ref status_codes
     */
-    int16_t variablePacketLengthMode(uint8_t maxLen = RADIOLIB_LR11X0_MAX_PACKET_LENGTH);
+    int16_t variablePacketLengthMode(size_t maxLen = RADIOLIB_LR11X0_MAX_PACKET_LENGTH) override;
 
     /*!
       \brief Sets GFSK whitening parameters.
@@ -458,7 +458,7 @@ class LR11x0: public LRxxxx {
       \param inverted Invert CRC bytes. GFSK only. Defaults to true (CCIT CRC).
       \returns \ref status_codes
     */
-    int16_t setCRC(uint8_t len, uint32_t initial = 0x00001D0FUL, uint32_t polynomial = 0x00001021UL, bool inverted = true);
+    int16_t setCRC(uint8_t len, uint32_t initial = 0x00001D0FUL, uint32_t polynomial = 0x00001021UL, bool inverted = true) override;
 
     /*!
       \brief Enable/disable inversion of the I and Q signals
@@ -1012,7 +1012,7 @@ class LR11x0: public LRxxxx {
     int16_t modSetup(uint8_t modem);
     bool findChip(uint8_t ver);
     int16_t config(uint8_t modem);
-    int16_t setPacketMode(uint8_t mode, uint8_t len);
+    int16_t setPacketMode(uint8_t mode, size_t len);
     int16_t startCad(uint8_t symbolNum, uint8_t detPeak, uint8_t detMin, uint8_t exitMode, RadioLibTime_t timeout);
     int16_t setHeaderType(uint8_t hdrType, size_t len = 0xFF);
 

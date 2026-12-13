@@ -819,11 +819,11 @@ size_t RF69::getPacketLength(bool update) {
   return(this->packetLength);
 }
 
-int16_t RF69::fixedPacketLengthMode(uint8_t len) {
+int16_t RF69::fixedPacketLengthMode(size_t len) {
   return(setPacketMode(RADIOLIB_RF69_PACKET_FORMAT_FIXED, len));
 }
 
-int16_t RF69::variablePacketLengthMode(uint8_t maxLen) {
+int16_t RF69::variablePacketLengthMode(size_t maxLen) {
   return(setPacketMode(RADIOLIB_RF69_PACKET_FORMAT_VARIABLE, maxLen));
 }
 
@@ -1071,7 +1071,7 @@ int16_t RF69::config() {
   return(state);
 }
 
-int16_t RF69::setPacketMode(uint8_t mode, uint8_t len) {
+int16_t RF69::setPacketMode(uint8_t mode, size_t len) {
   // check length
   if (len > RADIOLIB_RF69_MAX_PACKET_LENGTH) {
     return(RADIOLIB_ERR_PACKET_TOO_LONG);

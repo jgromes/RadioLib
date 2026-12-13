@@ -909,11 +909,11 @@ int16_t LR11x0::setEncoding(uint8_t encoding) {
   return(setWhitening(encoding));
 }
 
-int16_t LR11x0::fixedPacketLengthMode(uint8_t len) {
+int16_t LR11x0::fixedPacketLengthMode(size_t len) {
   return(setPacketMode(RADIOLIB_LR11X0_GFSK_PACKET_LENGTH_FIXED, len));
 }
 
-int16_t LR11x0::variablePacketLengthMode(uint8_t maxLen) {
+int16_t LR11x0::variablePacketLengthMode(size_t maxLen) {
   return(setPacketMode(RADIOLIB_LR11X0_GFSK_PACKET_LENGTH_VARIABLE, maxLen));
 }
 
@@ -1894,11 +1894,19 @@ int16_t LR11x0::config(uint8_t modem) {
   return(this->mod->SPIcheckStream());
 }
 
-int16_t LR11x0::setPacketMode(uint8_t mode, uint8_t len) {
+int16_t LR11x0::setPacketMode(uint8_t mode, size_t len) {
   // check active modem
   uint8_t type = RADIOLIB_LR11X0_PACKET_TYPE_NONE;
   int16_t state = getPacketType(&type);
   RADIOLIB_ASSERT(state);
+  if(type == RADIOLIB_LR11X0_PACKET_TYPE_LORA) {
+    // LoRa mode does not have fixed/variable packet length mode, but it does have implicit/explicit header
+    // in terms of packet length, that is equivalent with fixed/variable packets, so let's assume that's what the user meant
+    if(mode == RADIOLIB_LR11X0_GFSK_PACKET_LENGTH_FIXED) {
+      return(this->implicitHeader(len));
+    }
+    return(this->explicitHeader());
+  }
   if(type != RADIOLIB_LR11X0_PACKET_TYPE_GFSK) {
     return(RADIOLIB_ERR_WRONG_MODEM);
   }

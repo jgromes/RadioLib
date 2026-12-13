@@ -706,9 +706,10 @@ class SX128x: public PhysicalLayer {
       \param len CRC length in bytes, Allowed values are 1, 2 or 3, set to 0 to disable CRC.
       \param initial Initial CRC value. Defaults to 0x1D0F (CCIT CRC), not available for LoRa modem.
       \param polynomial Polynomial for CRC calculation. Defaults to 0x1021 (CCIT CRC), not available for LoRa or BLE modem.
+      \param inverted Invert CRC bytes. Not available on this module (ignored). Defaults to true.
       \returns \ref status_codes
     */
-    int16_t setCRC(uint8_t len, uint32_t initial = 0x1D0F, uint16_t polynomial = 0x1021);
+    int16_t setCRC(uint8_t len, uint32_t initial = 0x1D0F, uint32_t polynomial = 0x1021, bool inverted = true) override;
 
     /*!
       \brief Sets whitening parameters, not available for LoRa or FLRC modem.
@@ -791,14 +792,14 @@ class SX128x: public PhysicalLayer {
       \param len Packet length.
       \returns \ref status_codes
     */
-    int16_t fixedPacketLengthMode(uint8_t len = RADIOLIB_SX128X_MAX_PACKET_LENGTH);
+    int16_t fixedPacketLengthMode(size_t len = RADIOLIB_SX128X_MAX_PACKET_LENGTH) override;
 
     /*!
       \brief Set modem in variable packet length mode. Available in GFSK and FLRC modes only.
       \param maxLen Maximum packet length.
       \returns \ref status_codes
     */
-    int16_t variablePacketLengthMode(uint8_t maxLen = RADIOLIB_SX128X_MAX_PACKET_LENGTH);
+    int16_t variablePacketLengthMode(size_t maxLen = RADIOLIB_SX128X_MAX_PACKET_LENGTH) override;
 
     /*!
       \brief Calculate the expected time-on-air for a given modem, data rate, packet configuration and payload size.
@@ -960,7 +961,7 @@ class SX128x: public PhysicalLayer {
     uint8_t connectionState = 0, crcBLE = 0, bleTestPayload = 0;
 
     bool findChip(const char* verStr);
-    int16_t setPacketMode(uint8_t mode, uint8_t len);
+    int16_t setPacketMode(uint8_t mode, size_t len);
     int16_t setHeaderType(uint8_t hdrType, size_t len = 0xFF);
 };
 

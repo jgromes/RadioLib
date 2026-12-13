@@ -1014,7 +1014,10 @@ int16_t SX128x::setSyncWord(uint8_t syncWord, uint8_t controlBits) {
   return(writeRegister(RADIOLIB_SX128X_REG_LORA_SYNC_WORD_MSB, data, 2));
 }
 
-int16_t SX128x::setCRC(uint8_t len, uint32_t initial, uint16_t polynomial) {
+int16_t SX128x::setCRC(uint8_t len, uint32_t initial, uint32_t polynomial, bool inverted) {
+  // inverted CRC is not supported by the hardware, kept only for PhysicalLayer compatibility
+  (void)inverted;
+
   // check active modem
   uint8_t modem = getPacketType();
 
@@ -1283,11 +1286,11 @@ int16_t SX128x::getLoRaRxHeaderInfo(uint8_t* cr, bool* hasCRC) {
   return(state);
 }
 
-int16_t SX128x::fixedPacketLengthMode(uint8_t len) {
+int16_t SX128x::fixedPacketLengthMode(size_t len) {
   return(setPacketMode(RADIOLIB_SX128X_GFSK_FLRC_PACKET_FIXED, len));
 }
 
-int16_t SX128x::variablePacketLengthMode(uint8_t maxLen) {
+int16_t SX128x::variablePacketLengthMode(size_t maxLen) {
   return(setPacketMode(RADIOLIB_SX128X_GFSK_FLRC_PACKET_VARIABLE, maxLen));
 }
 
@@ -1743,9 +1746,17 @@ int16_t SX128x::setPacketType(uint8_t type) {
   return(this->mod->SPIwriteStream(RADIOLIB_SX128X_CMD_SET_PACKET_TYPE, data, 1));
 }
 
-int16_t SX128x::setPacketMode(uint8_t mode, uint8_t len) {
+int16_t SX128x::setPacketMode(uint8_t mode, size_t len) {
   // check active modem
   uint8_t modem = getPacketType();
+  if(modem == RADIOLIB_SX128X_PACKET_TYPE_LORA) {
+    // LoRa mode does not have fixed/variable packet length mode, but it does have implicit/explicit header
+    // in terms of packet length, that is equivalent with fixed/variable packets, so let's assume that's what the user meant
+    if(mode == RADIOLIB_SX128X_GFSK_FLRC_PACKET_FIXED) {
+      return(this->implicitHeader(len));
+    }
+    return(this->explicitHeader());
+  }
   if(!((modem == RADIOLIB_SX128X_PACKET_TYPE_GFSK) || (modem == RADIOLIB_SX128X_PACKET_TYPE_FLRC))) {
     return(RADIOLIB_ERR_WRONG_MODEM);
   }

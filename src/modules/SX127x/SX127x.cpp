@@ -1118,11 +1118,11 @@ int16_t SX127x::getLoRaRxHeaderInfo(uint8_t* cr, bool* hasCRC) {
   return(state);
 }
 
-int16_t SX127x::fixedPacketLengthMode(uint8_t len) {
+int16_t SX127x::fixedPacketLengthMode(size_t len) {
   return(SX127x::setPacketMode(RADIOLIB_SX127X_PACKET_FIXED, len));
 }
 
-int16_t SX127x::variablePacketLengthMode(uint8_t maxLen) {
+int16_t SX127x::variablePacketLengthMode(size_t maxLen) {
   return(SX127x::setPacketMode(RADIOLIB_SX127X_PACKET_VARIABLE, maxLen));
 }
 
@@ -1554,10 +1554,20 @@ int16_t SX127x::configFSK() {
   return(state);
 }
 
-int16_t SX127x::setPacketMode(uint8_t mode, uint8_t len) {
+int16_t SX127x::setPacketMode(uint8_t mode, size_t len) {
   // check packet length
   if(len > RADIOLIB_SX127X_MAX_PACKET_LENGTH_FSK) {
     return(RADIOLIB_ERR_PACKET_TOO_LONG);
+  }
+
+  // check active modem
+  if(getActiveModem() == RADIOLIB_SX127X_LORA) {
+    // LoRa mode does not have fixed/variable packet length mode, but it does have implicit/explicit header
+    // in terms of packet length, that is equivalent with fixed/variable packets, so let's assume that's what the user meant
+    if(mode == RADIOLIB_SX127X_PACKET_FIXED) {
+      return(this->implicitHeader(len));
+    }
+    return(this->explicitHeader());
   }
 
   // check active modem
@@ -2035,6 +2045,29 @@ int16_t SX127x::setHeaderType(uint8_t headerType, uint8_t bitIndex, size_t len) 
   SX127x::packetLength = len;
 
   return(state);
+}
+
+int16_t SX127x::implicitHeader(size_t len) {
+  (void)len;
+  return(RADIOLIB_ERR_UNSUPPORTED);
+}
+
+int16_t SX127x::explicitHeader() {
+  return(RADIOLIB_ERR_UNSUPPORTED);
+}
+
+int16_t SX127x::setCRC(bool enable, bool mode) {
+  (void)enable;
+  (void)mode;
+  return(RADIOLIB_ERR_UNSUPPORTED);
+}
+
+int16_t SX127x::setCRC(uint8_t len, uint32_t initial, uint32_t polynomial, bool inverted) {
+  // the CRC is calculated in hardware, only the CCITT and IBM CRC-16 profiles are supported
+  if((len > 2) || ((len == 2) && ((initial != 0x1D0F) || (polynomial != 0x1021) || (inverted)) && ((initial != 0xFFFF) || (polynomial != 0x8005) || (!inverted)))) {
+    return(RADIOLIB_ERR_INVALID_CRC_CONFIGURATION);
+  }
+  return(this->setCRC(len > 0, (len > 0) && (polynomial == 0x8005)));
 }
 
 int16_t SX127x::setLowBatteryThreshold(int8_t level, uint32_t pin) {

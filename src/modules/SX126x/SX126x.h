@@ -438,7 +438,7 @@ class SX126x: public PhysicalLayer {
       with the supported values, the closest match will be selected.
       \returns \ref status_codes
     */
-    int16_t setRxBandwidth(uint32_t rxBw);
+    int16_t setRxBandwidth(uint32_t rxBw) override;
 
     /*!
       \brief Enables or disables Rx Boosted Gain mode as described in SX126x datasheet
@@ -480,7 +480,7 @@ class SX126x: public PhysicalLayer {
       \param inverted Invert CRC bytes. FSK only. Defaults to true (CCIT CRC).
       \returns \ref status_codes
     */
-    int16_t setCRC(uint8_t len, uint16_t initial = 0x1D0F, uint16_t polynomial = 0x1021, bool inverted = true);
+    int16_t setCRC(uint8_t len, uint32_t initial = 0x1D0F, uint32_t polynomial = 0x1021, bool inverted = true) override;
 
     /*!
       \brief Sets FSK whitening parameters.
@@ -569,14 +569,14 @@ class SX126x: public PhysicalLayer {
       \param len Packet length.
       \returns \ref status_codes
     */
-    int16_t fixedPacketLengthMode(uint8_t len = RADIOLIB_SX126X_MAX_PACKET_LENGTH);
+    int16_t fixedPacketLengthMode(size_t len = RADIOLIB_SX126X_MAX_PACKET_LENGTH) override;
 
     /*!
       \brief Set modem in variable packet length mode. Available in FSK mode only.
       \param maxLen Maximum packet length.
       \returns \ref status_codes
     */
-    int16_t variablePacketLengthMode(uint8_t maxLen = RADIOLIB_SX126X_MAX_PACKET_LENGTH);
+    int16_t variablePacketLengthMode(size_t maxLen = RADIOLIB_SX126X_MAX_PACKET_LENGTH) override;
 
     /*!
       \brief Get expected time-on-air for a given size of payload
@@ -914,7 +914,7 @@ class SX126x: public PhysicalLayer {
     int16_t modSetup(uint8_t modem);
     int16_t config(uint8_t modem);
     bool findChip(const char* verStr);
-    int16_t setPacketMode(uint8_t mode, uint8_t len);
+    int16_t setPacketMode(uint8_t mode, size_t len);
     int16_t setHeaderType(uint8_t hdrType, size_t len = 0xFF);
     int16_t directMode();
     int16_t packetMode();

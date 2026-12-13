@@ -819,7 +819,7 @@ size_t CC1101::getPacketLength(bool update) {
   return(this->packetLength);
 }
 
-int16_t CC1101::fixedPacketLengthMode(uint8_t len) {
+int16_t CC1101::fixedPacketLengthMode(size_t len) {
   if(len == 0) {
     // infinite packet mode
     int16_t state = SPIsetRegValue(RADIOLIB_CC1101_REG_PKTCTRL0, RADIOLIB_CC1101_LENGTH_CONFIG_INFINITE, 1, 0);
@@ -829,7 +829,7 @@ int16_t CC1101::fixedPacketLengthMode(uint8_t len) {
   return(setPacketMode(RADIOLIB_CC1101_LENGTH_CONFIG_FIXED, len));
 }
 
-int16_t CC1101::variablePacketLengthMode(uint8_t maxLen) {
+int16_t CC1101::variablePacketLengthMode(size_t maxLen) {
   return(setPacketMode(RADIOLIB_CC1101_LENGTH_CONFIG_VARIABLE, maxLen));
 }
 
@@ -1157,7 +1157,7 @@ void CC1101::getExpMant(uint32_t target, uint16_t mantOffset, uint8_t divExp, ui
   }
 }
 
-int16_t CC1101::setPacketMode(uint8_t mode, uint16_t len) {
+int16_t CC1101::setPacketMode(uint8_t mode, size_t len) {
   // check length
   if (len > RADIOLIB_CC1101_MAX_PACKET_LENGTH) {
     return(RADIOLIB_ERR_PACKET_TOO_LONG);

@@ -746,7 +746,7 @@ class CC1101: public PhysicalLayer {
       with the supported values, the closest match will be selected.
       \returns \ref status_codes
     */
-    int16_t setRxBandwidth(uint32_t rxBw);
+    int16_t setRxBandwidth(uint32_t rxBw) override;
 
      /*!
       \brief calculates and sets Rx bandwidth based on the freq, baud and freq uncertainty.
@@ -869,14 +869,14 @@ class CC1101: public PhysicalLayer {
       \param len Packet length.
       \returns \ref status_codes
     */
-    int16_t fixedPacketLengthMode(uint8_t len = RADIOLIB_CC1101_MAX_PACKET_LENGTH);
+    int16_t fixedPacketLengthMode(size_t len = RADIOLIB_CC1101_MAX_PACKET_LENGTH) override;
 
     /*!
       \brief Set modem in variable packet length mode.
       \param maxLen Maximum packet length.
       \returns \ref status_codes
     */
-    int16_t variablePacketLengthMode(uint8_t maxLen = RADIOLIB_CC1101_MAX_PACKET_LENGTH);
+    int16_t variablePacketLengthMode(size_t maxLen = RADIOLIB_CC1101_MAX_PACKET_LENGTH) override;
 
     /*!
       \brief Enable sync word filtering and generation.
@@ -1011,7 +1011,7 @@ class CC1101: public PhysicalLayer {
     int16_t receiveDirect(bool sync);
     int16_t directMode(bool sync);
     static void getExpMant(uint32_t target, uint16_t mantOffset, uint8_t divExp, uint8_t expMax, uint8_t& exp, uint8_t& mant);
-    int16_t setPacketMode(uint8_t mode, uint16_t len);
+    int16_t setPacketMode(uint8_t mode, size_t len);
 };
 
 #endif

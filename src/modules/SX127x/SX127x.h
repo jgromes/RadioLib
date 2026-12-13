@@ -930,7 +930,7 @@ class SX127x: public PhysicalLayer {
       \param rxBw Receiver bandwidth to be set in Hz.
       \returns \ref status_codes
     */
-    int16_t setRxBandwidth(uint32_t rxBw);
+    int16_t setRxBandwidth(uint32_t rxBw) override;
 
     /*!
       \brief Sets FSK automatic frequency correction bandwidth. Allowed values range from 5200 to 500 kHz. Only available in FSK mode.
@@ -1050,14 +1050,56 @@ class SX127x: public PhysicalLayer {
       \param len Packet length.
       \returns \ref status_codes
     */
-    int16_t fixedPacketLengthMode(uint8_t len = RADIOLIB_SX127X_MAX_PACKET_LENGTH_FSK);
+    int16_t fixedPacketLengthMode(size_t len = RADIOLIB_SX127X_MAX_PACKET_LENGTH_FSK) override;
 
     /*!
       \brief Set modem in variable packet length mode. Available in FSK mode only.
       \param maxLen Maximum packet length.
       \returns \ref status_codes
     */
-    int16_t variablePacketLengthMode(uint8_t maxLen = RADIOLIB_SX127X_MAX_PACKET_LENGTH_FSK);
+    int16_t variablePacketLengthMode(size_t maxLen = RADIOLIB_SX127X_MAX_PACKET_LENGTH_FSK) override;
+
+    /*!
+      \brief Set implicit header mode for future reception/transmission. Only available in LoRa mode.
+      Must be implemented in module class.
+      \param len Payload length in bytes.
+      \returns \ref status_codes
+    */
+    virtual int16_t implicitHeader(size_t len);
+
+    /*!
+      \brief Set explicit header mode for future reception/transmission. Only available in LoRa mode.
+      Must be implemented in module class.
+      \returns \ref status_codes
+    */
+    virtual int16_t explicitHeader();
+
+    /*!
+      \brief Enables/disables CRC check of received packets.
+      Must be implemented in module class.
+      \param enable Enable (true) or disable (false) CRC.
+      \param mode False to set CRC mode to RADIOLIB_SX127X_CRC_WHITENING_TYPE_CCITT for CCITT CRC16
+      (polynomial 0x1021, initial 0x1D0F, final XOR 0xFFFF, no RefIn, no RefOut)
+      or true to set RADIOLIB_SX127X_CRC_WHITENING_TYPE_IBM for IBM CRC16
+      (polynomial 0x8005, initial 0xFFFF, final XOR 0x0000, no RefIn, no RefOut)
+      Only valid in FSK mode.
+      \returns \ref status_codes
+    */
+    virtual int16_t setCRC(bool enable, bool mode = false);
+
+    /*!
+      \brief Sets CRC configuration.
+      \param len CRC length in bytes. Only 0 (CRC off) or 2 (CRC on) are valid on this module.
+      \param initial Initial CRC value. Defaults to 0x1D0F (CCIT CRC). Only valid in FSK mode.
+      \param polynomial Polynomial for CRC calculation. Defaults to 0x1021 (CCIT CRC). Only valid in FSK mode.
+      \param inverted Invert CRC bytes. Defaults to true (CCIT CRC). Only valid in FSK mode.
+      In FSK mode, only the CCITT (polynomial 0x1021, initial 0x1D0F, inverted) and IBM
+      (polynomial 0x8005, initial 0xFFFF, not inverted) profiles are supported,
+      since the polynomial, initial value and inversion are set by the hardware itself.
+      In LoRa mode, only the CRC length may be set.
+      \returns \ref status_codes
+    */
+    int16_t setCRC(uint8_t len, uint32_t initial = 0x1D0F, uint32_t polynomial = 0x1021, bool inverted = true) override;
 
     /*!
       \brief Get expected time-on-air for a given size of payload.
@@ -1316,7 +1358,7 @@ class SX127x: public PhysicalLayer {
 
     int16_t config();
     int16_t directMode();
-    int16_t setPacketMode(uint8_t mode, uint8_t len);
+    int16_t setPacketMode(uint8_t mode, size_t len);
     bool findChip(const uint8_t* vers, uint8_t num);
     int16_t setMode(uint8_t mode);
     int16_t setActiveModem(uint8_t modem);

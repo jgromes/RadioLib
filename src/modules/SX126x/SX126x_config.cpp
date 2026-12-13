@@ -394,7 +394,7 @@ int16_t SX126x::setSyncWord(uint8_t* syncWord, size_t len) {
   return(RADIOLIB_ERR_WRONG_MODEM);
 }
 
-int16_t SX126x::setCRC(uint8_t len, uint16_t initial, uint16_t polynomial, bool inverted) {
+int16_t SX126x::setCRC(uint8_t len, uint32_t initial, uint32_t polynomial, bool inverted) {
   // check active modem
   uint8_t modem = getPacketType();
 
@@ -493,13 +493,14 @@ int16_t SX126x::setWhitening(bool enabled, uint16_t initial) {
   return(state);
 }
 
-int16_t SX126x::fixedPacketLengthMode(uint8_t len) {
+int16_t SX126x::fixedPacketLengthMode(size_t len) {
   return(setPacketMode(RADIOLIB_SX126X_GFSK_PACKET_FIXED, len));
 }
 
-int16_t SX126x::variablePacketLengthMode(uint8_t maxLen) {
+int16_t SX126x::variablePacketLengthMode(size_t maxLen) {
   return(setPacketMode(RADIOLIB_SX126X_GFSK_PACKET_VARIABLE, maxLen));
 }
+
 int16_t SX126x::implicitHeader(size_t len) {
   return(setHeaderType(RADIOLIB_SX126X_LORA_HEADER_IMPLICIT, len));
 }
@@ -633,7 +634,22 @@ int16_t SX126x::setStandbyXOSC(bool enable) {
   return(this->mod->SPIwriteStream(RADIOLIB_SX126X_CMD_SET_RX_TX_FALLBACK_MODE, &mode, 1));
 }
 
-int16_t SX126x::setPacketMode(uint8_t mode, uint8_t len) {
+int16_t SX126x::setPacketMode(uint8_t mode, size_t len) {
+  // check packet length
+  if(len > RADIOLIB_SX126X_MAX_PACKET_LENGTH) {
+    return(RADIOLIB_ERR_PACKET_TOO_LONG);
+  }
+  
+  // check active modem
+  if(getPacketType() == RADIOLIB_SX126X_PACKET_TYPE_LORA) {
+    // LoRa mode does not have fixed/variable packet length mode, but it does have implicit/explicit header
+    // in terms of packet length, that is equivalent with fixed/variable packets, so let's assume that's what the user meant
+    if(mode == RADIOLIB_SX126X_GFSK_PACKET_FIXED) {
+      return(this->implicitHeader(len));
+    }
+    return(this->explicitHeader());
+  }
+
   // check active modem
   if(getPacketType() != RADIOLIB_SX126X_PACKET_TYPE_GFSK) {
     return(RADIOLIB_ERR_WRONG_MODEM);

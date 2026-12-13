@@ -714,7 +714,7 @@ class Si443x: public PhysicalLayer {
       \param rxBw Receiver bandwidth to be set in Hz.
       \returns \ref status_codes
     */
-    int16_t setRxBandwidth(uint32_t rxBw);
+    int16_t setRxBandwidth(uint32_t rxBw) override;
 
     /*!
       \brief Sets sync word. Up to 4 bytes can be set as sync word.
@@ -786,14 +786,14 @@ class Si443x: public PhysicalLayer {
       \param len Packet length.
       \returns \ref status_codes
     */
-    int16_t fixedPacketLengthMode(uint8_t len = RADIOLIB_SI443X_MAX_PACKET_LENGTH);
+    int16_t fixedPacketLengthMode(size_t len = RADIOLIB_SI443X_MAX_PACKET_LENGTH) override;
 
     /*!
       \brief Set modem in variable packet length mode.
       \param maxLen Maximum packet length.
      \returns \ref status_codes
     */
-    int16_t variablePacketLengthMode(uint8_t maxLen = RADIOLIB_SI443X_MAX_PACKET_LENGTH);
+    int16_t variablePacketLengthMode(size_t maxLen = RADIOLIB_SI443X_MAX_PACKET_LENGTH) override;
 
     /*!
       \brief Read currently active IRQ flags.
@@ -815,6 +815,19 @@ class Si443x: public PhysicalLayer {
       \returns \ref status_codes
     */
     int16_t setCRC(bool enable, bool mode = false);
+
+    /*!
+      \brief Sets CRC configuration.
+      \param len CRC length in bytes. Only 0 (CRC off) or 2 (CRC on) are valid on this module.
+      \param initial Initial CRC value. Defaults to 0x1D0F (CCIT CRC).
+      \param polynomial Polynomial for CRC calculation. Defaults to 0x1021 (CCIT CRC).
+      \param inverted Invert CRC bytes. Defaults to true (CCIT CRC).
+      The CRC is calculated in hardware and the initial value is fixed, only the CCITT
+      (polynomial 0x1021, initial 0x1D0F, inverted) and IBM (polynomial 0x8005, initial 0xFFFF,
+      not inverted) profiles are supported.
+      \returns \ref status_codes
+    */
+    int16_t setCRC(uint8_t len, uint32_t initial = 0x1D0F, uint32_t polynomial = 0x1021, bool inverted = true) override;
 
 #if !RADIOLIB_GODMODE && !RADIOLIB_LOW_LEVEL
   protected:
@@ -846,7 +859,7 @@ class Si443x: public PhysicalLayer {
     int16_t config();
     int16_t updateClockRecovery();
     int16_t directMode();
-    int16_t setPacketMode(uint8_t mode, uint8_t len);
+    int16_t setPacketMode(uint8_t mode, size_t len);
 };
 
 #endif

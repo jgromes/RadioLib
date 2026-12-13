@@ -115,6 +115,18 @@ BOOST_FIXTURE_TEST_CASE(PhyComplete_AllRadios, ModuleFixture) {
     state = radio.phy->setDataShaping(0);
     BOOST_TEST(state != RADIOLIB_ERR_UNSUPPORTED);
 
+    state = radio.phy->setRxBandwidth(0);
+    BOOST_TEST(state != RADIOLIB_ERR_UNSUPPORTED);
+
+    state = radio.phy->fixedPacketLengthMode(0);
+    BOOST_TEST(state != RADIOLIB_ERR_UNSUPPORTED);
+
+    state = radio.phy->variablePacketLengthMode(0);
+    BOOST_TEST(state != RADIOLIB_ERR_UNSUPPORTED);
+
+    state = radio.phy->setCRC(0);
+    BOOST_TEST(state != RADIOLIB_ERR_UNSUPPORTED);
+
     state = radio.phy->setEncoding(0);
     BOOST_TEST(state != RADIOLIB_ERR_UNSUPPORTED);
 

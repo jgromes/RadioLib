@@ -734,7 +734,7 @@ class RF69: public PhysicalLayer {
       \param rxBw Receiver bandwidth to be set in Hz.
       \returns \ref status_codes
     */
-    int16_t setRxBandwidth(uint32_t rxBw);
+    int16_t setRxBandwidth(uint32_t rxBw) override;
 
     /*!
       \brief Sets frequency deviation.
@@ -872,14 +872,14 @@ class RF69: public PhysicalLayer {
       \param len Packet length.
       \returns \ref status_codes
     */
-    int16_t fixedPacketLengthMode(uint8_t len = RADIOLIB_RF69_MAX_PACKET_LENGTH);
+    int16_t fixedPacketLengthMode(size_t len = RADIOLIB_RF69_MAX_PACKET_LENGTH) override;
 
      /*!
       \brief Set modem in variable packet length mode.
       \param maxLen Maximum packet length.
       \returns \ref status_codes
     */
-    int16_t variablePacketLengthMode(uint8_t maxLen = RADIOLIB_RF69_MAX_PACKET_LENGTH);
+    int16_t variablePacketLengthMode(size_t maxLen = RADIOLIB_RF69_MAX_PACKET_LENGTH) override;
 
      /*!
       \brief Enable sync word filtering and generation.
@@ -1029,7 +1029,7 @@ class RF69: public PhysicalLayer {
     uint8_t syncWordLen = 0;
 
     int16_t directMode();
-    int16_t setPacketMode(uint8_t mode, uint8_t len);
+    int16_t setPacketMode(uint8_t mode, size_t len);
     void clearIRQFlags();
     void clearFIFO(size_t count);
 };
