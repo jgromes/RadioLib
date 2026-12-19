@@ -112,7 +112,7 @@ int16_t ADSBClient::parseCallsign(const ADSBFrame* in, char callsign[RADIOLIB_AD
   if(!cat) { return(RADIOLIB_ERR_NONE);}
   
   uint8_t type = (in->message[0] & 0xF8) >> 3;
-  uint8_t category = in->message[0] & 0x03;
+  uint8_t category = in->message[0] & 0x07;
   if(type < 2) {
     *cat = ADSBAircraftCategory::RESERVED;
     return(RADIOLIB_ERR_NONE);
