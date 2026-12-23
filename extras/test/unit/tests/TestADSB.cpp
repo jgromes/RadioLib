@@ -160,6 +160,20 @@ BOOST_AUTO_TEST_CASE(ADSB_ParseAirbornePosition) {
     adsb.setReferencePosition(51.5f, 100.0f);
   }
 
+  // even and odd frames with negative coordinates: latitude 23.43 S, longitude 46.47 W
+  {
+    const uint8_t evenMsg[7] = { 0x58, 0x51, 0x00, 0x61, 0x49, 0xCD, 0x03 };
+    const uint8_t oddMsg[7] = { 0x58, 0x51, 0x04, 0xA3, 0xEC, 0x0F, 0x1B };
+    adsb.setReferencePosition(-23.5f, -46.6f);
+    for(const uint8_t* negMsg : { evenMsg, oddMsg }) {
+      ADSBFrame negFrame = makeFrame(&adsb, 0x48, 0x40, 0xD6, negMsg);
+      BOOST_CHECK_EQUAL(adsb.parseAirbornePosition(&negFrame, &alt, &lat, &lon, &altGnss), RADIOLIB_ERR_NONE);
+      BOOST_CHECK_CLOSE(lat, -23.43f, 0.01f);
+      BOOST_CHECK_CLOSE(lon, -46.47f, 0.01f);
+    }
+    adsb.setReferencePosition(51.5f, 100.0f);
+  }
+
   // a message type without position is rejected
   const uint8_t idMsg[7] = { 0x20, 0x48, 0x11, 0x09, 0x3E, 0x0C, 0x40 };
   frame = makeFrame(&adsb, 0x48, 0x40, 0xD6, idMsg);
