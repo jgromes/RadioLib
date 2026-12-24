@@ -20,7 +20,8 @@
   For full API reference, see the GitHub Pages
   https://jgromes.github.io/RadioLib/
 
-  For LoRaWAN details, see the wiki page
+  Please read the LoRaWAN wiki for radio compatibility,
+  known limitations and more guides:
   https://github.com/jgromes/RadioLib/wiki/LoRaWAN
 
 */
