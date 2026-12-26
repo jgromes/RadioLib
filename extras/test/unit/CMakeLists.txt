@@ -12,6 +12,7 @@ file(GLOB_RECURSE TEST_SOURCES
   "tests/main.cpp"
   "tests/ModuleFixture.cpp"
   "tests/TestModule.cpp"
+  "tests/TestSX127x.cpp"
   "tests/TestCalculateTimeOnAir.cpp"
   "tests/TestPhyComplete.cpp"
   "tests/TestCrypto.cpp"
