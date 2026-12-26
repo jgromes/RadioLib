@@ -663,8 +663,8 @@ class SX126x: public PhysicalLayer {
     int16_t autoLDRO();
 
     /*!
-      \brief Get one truly random byte from RSSI noise.
-      \returns TRNG byte.
+      \brief Get one byte from the hardware RNG. A refill uses continuous Rx and ends in standby.
+      \returns Next byte of the four-byte sample, or zero on error.
     */
     uint8_t randomByte() override;
 
@@ -875,6 +875,9 @@ class SX126x: public PhysicalLayer {
   private:
 #endif
     Module* mod;
+
+    uint8_t randomBytes[4] = { 0 };
+    uint8_t randomIndex = sizeof(randomBytes);
 
     uint8_t spreadingFactor = 0, codingRate = 0, ldrOptimize = 0, crcTypeLoRa = 0, headerType = 0;
     uint16_t preambleLengthLoRa = 0;
