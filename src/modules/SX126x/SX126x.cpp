@@ -839,32 +839,37 @@ int16_t SX126x::clearIrqFlags(uint32_t irq) {
 }
 
 uint8_t SX126x::randomByte() {
-  // set some magic registers
-  this->mod->SPIsetRegValue(RADIOLIB_SX126X_REG_ANA_LNA, RADIOLIB_SX126X_LNA_RNG_ENABLED, 0, 0);
-  this->mod->SPIsetRegValue(RADIOLIB_SX126X_REG_ANA_MIXER, RADIOLIB_SX126X_MIXER_RNG_ENABLED, 0, 0);
-
-  // set mode to Rx
-  setRx(RADIOLIB_SX126X_RX_TIMEOUT_INF);
-
-  // wait a bit for the RSSI reading to stabilise
-  this->mod->hal->delay(10);
-
-  // read RSSI value 8 times, always keep just the least significant bit
-  uint8_t randByte = 0x00;
-  for(uint8_t i = 0; i < 8; i++) {
-    uint8_t val = 0x00;
-    readRegister(RADIOLIB_SX126X_REG_RANDOM_NUMBER_0, &val, sizeof(uint8_t));
-    randByte |= ((val & 0x01) << i);
+  // save both analog registers before enabling the RNG as in Semtech's sx126x_get_random_numbers
+  // https://github.com/Lora-net/sx126x_driver/blob/a10c5dfdf89788c6ac805e9fe98889de44175aa2/src/sx126x.c#L1081-L1133
+  uint8_t lna = 0, mixer = 0;
+  if((readRegister(RADIOLIB_SX126X_REG_ANA_LNA, &lna, 1) != RADIOLIB_ERR_NONE) ||
+     (readRegister(RADIOLIB_SX126X_REG_ANA_MIXER, &mixer, 1) != RADIOLIB_ERR_NONE)) {
+    return(0);
   }
 
-  // set mode to standby
-  standby();
+  uint8_t rngLna = lna & ~RADIOLIB_SX126X_LNA_RNG_DISABLED;
+  uint8_t rngMixer = mixer & ~RADIOLIB_SX126X_MIXER_RNG_DISABLED;
+  int16_t state = writeRegister(RADIOLIB_SX126X_REG_ANA_LNA, &rngLna, 1);
+  state |= writeRegister(RADIOLIB_SX126X_REG_ANA_MIXER, &rngMixer, 1);
 
-  // restore the magic registers
-  this->mod->SPIsetRegValue(RADIOLIB_SX126X_REG_ANA_LNA, RADIOLIB_SX126X_LNA_RNG_DISABLED, 0, 0);
-  this->mod->SPIsetRegValue(RADIOLIB_SX126X_REG_ANA_MIXER, RADIOLIB_SX126X_MIXER_RNG_DISABLED, 0, 0);
+  uint8_t randByte = 0;
+  if(state == RADIOLIB_ERR_NONE) {
+    state = setRx(RADIOLIB_SX126X_RX_TIMEOUT_INF);
+    if(state == RADIOLIB_ERR_NONE) {
+      this->mod->hal->delay(10);
+      for(uint8_t i = 0; i < 8; i++) {
+        uint8_t val = 0;
+        state |= readRegister(RADIOLIB_SX126X_REG_RANDOM_NUMBER_0, &val, 1);
+        randByte |= ((val & 0x01) << i);
+      }
+    }
+    state |= standby();
+  }
 
-  return(randByte);
+  // restore the original settings even if entering Rx or reading the RNG failed
+  state |= writeRegister(RADIOLIB_SX126X_REG_ANA_LNA, &lna, 1);
+  state |= writeRegister(RADIOLIB_SX126X_REG_ANA_MIXER, &mixer, 1);
+  return((state == RADIOLIB_ERR_NONE) ? randByte : 0);
 }
 
 int16_t SX126x::getModem(ModemType_t* modem) {
