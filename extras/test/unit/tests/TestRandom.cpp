@@ -106,4 +106,19 @@ BOOST_FIXTURE_TEST_CASE(SX126x_Burst, SxFixture) {
   BOOST_TEST(radio.randomByte() == 3);
 }
 
+BOOST_FIXTURE_TEST_CASE(SX126x_TransferError, SxFixture) {
+  auto handleRegister = hal.reply;
+  hal.reply = [&](const uint8_t* out, size_t len, uint8_t* in) {
+    handleRegister(out, len, in);
+    if((out[0] == RADIOLIB_SX126X_CMD_READ_REGISTER) && (len == 8)) {
+      in[1] = RADIOLIB_SX126X_STATUS_CMD_FAILED;
+    }
+  };
+  BOOST_TEST(radio.randomByte() == 0);
+  BOOST_TEST(lna == 0x55);
+  BOOST_TEST(mixer == 0xA5);
+  hal.reply = handleRegister;
+  BOOST_TEST(radio.randomByte() == 2);
+}
+
 BOOST_AUTO_TEST_SUITE_END()
