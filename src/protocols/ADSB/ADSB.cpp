@@ -224,7 +224,7 @@ int16_t ADSBClient::parseAirbornePosition(const ADSBFrame* in, int* alt, float* 
   uint32_t latRaw = (((uint32_t)(in->message[2] & 0x03)) << 15) | ((uint32_t)in->message[3] << 7) | (uint32_t)((in->message[4] & 0xFE) >> 1);
   float latCpr = (float)latRaw / (float)(1UL << 17);
   float latZoneSize = odd ? 360.0f/59.0f : 6.0f;
-  int latZoneIdx = floor(this->refPos[0] / latZoneSize) + floor((fmod(this->refPos[0], latZoneSize) / latZoneSize) - latCpr + 0.5f);
+  int latZoneIdx = floor(this->refPos[0] / latZoneSize - latCpr + 0.5f);
   float tmpLat = latZoneSize * (latZoneIdx + (float)latCpr);
   if(lat) { *lat = tmpLat; }
   RADIOLIB_DEBUG_PROTOCOL_PRINT("latRaw=%d\n", latRaw);
@@ -249,7 +249,7 @@ int16_t ADSBClient::parseAirbornePosition(const ADSBFrame* in, int* alt, float* 
     uint32_t lonRaw = (((uint32_t)(in->message[4] & 0x01)) << 16) | ((uint32_t)in->message[5] << 8) | (uint32_t)in->message[6];
     float lonCpr = (float)lonRaw / (float)(1UL << 17);
     float lonZoneSize = 360.0f / RADIOLIB_MAX(lonZone - (int)odd, 1);
-    int lonZoneIdx = floor(this->refPos[1] / lonZoneSize) + floor((fmod(this->refPos[1], lonZoneSize) / lonZoneSize) - lonCpr + 0.5f);
+    int lonZoneIdx = floor(this->refPos[1] / lonZoneSize - lonCpr + 0.5f);
     *lon = lonZoneSize * (lonZoneIdx + (float)lonCpr);
 
     RADIOLIB_DEBUG_PROTOCOL_PRINT("lonRaw=%d\n", lonRaw);
