@@ -846,7 +846,7 @@ uint8_t SX126x::randomByte() {
   }
 
   // save both analog registers before enabling the RNG as in Semtech's sx126x_get_random_numbers
-  // https://github.com/Lora-net/sx126x_driver/blob/a10c5dfdf89788c6ac805e9fe98889de44175aa2/src/sx126x.c#L1081-L1133
+  // https://github.com/Lora-net/sx126x_driver/blob/a10c5dfdf89788c6ac805e9fe98889de44175aa2/src/sx126x.c#L1159-L1224
   uint8_t lna = 0, mixer = 0;
   if((readRegister(RADIOLIB_SX126X_REG_ANA_LNA, &lna, 1) != RADIOLIB_ERR_NONE) ||
      (readRegister(RADIOLIB_SX126X_REG_ANA_MIXER, &mixer, 1) != RADIOLIB_ERR_NONE)) {
