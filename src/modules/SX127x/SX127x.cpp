@@ -274,15 +274,13 @@ int16_t SX127x::scanChannel(const ChannelScanConfig_t &cfg) {
   int16_t state = startChannelScan();
   RADIOLIB_ASSERT(state);
 
-  // wait for channel activity detected or timeout
+  // wait for CAD completion
   while(!this->mod->hal->digitalRead(this->mod->getIrq())) {
     this->mod->hal->yield();
-    if(this->mod->hal->digitalRead(this->mod->getGpio())) {
-      return(RADIOLIB_LORA_DETECTED);
-    }
   }
 
-  return(RADIOLIB_CHANNEL_FREE);
+  // check CAD result
+  return(getChannelScanResult());
 }
 
 int16_t SX127x::sleep() {
