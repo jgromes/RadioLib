@@ -397,9 +397,18 @@ int16_t Module::SPItransferStream(const uint8_t* cmd, uint8_t cmdLen, bool write
   // do the transfer
   this->hal->spiBeginTransaction();
   this->hal->digitalWrite(this->csPin, this->hal->GpioLevelLow);
-  this->hal->spiTransfer(buffOut, buffLen, buffIn);
+  state = this->hal->spiTransfer(buffOut, buffLen, buffIn);
   this->hal->digitalWrite(this->csPin, this->hal->GpioLevelHigh);
   this->hal->spiEndTransaction();
+
+  // a failed transfer may leave the input buffer uninitialized
+  if(state != RADIOLIB_ERR_NONE) {
+    #if !RADIOLIB_STATIC_ONLY
+      delete[] buffOut;
+      delete[] buffIn;
+    #endif
+    return(state);
+  }
 
   // wait for GPIO to go high and then low
   if(waitForGpio) {
