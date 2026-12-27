@@ -394,15 +394,26 @@ int16_t Module::SPItransferStream(const uint8_t* cmd, uint8_t cmdLen, bool write
     uint8_t* buffIn = new uint8_t[buffLen];
   #endif
 
+  #if RADIOLIB_DEBUG_SPI
+    // a failed transfer may only fill part of the buffer shown in the SPI dump
+    memset(buffIn, 0, buffLen);
+  #endif
+
   // do the transfer
   this->hal->spiBeginTransaction();
   this->hal->digitalWrite(this->csPin, this->hal->GpioLevelLow);
-  this->hal->spiTransfer(buffOut, buffLen, buffIn);
+  state = this->hal->spiTransfer(buffOut, buffLen, buffIn);
   this->hal->digitalWrite(this->csPin, this->hal->GpioLevelHigh);
   this->hal->spiEndTransaction();
 
+  // preserve the HAL error and still dump the transaction below
+  const bool transferFailed = (state != RADIOLIB_ERR_NONE);
+  if(transferFailed) {
+    RADIOLIB_DEBUG_SPI_PRINTLN("ERR SPI FAIL = %d", state);
+  }
+
   // wait for GPIO to go high and then low
-  if(waitForGpio) {
+  if(!transferFailed && waitForGpio) {
     if(this->gpioPin == RADIOLIB_NC) {
       this->hal->delay(1);
     } else {
@@ -424,13 +435,13 @@ int16_t Module::SPItransferStream(const uint8_t* cmd, uint8_t cmdLen, bool write
     }
   }
 
-  // parse status (only if GPIO did not timeout)
+  // parse status only after a successful transfer and GPIO wait
   if((state == RADIOLIB_ERR_NONE) && (this->spiConfig.parseStatusCb != nullptr) && (buffLen > this->spiConfig.statusPos)) {
     state = this->spiConfig.parseStatusCb(buffIn[this->spiConfig.statusPos]);
   }
   
   // copy the data
-  if(!write && dataIn) {
+  if(!transferFailed && !write && dataIn) {
     // skip the status bytes if present
     memcpy(dataIn, &buffIn[cmdLen + (this->spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_STATUS] / 8)], numBytes);
   }
