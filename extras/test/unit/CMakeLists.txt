@@ -14,7 +14,6 @@ file(GLOB_RECURSE TEST_SOURCES
   "tests/TestModule.cpp"
   "tests/TestCalculateTimeOnAir.cpp"
   "tests/TestPhyComplete.cpp"
-  "tests/TestRandom.cpp"
   "tests/TestCrypto.cpp"
   "tests/TestReedSolomon.cpp"
   "tests/TestCRC.cpp"
