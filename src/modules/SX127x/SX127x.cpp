@@ -1447,6 +1447,10 @@ uint8_t SX127x::randomByte() {
   // read RSSI value 8 times, always keep just the least significant bit
   uint8_t randByte = 0x00;
   for(uint8_t i = 0; i < 8; i++) {
+    // space samples as in Semtech's SX1276Random, even on a fast SPI bus
+    if(i > 0) {
+      this->mod->hal->delay(1);
+    }
     randByte |= ((this->mod->SPIreadRegister(rssiValueReg) & 0x01) << i);
   }
 
