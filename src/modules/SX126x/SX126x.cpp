@@ -839,9 +839,19 @@ int16_t SX126x::clearIrqFlags(uint32_t irq) {
 }
 
 uint8_t SX126x::randomByte() {
-  // set some magic registers
-  this->mod->SPIsetRegValue(RADIOLIB_SX126X_REG_ANA_LNA, RADIOLIB_SX126X_LNA_RNG_ENABLED, 0, 0);
-  this->mod->SPIsetRegValue(RADIOLIB_SX126X_REG_ANA_MIXER, RADIOLIB_SX126X_MIXER_RNG_ENABLED, 0, 0);
+  // save both analog registers before enabling the RNG
+  uint8_t lna = 0, mixer = 0;
+  if((readRegister(RADIOLIB_SX126X_REG_ANA_LNA, &lna, 1) != RADIOLIB_ERR_NONE) ||
+     (readRegister(RADIOLIB_SX126X_REG_ANA_MIXER, &mixer, 1) != RADIOLIB_ERR_NONE)) {
+    return(0);
+  }
+
+  // clear LNA bit 0 and mixer bit 7 as in Semtech sx126x_get_random_numbers
+  // https://github.com/Lora-net/sx126x_driver/blob/a10c5dfdf89788c6ac805e9fe98889de44175aa2/src/sx126x.c#L1168-L1186
+  const uint8_t rngLna = lna & ~RADIOLIB_SX126X_LNA_RNG_DISABLED;
+  const uint8_t rngMixer = mixer & ~RADIOLIB_SX126X_MIXER_RNG_DISABLED;
+  writeRegister(RADIOLIB_SX126X_REG_ANA_LNA, &rngLna, 1);
+  writeRegister(RADIOLIB_SX126X_REG_ANA_MIXER, &rngMixer, 1);
 
   // set mode to Rx
   setRx(RADIOLIB_SX126X_RX_TIMEOUT_INF);
@@ -860,9 +870,9 @@ uint8_t SX126x::randomByte() {
   // set mode to standby
   standby();
 
-  // restore the magic registers
-  this->mod->SPIsetRegValue(RADIOLIB_SX126X_REG_ANA_LNA, RADIOLIB_SX126X_LNA_RNG_DISABLED, 0, 0);
-  this->mod->SPIsetRegValue(RADIOLIB_SX126X_REG_ANA_MIXER, RADIOLIB_SX126X_MIXER_RNG_DISABLED, 0, 0);
+  // restore the original settings after leaving Rx
+  writeRegister(RADIOLIB_SX126X_REG_ANA_LNA, &lna, 1);
+  writeRegister(RADIOLIB_SX126X_REG_ANA_MIXER, &mixer, 1);
 
   return(randByte);
 }
