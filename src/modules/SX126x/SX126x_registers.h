@@ -139,7 +139,7 @@
 #define RADIOLIB_SX126X_LNA_RNG_ENABLED                         0b00000000  //  0     0                  enabled
 
 // RADIOLIB_SX126X_REG_ANA_MIXER
-#define RADIOLIB_SX126X_MIXER_RNG_DISABLED                      0b00000001  //  7     7   random number: disabled
+#define RADIOLIB_SX126X_MIXER_RNG_DISABLED                      0b10000000  //  7     7   random number: disabled
 #define RADIOLIB_SX126X_MIXER_RNG_ENABLED                       0b00000000  //  7     7                  enabled
 
 // size of the spectral scan result
