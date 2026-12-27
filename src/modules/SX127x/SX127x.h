@@ -846,15 +846,15 @@ class SX127x: public PhysicalLayer {
     int16_t finishReceive() override;
 
     /*!
-      \brief Interrupt-driven channel activity detection method. DIO1 will be activated when LoRa preamble is detected.
-      DIO0 will be activated if there's no preamble detected before timeout.
+      \brief Interrupt-driven channel activity detection method. DIO0 is activated when CAD completes.
+      DIO1 is additionally activated if LoRa activity is detected.
       \returns \ref status_codes
     */
     int16_t startChannelScan() override;
 
     /*!
-      \brief Interrupt-driven channel activity detection method. DIO1 will be activated
-      when LoRa preamble is detected, or upon timeout.
+      \brief Interrupt-driven channel activity detection method. DIO0 is activated when CAD completes.
+      DIO1 is additionally activated if LoRa activity is detected.
       \param cfg Ignored. Implemented only for PhysicalLayer compatibility.
       \returns \ref status_codes
     */
