@@ -171,17 +171,16 @@ int16_t SX126x::setPaConfig(uint8_t paDutyCycle, uint8_t deviceSel, uint8_t hpMa
 }
 
 int16_t SX126x::writeRegister(uint16_t addr, const uint8_t* data, uint8_t numBytes) {
-  this->mod->SPIwriteRegisterBurst(addr, data, numBytes);
-  return(RADIOLIB_ERR_NONE);
+  const uint8_t cmd[] = { RADIOLIB_SX126X_CMD_WRITE_REGISTER, (uint8_t)(addr >> 8), (uint8_t)addr };
+  return(this->mod->SPIwriteStream(cmd, sizeof(cmd), data, numBytes));
 }
 
 int16_t SX126x::readRegister(uint16_t addr, uint8_t* data, uint8_t numBytes) {
-  // send the command
-  this->mod->SPIreadRegisterBurst(addr, numBytes, data);
+  const uint8_t cmd[] = { RADIOLIB_SX126X_CMD_READ_REGISTER, (uint8_t)(addr >> 8), (uint8_t)addr };
+  int16_t state = this->mod->SPIreadStream(cmd, sizeof(cmd), data, numBytes);
+  RADIOLIB_ASSERT(state);
 
-  // check the status
-  int16_t state = this->mod->SPIcheckStream();
-  return(state);
+  return(this->mod->SPIcheckStream());
 }
 
 int16_t SX126x::writeBuffer(const uint8_t* data, uint8_t numBytes, uint8_t offset) {
