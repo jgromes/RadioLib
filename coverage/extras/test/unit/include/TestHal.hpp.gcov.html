@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Date:</td>
-            <td class="headerValue">2026-12-27 19:54:56</td>
+            <td class="headerValue">2026-12-27 19:55:08</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntry">16</td>
@@ -187,18 +187,18 @@
 <a name="125"><span class="lineNum">     125 </span>            :       (void)interruptNum;</a>
 <a name="126"><span class="lineNum">     126 </span><span class="lineNoCov">          0 :     }</span></a>
 <a name="127"><span class="lineNum">     127 </span>            : </a>
-<a name="128"><span class="lineNum">     128 </span><span class="lineCov">         20 :     void delay(unsigned long ms) override {</span></a>
+<a name="128"><span class="lineNum">     128 </span><span class="lineCov">         62 :     void delay(unsigned long ms) override {</span></a>
 <a name="129"><span class="lineNum">     129 </span>            :       HAL_LOG(&quot;TestHal::delay(ms=&quot; &lt;&lt; ms &lt;&lt; &quot;)&quot;);</a>
-<a name="130"><span class="lineNum">     130 </span><span class="lineCov">         20 :       const auto start = std::chrono::high_resolution_clock::now();</span></a>
+<a name="130"><span class="lineNum">     130 </span><span class="lineCov">         62 :       const auto start = std::chrono::high_resolution_clock::now();</span></a>
 <a name="131"><span class="lineNum">     131 </span>            : </a>
 <a name="132"><span class="lineNum">     132 </span>            :       // sleep_for is sufficient for ms-precision sleep</a>
-<a name="133"><span class="lineNum">     133 </span><span class="lineCov">         20 :       std::this_thread::sleep_for(std::chrono::duration&lt;unsigned long, std::milli&gt;(ms));</span></a>
+<a name="133"><span class="lineNum">     133 </span><span class="lineCov">         62 :       std::this_thread::sleep_for(std::chrono::duration&lt;unsigned long, std::milli&gt;(ms));</span></a>
 <a name="134"><span class="lineNum">     134 </span>            : </a>
 <a name="135"><span class="lineNum">     135 </span>            :       // measure and print</a>
-<a name="136"><span class="lineNum">     136 </span><span class="lineCov">         20 :       const auto end = std::chrono::high_resolution_clock::now();</span></a>
-<a name="137"><span class="lineNum">     137 </span><span class="lineCov">         20 :       const std::chrono::duration&lt;double, std::milli&gt; elapsed = end - start;</span></a>
+<a name="136"><span class="lineNum">     136 </span><span class="lineCov">         62 :       const auto end = std::chrono::high_resolution_clock::now();</span></a>
+<a name="137"><span class="lineNum">     137 </span><span class="lineCov">         62 :       const std::chrono::duration&lt;double, std::milli&gt; elapsed = end - start;</span></a>
 <a name="138"><span class="lineNum">     138 </span>            :       HAL_LOG(&quot;TestHal::delay(ms=&quot; &lt;&lt; ms &lt;&lt; &quot;)=&quot; &lt;&lt; elapsed.count() &lt;&lt; &quot;ms&quot;);</a>
-<a name="139"><span class="lineNum">     139 </span><span class="lineCov">         20 :     }</span></a>
+<a name="139"><span class="lineNum">     139 </span><span class="lineCov">         62 :     }</span></a>
 <a name="140"><span class="lineNum">     140 </span>            : </a>
 <a name="141"><span class="lineNum">     141 </span><span class="lineCov">      19196 :     void delayMicroseconds(unsigned long us) override {</span></a>
 <a name="142"><span class="lineNum">     142 </span>            :       HAL_LOG(&quot;TestHal::delayMicroseconds(us=&quot; &lt;&lt; us &lt;&lt; &quot;)&quot;);</a>
