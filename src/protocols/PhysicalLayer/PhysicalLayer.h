@@ -930,14 +930,14 @@ class PhysicalLayer {
     virtual int16_t scanChannel(const ChannelScanConfig_t &config);
 
     /*!
-      \brief Get truly random number in [0, max). Returns zero for non-positive max.
+      \brief Get truly random number in [0, max). Returns zero for non-positive max or after 32 rejected samples.
       \param max The maximum value of the random number (non-inclusive).
       \returns Random number.
     */
     int32_t random(int32_t max);
 
     /*!
-      \brief Get truly random number in [min, max). Returns min if min >= max.
+      \brief Get truly random number in [min, max). Returns min if min >= max or after 32 rejected samples.
       \param min The minimum value of the random number (inclusive).
       \param max The maximum value of the random number (non-inclusive).
       \returns Random number.

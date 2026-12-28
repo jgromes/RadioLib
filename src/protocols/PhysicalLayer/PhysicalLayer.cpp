@@ -596,12 +596,22 @@ int32_t PhysicalLayer::random(int32_t min, int32_t max) {
 
   // an interval crossing zero can be wider than INT32_MAX
   const uint32_t range = (uint32_t)max - (uint32_t)min;
-  uint32_t value = 0;
-  for(uint8_t i = 0; i < sizeof(value); i++) {
-    value = (value << 8) | randomByte();
+
+  // discard the incomplete group at the top of the 32-bit sample space
+  // unsigned negation gives 2^32 - range, so the remainder is 2^32 % range
+  const uint32_t limit = UINT32_MAX - ((uint32_t)(-range) % range);
+  for(uint8_t attempt = 0; attempt < 32; attempt++) {
+    uint32_t value = 0;
+    for(uint8_t i = 0; i < sizeof(value); i++) {
+      value = (value << 8) | randomByte();
+    }
+    if(value <= limit) {
+      return((int32_t)((int64_t)min + (value % range)));
+    }
   }
 
-  return((int32_t)((int64_t)min + (value % range)));
+  // a stuck radio must not block the caller indefinitely
+  return(min);
 }
 
 uint8_t PhysicalLayer::randomByte() {
