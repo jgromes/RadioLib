@@ -302,50 +302,6 @@ jobs:
           cd libtock-c; git checkout 3dd325bca48f1e009b670cfaedb57c8b218579fd; cd ../
           LIBTOCK_C_DIRECTORY="$(pwd)/libtock-c" ./build.sh
 
-  rpi-build:
-    if: false # self-hosted runner temporarily disabled
-    runs-on: [self-hosted, ARM64]
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v5
-      
-      - name: Install dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y cmake wget swig python-dev python3-dev python-setuptools python3-setuptools
-          wget http://abyz.me.uk/lg/lg.zip
-          unzip lg.zip
-          cd lg
-          make
-          sudo make install
-          cd ..
-          sudo rm -rf lg
-      
-      - name: Install the library
-        run: |
-          cd $PWD
-          mkdir build
-          cd build
-          cmake ..
-          sudo make install
-      
-      - name: Build the example
-        run: |
-          cd $PWD/examples/NonArduino/Raspberry
-          ./build.sh
-
-  rpi-test:
-    if: false # self-hosted runner temporarily disabled
-    needs: rpi-build
-    runs-on: [self-hosted, ARM64]
-    steps:
-      - name: SX126x test
-        run: |
-          cd $PWD/extras/test/SX126x
-          ./clean.sh
-          ./build.sh
-          sudo ./build/rpi-sx1261
-
   rpi-pico-build:
     runs-on: ubuntu-latest
     steps:
