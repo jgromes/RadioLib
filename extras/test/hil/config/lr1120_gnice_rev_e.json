@@ -1,0 +1,53 @@
+{
+  "module": "LR1120",
+  "board": {
+    "name": "radiohat_rev_e_gnice_lr1120",
+    "spi_speed_hz": 2000000,
+    "spi_channel": 0,
+    "cs": "NC",
+    "irq": 16,
+    "rst": 18,
+    "gpio": 20,
+    "tcxo": "1V6",
+    "rf_switch": "gnice_lr1120"
+  },
+  "rf": {
+    "frequencies_hz": [433500000, 868000000, 915000000],
+    "powers_dbm": [10, 20]
+  },
+  "tests": {
+    "payload_hex": "52616469644c696220484946",
+    "operations": ["rx_blocking", "rx_interrupt", "tx_blocking", "tx_interrupt"],
+    "modems": [
+      {
+        "name": "lora_basic",
+        "modem": "lora",
+        "header_mode": ["explicit", "implicit"],
+        "bandwidth_hz": [125000],
+        "spreading_factor": [5, 6, 7, 9, 12],
+        "coding_rate": [5, 8],
+        "sync_word": [18],
+        "preamble_length": [12],
+        "crc": [
+          {"len": 0},
+          {"len": 2, "init": 7439, "poly": 4129, "invert": true}
+        ]
+      },
+      {
+        "name": "gfsk_basic",
+        "modem": "gfsk",
+        "packet_length_mode": ["variable", "fixed"],
+        "bit_rate": [4800, 9600],
+        "frequency_deviation_hz": [5000, 25000],
+        "receiver_bandwidth_hz": [125000],
+        "sync_word_hex": ["12ad"],
+        "preamble_length": [16],
+        "crc": [
+          {"len": 0},
+          {"len": 2, "init": 7439, "poly": 4129, "invert": true}
+        ],
+        "whitening": [false, true]
+      }
+    ]
+  }
+}
