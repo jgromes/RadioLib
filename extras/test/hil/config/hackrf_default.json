@@ -1,14 +1,14 @@
 {
   "rf": {
     "sample_rate_hz": 2000000,
-    "rx_gain_db": 20,
-    "tx_gain_db": 20,
+    "rx_gain_db": 47,
+    "tx_gain_db": 47,
     "start_delay_ms": 250,
     "post_capture_ms": 250,
     "capture_seconds": 8,
     "tx_pre_roll_ms": 750,
     "tx_post_roll_ms": 250,
-    "tx_amplitude": 0.5,
+    "tx_amplitude": 1.0,
     "runner_timeout_ms": 30000,
     "ready_timeout_ms": 30000,
     "hackrf_ready_timeout_ms": 15000,
