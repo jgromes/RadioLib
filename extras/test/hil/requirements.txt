@@ -1,0 +1,3 @@
+numpy>=1.23
+# Optional, only for YAML configuration files:
+# PyYAML>=6.0
