@@ -129,16 +129,17 @@ A case is not reported as fully verified merely because a radio API returned suc
 
 ## Merging coverage
 
-The runner collects HIL coverage only. To merge an existing unit-test tracefile with a HIL tracefile, use the dedicated merge script:
+The runner collects HIL coverage only. To merge one existing unit-test tracefile with any number of HIL tracefiles, use the dedicated merge script. The output directory is the final argument:
 
 ```bash
 extras/test/hil/merge_coverage.sh \
   path/to/unit-lcov.info \
-  path/to/hil.info \
+  path/to/hil-1.info \
+  path/to/hil-2.info \
   path/to/merged-report
 ```
 
-The script writes `combined.info` and `combined.lcov.report/index.html` in the output directory. It requires `lcov` and `genhtml`.
+HIL tracefiles may be omitted to combine only the unit-test tracefile. The script writes `combined.info` and `combined.lcov.report/index.html` in the output directory. It requires `lcov` and `genhtml`.
 
 ## Host-side tests
 

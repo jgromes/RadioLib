@@ -2,27 +2,34 @@
 set -euo pipefail
 
 usage() {
-  echo "Usage: $0 UNIT_LCOV HIL_LCOV OUTPUT_DIR"
+  echo "Usage: $0 UNIT_LCOV [HIL_LCOV ...] OUTPUT_DIR"
 }
 
 if [[ ${1:-} == "-h" || ${1:-} == "--help" ]]; then
   usage
   exit 0
 fi
-if [[ $# -ne 3 ]]; then
+if [[ $# -lt 2 ]]; then
   usage >&2
   exit 2
 fi
 
 unit_lcov=$1
-hil_lcov=$2
-output_dir=$3
+output_dir="${@: -1}"
 
-for input in "$unit_lcov" "$hil_lcov"; do
-  if [[ ! -f $input ]]; then
-    echo "Coverage tracefile does not exist: $input" >&2
+if [[ ! -f $unit_lcov ]]; then
+  echo "Coverage tracefile does not exist: $unit_lcov" >&2
+  exit 1
+fi
+
+lcov_args=(--add-tracefile "$unit_lcov")
+for ((i = 2; i < $#; i++)); do
+  hil_lcov="${!i}"
+  if [[ ! -f $hil_lcov ]]; then
+    echo "Coverage tracefile does not exist: $hil_lcov" >&2
     exit 1
   fi
+  lcov_args+=(--add-tracefile "$hil_lcov")
 done
 
 for tool in lcov genhtml; do
@@ -33,10 +40,7 @@ for tool in lcov genhtml; do
 done
 
 mkdir -p "$output_dir"
-lcov \
-  --add-tracefile "$unit_lcov" \
-  --add-tracefile "$hil_lcov" \
-  --output-file "$output_dir/combined.info"
+lcov "${lcov_args[@]}" --output-file "$output_dir/combined.info"
 genhtml \
   "$output_dir/combined.info" \
   --output-directory "$output_dir/combined.lcov.report"
