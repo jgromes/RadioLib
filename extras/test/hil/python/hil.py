@@ -511,10 +511,28 @@ def _metadata(module: str, config_path: Path, output_dir: Path) -> dict[str, Any
     }
 
 
+def _read_failed_case_ids(path: Path) -> set[str]:
+    ids: set[str] = set()
+    with path.open() as stream:
+        for line_number, line in enumerate(stream, 1):
+            if not line.strip():
+                continue
+            try:
+                row = json.loads(line)
+            except json.JSONDecodeError as exc:
+                raise ValueError(f"invalid JSON in {path}:{line_number}: {exc}") from exc
+            if not isinstance(row, dict) or not isinstance(row.get("id"), str):
+                raise ValueError(f"missing case ID in {path}:{line_number}")
+            if row.get("status") != "passed":
+                ids.add(row["id"])
+    return ids
+
+
 def main(argv: Optional[list[str]] = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     parser.add_argument("--output", type=Path, help="report output directory")
+    parser.add_argument("--failed-results", type=Path, help="rerun only non-passed cases from a results.jsonl file")
     parser.add_argument("--dry-run", action="store_true", help="expand cases without building or touching hardware")
     parser.add_argument("--list-tests", action="store_true", help="list expanded cases and exit")
     parser.add_argument("--no-build", action="store_true", help="use an existing runner build")
@@ -535,9 +553,22 @@ def main(argv: Optional[list[str]] = None) -> int:
             supported = ", ".join(sorted(DRIVER_REGISTRY))
             raise ValueError(f"unsupported HIL module {module!r}; registered modules: {supported}")
         cases = expand_cases(config, module, args)
+        if args.failed_results is not None:
+            failed_ids = _read_failed_case_ids(args.failed_results.resolve())
+            available_ids = {case["id"] for case in cases}
+            missing = failed_ids - available_ids
+            if missing:
+                raise ValueError(
+                    f"{len(missing)} failed case IDs are not present in the current configuration; "
+                    f"first missing ID: {sorted(missing)[0]}"
+                )
+            cases = [case for case in cases if case["id"] in failed_ids]
     except (ValueError, OSError, json.JSONDecodeError) as exc:
         parser.error(str(exc))
 
+    if args.failed_results is not None and not cases:
+        print("No failed cases to rerun")
+        return 0
     if args.dry_run:
         print(json.dumps({"module": module, "cases": cases}, indent=2))
         return 0
@@ -569,6 +600,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         parser.error(str(exc))
 
     metadata = _metadata(module, config_path, output_dir)
+    if args.failed_results is not None:
+        metadata["rerun_source"] = str(args.failed_results.resolve())
     results_path = output_dir / "results.jsonl"
     results: list[dict[str, Any]] = []
     with results_path.open("w") as stream:

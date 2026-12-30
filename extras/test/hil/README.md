@@ -71,6 +71,16 @@ extras/test/hil/run.sh \
 
 The script performs a clean, coverage-enabled build by default. Use `--no-build` only when reusing an existing build. `--fail-fast` stops at the first unsuccessful case; without it, all cases are attempted and reported.
 
+To rerun only the non-passed cases from an earlier results file, use:
+
+```bash
+extras/test/hil/rerun_failed.py \
+  --results path/to/previous-run/results.jsonl \
+  --output path/to/rerun-report
+```
+
+The script validates the failed case IDs against the selected configuration and uses the same build, hardware, and reporting flow. Add `--dry-run` to inspect the selected cases without accessing hardware.
+
 Every invocation prints `Elapsed test run duration: ... seconds` to stderr, including failed runs, without changing the script's exit status.
 
 For each case, Python starts the C++ runner and waits for its ready file. HackRF is started only after radio initialization; Python waits for `hackrf_transfer` to report that streaming has started, then a go file releases the selected aggregate operation. The configurable `start_delay_ms` provides an additional settle margin. This avoids transmitting a reference packet before the radio is ready to receive. HackRF is half-duplex, so RX and TX phases are sequential.
