@@ -26,6 +26,7 @@ file(GLOB_RECURSE TEST_SOURCES
   "tests/TestLoRaWANHelpers.cpp"
   "tests/TestAX25Frame.cpp"
   "tests/TestADSB.cpp"
+  "tests/TestAPRS.cpp"
 )
 
 # create the executable

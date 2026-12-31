@@ -147,7 +147,8 @@ int16_t APRSClient::sendMicE(float lat, float lon, uint16_t heading, uint16_t sp
   if(type & 0x02) { destCallsign[1] += RADIOLIB_APRS_MIC_E_DEST_BIT_OFFSET; }
   if(type & 0x01) { destCallsign[2] += RADIOLIB_APRS_MIC_E_DEST_BIT_OFFSET; }
   if(lat >= 0) { destCallsign[3] += RADIOLIB_APRS_MIC_E_DEST_BIT_OFFSET; }
-  if(lon >= 100 || lon <= -100) { destCallsign[4] += RADIOLIB_APRS_MIC_E_DEST_BIT_OFFSET; }
+  // longitude offset is used for both 0 - 9 and 100 - 179 degrees
+  if(RADIOLIB_ABS(lon) < 10 || RADIOLIB_ABS(lon) >= 100) { destCallsign[4] += RADIOLIB_APRS_MIC_E_DEST_BIT_OFFSET; }
   if(lon < 0) { destCallsign[5] += RADIOLIB_APRS_MIC_E_DEST_BIT_OFFSET; }
   destCallsign[6] = '\0';
 
@@ -196,7 +197,7 @@ int16_t APRSClient::sendMicE(float lat, float lon, uint16_t heading, uint16_t sp
   if(speed <= 199) {
     info[infoPos++] = speed_hun_ten + 'l';
   } else {
-    info[infoPos++] = speed_hun_ten + '0';
+    info[infoPos++] = speed_hun_ten + 28;
   }
 
   info[infoPos++] = speed_uni*10 + head_hun + 32;
