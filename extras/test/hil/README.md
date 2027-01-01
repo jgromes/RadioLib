@@ -85,6 +85,8 @@ Every invocation prints `Elapsed test run duration: ... seconds` to stderr, incl
 
 For each case, Python starts the C++ runner and waits for its ready file. HackRF is started only after radio initialization; Python waits for `hackrf_transfer` to report that streaming has started, then a go file releases the selected aggregate operation. The configurable `start_delay_ms` provides an additional settle margin. This avoids transmitting a reference packet before the radio is ready to receive. HackRF is half-duplex, so RX and TX phases are sequential.
 
+For DUT TX cases, HackRF RX remains active until the capture contains the configured start delay, the computed on-air packet duration, and `post_capture_ms`, bounded by `capture_seconds`. This preserves the complete packet tail when USB transfer rates drop without changing the sequential RX/TX flow. The `hackrf.capture_target_reached` diagnostic records whether the target was reached. A nonzero HackRF exit skips RF analysis and marks the case failed.
+
 ## Configuration
 
 A configuration file contains:

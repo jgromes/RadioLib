@@ -41,6 +41,14 @@ class TestResultStatus(unittest.TestCase):
         result = {"operation_state": -6, "rf_analysis": {"ok": True}}
         self.assertEqual(hil._runner_result_status(self.case, result), "failed")
 
+    def test_hackrf_error_fails(self):
+        result = {
+            "operation_state": 0,
+            "hackrf": {"returncode": 1},
+            "rf_analysis": {"ok": True, "payload_decoded": True, "payload_hex": "0102"},
+        }
+        self.assertEqual(hil._runner_result_status(self.case, result), "failed")
+
     def test_cleanup_error_fails(self):
         result = {
             "operation_state": 0,

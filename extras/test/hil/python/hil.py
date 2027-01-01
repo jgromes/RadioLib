@@ -472,6 +472,10 @@ def _runner_result_status(case: dict[str, Any], result: dict[str, Any]) -> str:
     ):
         return "failed"
 
+    hackrf_diagnostics = result.get("hackrf", {})
+    if hackrf_diagnostics.get("returncode") not in (0, None):
+        return "failed"
+
     operation = operation_from_case(case)
     if operation.startswith("rx_"):
         received_value = result.get("received_hex", "")

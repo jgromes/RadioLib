@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import math
 import multiprocessing as mp
 import os
 from pathlib import Path
@@ -229,6 +230,37 @@ def stop_process(proc: Optional[subprocess.Popen[str]], timeout: float = 3.0) ->
     return {"returncode": proc.returncode, "stderr": prefix_text + (stderr or "")}
 
 
+def _capture_target_samples(case: dict[str, Any], airtime_s: float) -> int:
+    rf = case["rf"]
+    sample_rate = int(rf["sample_rate_hz"])
+    start_delay_s = max(0, int(rf.get("start_delay_ms", 250))) / 1000.0
+    post_capture_s = max(0, int(rf.get("post_capture_ms", 250))) / 1000.0
+    return int(math.ceil((start_delay_s + airtime_s + post_capture_s) * sample_rate))
+
+
+def _wait_for_capture_samples(
+    capture: Path,
+    proc: subprocess.Popen[str],
+    target_samples: int,
+    deadline: float,
+) -> bool:
+    """Wait for a complete interleaved I/Q capture, or for RX to exit."""
+    target_bytes = target_samples * 2
+    while True:
+        try:
+            size = capture.stat().st_size
+        except FileNotFoundError:
+            size = 0
+        if size >= target_bytes:
+            return True
+        if proc.poll() is not None:
+            return False
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            return False
+        time.sleep(min(0.01, remaining))
+
+
 def wait_for_ready(
     ready: Path,
     proc: subprocess.Popen[str],
@@ -334,7 +366,7 @@ def _parse_runner_output(proc: subprocess.Popen[str], timeout_ms: int) -> tuple[
 
 def execute_case(case: dict[str, Any], runner: Path, workdir: Path) -> dict[str, Any]:
     """Run one case with a ready/go handshake and optional HackRF capture."""
-    from waveforms import analyze_capture, make_waveform
+    from waveforms import analyze_capture, make_waveform, packet_airtime
 
     workdir.mkdir(parents=True, exist_ok=True)
     ready = workdir / "ready"
@@ -348,6 +380,7 @@ def execute_case(case: dict[str, Any], runner: Path, workdir: Path) -> dict[str,
     direction = operation.split("_", 1)[0]
     proc: Optional[subprocess.Popen[str]] = None
     rf_proc: Optional[subprocess.Popen[str]] = None
+    rx_started: Optional[float] = None
     rf_diagnostics: dict[str, Any] = {}
     analysis: dict[str, Any] = {}
     store_iq = bool(case["rf"].get("store_iq", False))
@@ -373,6 +406,7 @@ def execute_case(case: dict[str, Any], runner: Path, workdir: Path) -> dict[str,
 
         if direction == "tx":
             rf_proc = start_rx(case, capture)
+            rx_started = time.monotonic()
         else:
             rf_proc = start_tx(case, waveform)
         if rf_proc is not None:
@@ -392,10 +426,33 @@ def execute_case(case: dict[str, Any], runner: Path, workdir: Path) -> dict[str,
         proc = None
 
         if direction == "tx":
-            time.sleep(max(0, int(case["rf"].get("post_capture_ms", 250))) / 1000.0)
+            post_capture_ms = max(0, int(case["rf"].get("post_capture_ms", 250)))
+            time.sleep(post_capture_ms / 1000.0)
+            capture_target_reached = None
+            if rf_proc is not None:
+                sample_rate = int(case["rf"]["sample_rate_hz"])
+                airtime_s = packet_airtime(
+                    case, bytes.fromhex(case["payload_hex"]), sample_rate
+                )
+                target_samples = _capture_target_samples(case, airtime_s)
+                capture_seconds = float(case["rf"].get("capture_seconds", 8))
+                if capture_seconds > 0:
+                    started = rx_started if rx_started is not None else time.monotonic()
+                    deadline = started + capture_seconds
+                else:
+                    deadline = time.monotonic() + max(1.0, airtime_s + 1.0)
+                capture_target_reached = _wait_for_capture_samples(
+                    capture, rf_proc, target_samples, deadline
+                )
             rf_diagnostics = stop_process(rf_proc)
+            if capture_target_reached is not None:
+                rf_diagnostics["capture_target_reached"] = capture_target_reached
             rf_proc = None
-            if capture.exists() and capture.stat().st_size:
+            capture_returncode = rf_diagnostics.get("returncode")
+            if capture_returncode not in (0, None):
+                error = f"HackRF capture failed with return code {capture_returncode}"
+                analysis = {"ok": False, "error": error, "errors": [error]}
+            elif capture.exists() and capture.stat().st_size:
                 try:
                     analysis = _analyze_capture_with_timeout(
                         str(capture), case, int(case["rf"]["sample_rate_hz"]),
