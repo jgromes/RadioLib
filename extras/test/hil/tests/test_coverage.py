@@ -22,7 +22,7 @@ class TestCoverage(unittest.TestCase):
 
             def fake_run(cmd):
                 calls.append(cmd)
-                if cmd[1] == "--capture":
+                if cmd[1] in ("--capture", "--extract"):
                     Path(cmd[cmd.index("--output-file") + 1]).write_text("hil")
                 if cmd[1] == "--summary":
                     return subprocess.CompletedProcess(
@@ -36,7 +36,12 @@ class TestCoverage(unittest.TestCase):
             self.assertNotIn("combined", result)
             capture = next(call for call in calls if "--capture" in call)
             self.assertIn(str(build), capture)
-            self.assertIn(str(output / "hil.info"), capture)
+            self.assertIn(str(output / "hil.all.info"), capture)
+            extract = next(call for call in calls if "--extract" in call)
+            self.assertIn(report.RADROLIB_SOURCE_PATTERN, extract)
+            self.assertFalse((output / "hil.all.info").exists())
+            generate = next(call for call in calls if call[0] == "genhtml")
+            self.assertIn(str(output / "hil.info"), generate)
 
     def test_stale_coverage_data_is_removed(self):
         with tempfile.TemporaryDirectory() as directory:

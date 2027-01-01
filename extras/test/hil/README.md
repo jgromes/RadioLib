@@ -96,11 +96,17 @@ A configuration file contains:
 
 Shared HackRF settings are defined in `config/hackrf_default.json` under `rf`. They are loaded for every module configuration. A key in the module file's `rf` object overrides the corresponding shared value; unspecified keys inherit the shared value. The module file keeps its frequencies and powers, while common sample-rate, gain, timing, amplitude, and timeout settings can be changed in one place.
 
+`rf.analysis_timeout_ms` bounds each HackRF capture analysis (default `30000`). Analysis runs in a child process; on expiry, the worker is stopped and the case is marked partial with an analysis error so the suite can continue. Set it to `0` only to disable the watchdog for diagnostics.
+
+`rf.store_iq` defaults to `false`. IQ files are used during the case for HackRF and analysis, then removed so long campaigns do not fill the disk. Set it to `true` to retain `capture.iq` and `reference.iq` in the case work directory.
+
 Test parameter entries in `board`, `rf`, the `tests` defaults, and modem profiles can be either scalars or arrays. Arrays are expanded recursively as a Cartesian product, so every combination is tested. Output power is expanded only for TX operations; RX operations are emitted once per other configuration using the first configured power as a schema-compatible placeholder, rather than once per power. For example, `"frequencies_hz": [434000000, 868000000]` together with `"spreading_factor": [7, 8]` tests both frequencies at both spreading factors, along with every configured power and operation combination. Each expanded case contains concrete values for the runner and waveform generator.
 
 `tests.modems` remains a list of modem profiles; each profile is expanded independently. Modem-level frequencies, powers, operations, payload, and timeout override the corresponding test defaults. The `module` field remains a single driver class. Reference-link profiles and CRC/whitening options are defined in the configuration. Additional modem entries can be added without changing the runner.
 
 The operation list is `rx_blocking`, `rx_interrupt`, `tx_blocking`, and `tx_interrupt`; use `tests.operations` (or a modem-level `operations` override) and the repeatable `--operation` filter. Only these aggregate operations are accepted; API/Direction configuration fields are rejected. Boolean `crc` values remain accepted for compatibility, but new configurations should use the full CRC object below.
+
+Base case IDs include the module, modem name, frequency, and operation, in that order; the power level is not included. When expanded cases share a base ID, the runner appends a 12-character SHA-1 suffix computed from the varying `board`, `modem`, `rf`, payload, or timeout fields. This keeps expanded case IDs unique without putting the power level in the test name. Failed-case reruns also accept legacy IDs that included the power level.
 
 Modem profiles also support packet-format selection:
 
@@ -122,8 +128,12 @@ Each run writes:
 - `report.html` — human-readable results and coverage summary;
 - `report.json` — machine-readable results, metadata, and coverage;
 - `results.jsonl` — one result per executed case;
-- `work/` — ready/go files and IQ captures/reference waveforms;
+- `work/` — ready/go files and, when `store_iq` is enabled, IQ captures/reference waveforms;
 - `hil.info` and `hil.lcov.report/` — HIL lcov data and HTML.
+
+Each result includes `dut.rf` and `dut.modem`, containing the concrete expanded RF settings and the selected entry from `tests.modems`. The HTML report provides an expandable DUT settings column, while `report.json` and `results.jsonl` preserve the same configuration objects.
+
+Coverage collection extracts only files under RadioLib's `src/` directory; the HIL runner and system C++ headers are excluded. The HTML case table provides Status and RadioLib state dropdowns, an Error text filter, and a Clear filters button.
 
 A case is not reported as fully verified merely because a radio API returned success. TX cases also require successful HackRF analysis; RX cases require the expected payload. Captures that cannot be decoded are marked **partial** with the limitation recorded in the report.
 
