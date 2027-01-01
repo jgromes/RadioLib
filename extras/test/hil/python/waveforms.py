@@ -1185,6 +1185,33 @@ def _decode_lora_at(iq, start, params, integrated=False, cfo_hz=0.0):
     }
 
 
+def _demod_lora_symbol_batch(iq, starts, symbol_index, params, cfo_hz=0.0):
+    """Demodulate one symbol offset for many candidate start positions."""
+    starts = np.asarray(starts, dtype=np.float64).reshape(-1)
+    if starts.size == 0:
+        return np.empty(0, dtype=np.int64), np.empty(0, dtype=np.float64)
+    count = params["symbols"]
+    bandwidth = params["bandwidth"]
+    symbol_seconds = params["symbol_seconds"]
+    sample_rate = params["sample_rate"]
+    symbol_samples = symbol_seconds * sample_rate
+    t = np.arange(count, dtype=np.float64) * symbol_seconds / count
+    positions = (
+        starts[:, None]
+        + symbol_index * symbol_samples
+        + t[None, :] * sample_rate
+    )
+    received = _interp_complex(iq, positions)
+    phase = np.pi * bandwidth / symbol_seconds * (t * t - symbol_seconds * t)
+    if cfo_hz:
+        received = received * np.exp(-2j * np.pi * cfo_hz * t)[None, :]
+    reference = np.exp(1j * phase)
+    spectrum = np.abs(np.fft.fft(received * np.conj(reference)[None, :], axis=1))
+    peaks = np.argmax(spectrum, axis=1)
+    ratios = spectrum[np.arange(starts.size), peaks] / (np.sum(spectrum, axis=1) + 1e-12)
+    return peaks, ratios
+
+
 def _lora_candidate_starts(iq, region, params, integrated=False, cfo_hz=0.0):
     start = region[0]
     chip_samples = params["sample_rate"] / params["bandwidth"]
@@ -1194,54 +1221,97 @@ def _lora_candidate_starts(iq, region, params, integrated=False, cfo_hz=0.0):
     step = max(1.0, chip_samples)
     offsets = set(_timing_offsets(chip_samples))
     offsets.update(int(round(value)) for value in np.arange(-radius, radius + step, step))
-    candidates = sorted(set(max(0, start + int(offset)) for offset in offsets))
-    scored = []
+    candidates = np.asarray(
+        sorted(set(max(0, start + int(offset)) for offset in offsets)),
+        dtype=np.int64,
+    )
     preamble_count = min(params["preamble"], 8)
     sync = params["sync"]
     expected_sync = [((sync >> 4) & 0xF) * 8, (sync & 0xF) * 8]
     symbol_samples = params["symbol_seconds"] * params["sample_rate"]
-    for candidate in candidates:
+    tolerance = 1 if params["sf"] < 7 or cfo_hz else 0
+
+    def sync_hit(values, target):
+        distance = np.minimum(
+            (values - target) % params["symbols"],
+            (target - values) % params["symbols"],
+        )
+        return distance <= tolerance
+
+    # Sync symbols reject almost all wrong timing offsets before the more
+    # expensive preamble demodulation.  This is equivalent to the scalar search,
+    # but lets NumPy process the candidate positions in batches.
+    sync_hits = np.zeros(candidates.size, dtype=np.int64)
+    sync_hit_rows = []
+    sync_ratio_rows = []
+    for index, expected in enumerate(expected_sync):
+        if integrated:
+            peaks = []
+            ratios = []
+            for candidate in candidates:
+                peak, ratio = _demod_lora_symbol(
+                    iq, candidate + (params["preamble"] + index) * symbol_samples,
+                    params, integrated=True, cfo_hz=cfo_hz,
+                )
+                peaks.append(peak)
+                ratios.append(ratio)
+            peaks = np.asarray(peaks)
+            ratios = np.asarray(ratios)
+        else:
+            peaks, ratios = _demod_lora_symbol_batch(
+                iq, candidates, params["preamble"] + index, params, cfo_hz=cfo_hz
+            )
+        hits = sync_hit(peaks, expected) | sync_hit(peaks, (-expected) % params["symbols"])
+        sync_hits += hits.astype(np.int64)
+        sync_hit_rows.append(hits)
+        sync_ratio_rows.append(ratios)
+
+    possible = np.flatnonzero(sync_hits > 0)
+    if possible.size == 0:
+        return []
+    possible_candidates = candidates[possible]
+    preamble_peaks = []
+    preamble_ratios = []
+    for index in range(preamble_count):
+        if integrated:
+            peaks = []
+            ratios = []
+            for candidate in possible_candidates:
+                peak, ratio = _demod_lora_symbol(
+                    iq, candidate + index * symbol_samples, params,
+                    integrated=True, cfo_hz=cfo_hz,
+                )
+                peaks.append(peak)
+                ratios.append(ratio)
+            preamble_peaks.append(np.asarray(peaks))
+            preamble_ratios.append(np.asarray(ratios))
+        else:
+            peaks, ratios = _demod_lora_symbol_batch(
+                iq, possible_candidates, index, params, cfo_hz=cfo_hz
+            )
+            preamble_peaks.append(peaks)
+            preamble_ratios.append(ratios)
+
+    scored = []
+    for row, candidate_index in enumerate(possible):
         score = 0.0
-        count = 0
         preamble_hits = 0
-        sync_hits = 0
         for index in range(preamble_count):
-            peak, ratio = _demod_lora_symbol(
-                iq, candidate + index * symbol_samples, params,
-                integrated=integrated, cfo_hz=cfo_hz
-            )
-            hit = peak == 0
+            hit = preamble_peaks[index][row] == 0
             preamble_hits += int(hit)
-            score += float(hit) + ratio
-            count += 1
-        for index, expected in enumerate(expected_sync):
-            peak, ratio = _demod_lora_symbol(
-                iq, candidate + (params["preamble"] + index) * symbol_samples, params,
-                integrated=integrated, cfo_hz=cfo_hz
-            )
-            # Accept the conjugate convention as a candidate too; the header
-            # checksum remains the final authority.  Noisy low-SF captures and
-            # CFO-corrected captures can shift a sync peak by one bin.
-            tolerance = 1 if params["sf"] < 7 or cfo_hz else 0
-
-            def sync_hit(value, target):
-                distance = min((value - target) % params["symbols"],
-                               (target - value) % params["symbols"])
-                return distance <= tolerance
-
-            hit = sync_hit(peak, expected) or sync_hit(peak, (-expected) % params["symbols"])
-            sync_hits += int(hit)
-            score += float(hit) + ratio
-            count += 1
-        average = score / max(1, count)
+            score += float(hit) + float(preamble_ratios[index][row])
+        for index in range(len(expected_sync)):
+            hit = sync_hit_rows[index][candidate_index]
+            score += float(hit) + float(sync_ratio_rows[index][candidate_index])
+        average = score / max(1, preamble_count + 2)
         # Do not let a chance header checksum turn noise into a successful
         # decode.  A real reference preamble has both a zero-bin run and sync
         # symbols; allow one missed preamble symbol for a noisy capture.
-        if sync_hits == 0 or average < 0.20:
+        if average < 0.20:
             continue
         if preamble_count and preamble_hits < max(1, preamble_count // 2):
             continue
-        scored.append((average, candidate))
+        scored.append((average, int(candidates[candidate_index])))
     scored.sort(reverse=True)
     return [candidate for _, candidate in scored[:5]]
 
@@ -1278,6 +1348,7 @@ def _analyze_lora(iq, case, sample_rate, region_override=None):
     errors = []
     best = None
     fallback = None
+    expected_payload = case.get("payload_hex")
     modes = (False, True) if params["sf"] < 7 else (False,)
 
     def run_pass(integrated_values, cfo_hz):
@@ -1325,10 +1396,15 @@ def _analyze_lora(iq, case, sample_rate, region_override=None):
                         if _payload_matches_case(success, case):
                             if best is None or quality > best[0]:
                                 best = (quality, success)
+                            if expected_payload is not None:
+                                # The configured payload, FEC, and CRC checks are
+                                # sufficient; do not search lower-quality candidates.
+                                return True
                         elif fallback is None or quality > fallback[0]:
                             fallback = (quality, success)
                     except (_DecodeError, ValueError, IndexError) as error:
                         errors.append(str(error))
+        return False
 
     # Low-SF captures get both demodulation paths.  A valid FEC result alone is
     # not enough when two timing offsets decode differently, so retain the
@@ -1356,6 +1432,29 @@ def _analyze_lora(iq, case, sample_rate, region_override=None):
 
 # ---------------------------------------------------------------------------
 # Capture-region retries
+
+
+def _expected_packet_window(case, sample_rate):
+    """Return the nominal on-air sample window, or None if unavailable."""
+    rf = case.get("rf")
+    if isinstance(rf, dict) and "start_delay_ms" in rf:
+        delay_value = rf["start_delay_ms"]
+    elif "start_delay_ms" in case:
+        delay_value = case["start_delay_ms"]
+    elif "leading_silence_ms" in case:
+        delay_value = case["leading_silence_ms"]
+    else:
+        return None
+    try:
+        delay_ms = float(delay_value)
+        if not math.isfinite(delay_ms) or delay_ms <= 0:
+            return None
+        payload = _parse_hex_bytes(case.get("payload_hex", ""), "payload_hex")
+        airtime_s = packet_airtime(case, payload, sample_rate)
+    except (_DecodeError, TypeError, ValueError, IndexError, OverflowError):
+        return None
+    start = delay_ms * sample_rate / 1000.0
+    return start, start + airtime_s * sample_rate
 
 
 def _alternate_regions(iq, sample_rate, case):
@@ -1467,6 +1566,27 @@ def _analyze_with_regions(iq, case, sample_rate, analyzer):
             seen.add(region)
             unique_regions.append(region)
 
+    window = _expected_packet_window(case, sample_rate)
+    if window is not None:
+        expected_start, expected_end = window
+
+        def overlap(region):
+            start, stop = region
+            return max(
+                0.0, min(stop, expected_end) - max(start, expected_start)
+            )
+
+        def region_key(region):
+            start, stop = region
+            return (-overlap(region), abs(start - expected_start), -(stop - start), start)
+
+        first_overlap = overlap(unique_regions[0])
+        best_overlap = max(overlap(region) for region in unique_regions)
+        if suspicious or best_overlap > first_overlap * 1.5:
+            # Avoid spending the watchdog budget on a noise region when another
+            # region clearly covers more of the expected packet.
+            unique_regions.sort(key=region_key)
+
     best = None
     for index, region in enumerate(unique_regions, 1):
         try:
@@ -1489,6 +1609,26 @@ def _analyze_with_regions(iq, case, sample_rate, analyzer):
 
 # ---------------------------------------------------------------------------
 # Public API
+
+
+def packet_airtime(case: dict, payload: bytes, sample_rate: int) -> float:
+    """Return the on-air packet duration in seconds for a HIL case."""
+    if not isinstance(case, dict):
+        raise ValueError("case must be a dictionary")
+    case = _normalize_case(case)
+    payload = _payload_bytes(payload)
+    sample_rate = _sample_rate(sample_rate)
+    modem = str(case.get("modem", "")).lower()
+    if modem == "lora":
+        params = _lora_params(case, sample_rate)
+        symbols, _, _ = _lora_data_symbols(payload, params)
+        extra_sync = 2 if params["sf"] < 7 else 0
+        symbol_count = params["preamble"] + 2 + 2.25 + extra_sync + len(symbols)
+        return float(symbol_count * params["symbol_seconds"])
+    if modem == "gfsk":
+        bits, bit_rate, _, _, _, _ = _gfsk_packet(case, payload)
+        return float(bits.size / float(bit_rate))
+    raise ValueError("case modem must be 'lora' or 'gfsk'")
 
 
 def make_waveform(case: dict, payload: bytes, sample_rate: int, output_path: str) -> dict:
@@ -1571,4 +1711,4 @@ def analyze_capture(path: str, case: dict, sample_rate: int) -> dict:
         }
 
 
-__all__ = ["make_waveform", "analyze_capture"]
+__all__ = ["make_waveform", "analyze_capture", "packet_airtime"]

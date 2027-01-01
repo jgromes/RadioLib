@@ -5,6 +5,7 @@ import os
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
@@ -259,6 +260,103 @@ class WaveformTests(unittest.TestCase):
         self.assertTrue(result["payload_decoded"], result["errors"])
         self.assertEqual(result["payload"], payload)
         self.assertTrue(result["ldro"])
+
+    def test_lora_sf12_batch_search_and_exact_payload_early_exit(self):
+        case = self.lora_case(
+            spreading_factor=12, coding_rate=5, crc=True,
+            header_mode="explicit", preamble_length=12,
+            leading_silence_ms=60, trailing_silence_ms=20,
+        )
+        payload = b"RadidLib HIF"
+        case["payload_hex"] = payload.hex()
+        output = self.path("lora-sf12-batch.iq")
+        metadata = make_waveform(case, payload, 2000000, output)
+        params = waveforms._lora_params(case, 2000000)
+        iq = waveforms._read_hackrf(output)
+        starts = np.asarray([
+            metadata["leading_silence_samples"],
+            metadata["leading_silence_samples"] + 1,
+        ])
+        symbol_samples = params["symbol_seconds"] * params["sample_rate"]
+        for symbol_index in (0, params["preamble"], params["preamble"] + 1):
+            peaks, ratios = waveforms._demod_lora_symbol_batch(
+                iq, starts, symbol_index, params
+            )
+            for row, start in enumerate(starts):
+                expected = waveforms._demod_lora_symbol(
+                    iq, start + symbol_index * symbol_samples, params,
+                )
+                self.assertEqual(int(peaks[row]), expected[0])
+                self.assertAlmostEqual(float(ratios[row]), expected[1], places=12)
+
+        region = waveforms._active_region(iq, 2000000)
+        original_decode = waveforms._decode_lora_at
+        calls = []
+
+        def counted_decode(*args, **kwargs):
+            calls.append((args, kwargs))
+            return original_decode(*args, **kwargs)
+
+        waveforms._decode_lora_at = counted_decode
+        self.addCleanup(setattr, waveforms, "_decode_lora_at", original_decode)
+        result = waveforms._analyze_lora(iq, case, 2000000, region_override=region)
+        self.assertTrue(result["payload_decoded"], result["errors"])
+        self.assertEqual(result["payload"], payload)
+        self.assertEqual(len(calls), 1)
+
+    def test_lora_regions_prefer_expected_packet_window(self):
+        case = self.lora_case(
+            spreading_factor=12, coding_rate=8, crc=True,
+            header_mode="implicit", preamble_length=12,
+        )
+        payload = b"RadidLib HIF"
+        case["payload_hex"] = payload.hex()
+        case["rf"] = {"start_delay_ms": 250}
+        initial = (1270000, 1718000)
+        packet = (516000, 3156000)
+        seen = []
+
+        def analyzer(iq, case, sample_rate, region_override=None):
+            seen.append(region_override)
+            result = waveforms._base_result("lora", sample_rate, iq, case)
+            result.update({
+                "payload": payload, "payload_hex": payload.hex(),
+                "payload_decoded": True, "errors": [],
+            })
+            return result
+
+        iq = np.zeros(16, dtype=np.complex128)
+        with patch.object(waveforms, "_active_region", return_value=initial), \
+                patch.object(waveforms, "_alternate_regions", return_value=[packet]):
+            result = waveforms._analyze_with_regions(iq, case, 2000000, analyzer)
+        self.assertEqual(seen, [packet])
+        self.assertTrue(result["payload_decoded"])
+
+    def test_packet_airtime_matches_reference_waveforms(self):
+        lora = self.lora_case(
+            spreading_factor=12, coding_rate=8, crc=True,
+            header_mode="implicit", preamble_length=12,
+        )
+        lora_payload = b"RadidLib HIF"
+        lora["payload_hex"] = lora_payload.hex()
+        gfsk = self.gfsk_case(bit_rate=4800)
+        gfsk_payload = b"airtime"
+        cases = [
+            (lora, lora_payload, 2000000, "lora-airtime.iq"),
+            (gfsk, gfsk_payload, 48000, "gfsk-airtime.iq"),
+        ]
+        for case, payload, sample_rate, name in cases:
+            with self.subTest(modem=case["modem"]):
+                output = self.path(name)
+                metadata = make_waveform(case, payload, sample_rate, output)
+                on_air_samples = (
+                    metadata["samples"]
+                    - metadata["leading_silence_samples"]
+                    - metadata["trailing_silence_samples"]
+                )
+                expected = on_air_samples / sample_rate
+                actual = waveforms.packet_airtime(case, payload, sample_rate)
+                self.assertAlmostEqual(actual, expected, delta=0.001)
 
     def test_lora_semtech_known_answer_vector(self):
         case = self.lora_case(
