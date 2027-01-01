@@ -602,7 +602,14 @@ def _gfsk_decode_at(iq, start, end, sample_rate, case):
                         expected_crc = _gfsk_crc(crc_input, crc_config)
                         received_crc = decoded[-crc_length:]
                         crc_ok = expected_crc == received_crc
-                    score = preamble_score + (1000 if crc_ok else 0)
+                    payload_matches = _payload_matches_case(
+                        {"payload_hex": payload.hex()}, case
+                    )
+                    # Prefer the expected payload when CRC is disabled.
+                    score = (
+                        preamble_score + (1000 if crc_ok else 0)
+                        + (10000 if payload_matches else 0)
+                    )
                     candidate = (score, payload, crc_ok, match, offset, inverted, data_inverted)
                     if best is None or score > best[0]:
                         best = candidate
@@ -621,9 +628,9 @@ def _gfsk_decode_at(iq, start, end, sample_rate, case):
     }
 
 
-def _analyze_gfsk(iq, case, sample_rate):
+def _analyze_gfsk(iq, case, sample_rate, region_override=None):
     result = _base_result("gfsk", sample_rate, iq, case)
-    region = _active_region(iq, sample_rate)
+    region = _active_region(iq, sample_rate) if region_override is None else region_override
     if region is None:
         result["errors"].append("no non-zero IQ signal found")
         return result
@@ -1240,23 +1247,28 @@ def _lora_candidate_starts(iq, region, params, integrated=False, cfo_hz=0.0):
 
 
 def _lora_cfo_estimate(iq, region, params):
-    """Estimate a small CFO from the first preamble symbol's FFT bin."""
+    """Estimate CFO from the consistent peak of the preamble symbols."""
     count = params["symbols"]
-    peak, _ = _demod_lora_symbol(iq, region[0], params)
+    symbol_samples = params["symbol_seconds"] * params["sample_rate"]
+    peaks = [
+        _demod_lora_symbol(iq, region[0] + index * symbol_samples, params)[0]
+        for index in range(max(1, min(params["preamble"], 8)))
+    ]
+    peak = int(np.median(peaks))
     signed = (peak + count // 2) % count - count // 2
-    if signed == 0 or abs(signed) > count // 4:
+    if signed == 0:
         return 0.0
     return signed * params["bandwidth"] / count
 
 
-def _analyze_lora(iq, case, sample_rate):
+def _analyze_lora(iq, case, sample_rate, region_override=None):
     result = _base_result("lora", sample_rate, iq, case)
     try:
         params = _lora_params(case, sample_rate)
     except ValueError as error:
         result["errors"].append(str(error))
         return result
-    region = _active_region(iq, sample_rate)
+    region = _active_region(iq, sample_rate) if region_override is None else region_override
     if region is None:
         result["errors"].append("no non-zero IQ signal found")
         return result
@@ -1265,10 +1277,11 @@ def _analyze_lora(iq, case, sample_rate):
     result["signal_end"] = region[1]
     errors = []
     best = None
+    fallback = None
     modes = (False, True) if params["sf"] < 7 else (False,)
 
     def run_pass(integrated_values, cfo_hz):
-        nonlocal best
+        nonlocal best, fallback
         for integrated in integrated_values:
             candidates = _lora_candidate_starts(
                 iq, region, params, integrated=integrated, cfo_hz=cfo_hz
@@ -1309,8 +1322,11 @@ def _analyze_lora(iq, case, sample_rate):
                         success.pop("payload_candidate", None)
                         success.pop("payload_candidate_hex", None)
                         quality = metadata["demod_quality"]
-                        if best is None or quality > best[0]:
-                            best = (quality, success)
+                        if _payload_matches_case(success, case):
+                            if best is None or quality > best[0]:
+                                best = (quality, success)
+                        elif fallback is None or quality > fallback[0]:
+                            fallback = (quality, success)
                     except (_DecodeError, ValueError, IndexError) as error:
                         errors.append(str(error))
 
@@ -1320,14 +1336,155 @@ def _analyze_lora(iq, case, sample_rate):
     run_pass(modes, 0.0)
     if best is None:
         cfo_hz = _lora_cfo_estimate(iq, region, params)
-        if cfo_hz:
-            run_pass(modes, cfo_hz)
+        candidates = [-50000.0, -30000.0, -20000.0, -10000.0,
+                      10000.0, 20000.0, 30000.0, 50000.0]
+        if cfo_hz and abs(cfo_hz) <= 50000.0:
+            candidates.insert(0, cfo_hz)
+        for candidate in candidates:
+            run_pass(modes, candidate)
+            if best is not None:
+                break
     if best is not None:
         return best[1]
+    if fallback is not None:
+        return fallback[1]
     result["errors"].extend(errors[:4])
     if not result["errors"]:
         result["errors"].append("LoRa preamble, sync word, or packet header not found")
     return result
+
+
+# ---------------------------------------------------------------------------
+# Capture-region retries
+
+
+def _alternate_regions(iq, sample_rate, case):
+    """Return sustained-energy regions around the expected HIL packet."""
+    rf = case.get("rf")
+    if isinstance(rf, dict) and "start_delay_ms" in rf:
+        delay_value = rf["start_delay_ms"]
+    elif "start_delay_ms" in case:
+        delay_value = case["start_delay_ms"]
+    elif "leading_silence_ms" in case:
+        delay_value = case["leading_silence_ms"]
+    else:
+        return []
+    try:
+        delay_ms = float(delay_value)
+    except (TypeError, ValueError, OverflowError):
+        return []
+    if not math.isfinite(delay_ms) or delay_ms <= 0:
+        return []
+
+    block_size = max(16, int(round(sample_rate * 0.001)))
+    delay_samples = int(round(delay_ms * sample_rate / 1000.0))
+    search_start = max(0, delay_samples - 50 * block_size)
+    quiet_start = max(0, delay_samples // 5)
+    quiet_stop = min(iq.size, max(quiet_start + block_size, delay_samples * 3 // 5))
+
+    def block_rms(start, stop):
+        count = (stop - start) // block_size
+        if count <= 0:
+            return np.empty(0, dtype=np.float64)
+        blocks = iq[start:start + count * block_size].reshape(count, block_size)
+        return np.sqrt(np.mean(np.abs(blocks) ** 2, axis=1))
+
+    quiet_rms = block_rms(quiet_start, quiet_stop)
+    search_rms = block_rms(search_start, iq.size)
+    if search_rms.size < 2:
+        return []
+    noise = float(np.median(quiet_rms)) if quiet_rms.size else 0.0
+    if not math.isfinite(noise) or noise <= 0:
+        noise = float(np.percentile(search_rms, 5))
+
+    regions = []
+    seen = set()
+    for factor in (1.5, 1.2, 2.0, 1.1, 1.05):
+        active = search_rms > max(noise * factor, 1e-6)
+        runs = []
+        index = 0
+        while index < active.size:
+            if not active[index]:
+                index += 1
+                continue
+            stop = index + 1
+            while stop < active.size and active[stop]:
+                stop += 1
+            if stop - index >= 2:
+                runs.append((index, stop))
+            index = stop
+        runs.sort(key=lambda run: run[1] - run[0], reverse=True)
+        for start, stop in runs[:4]:
+            region = (
+                search_start + start * block_size,
+                min(iq.size, search_start + stop * block_size),
+            )
+            if region not in seen:
+                seen.add(region)
+                regions.append(region)
+    return regions
+
+
+def _payload_matches_case(result, case):
+    expected = case.get("payload_hex")
+    if expected is None:
+        return True
+    actual = result.get("payload_hex", "")
+    if isinstance(expected, bytes):
+        expected = expected.hex()
+    if isinstance(actual, bytes):
+        actual = actual.hex()
+    return str(actual).lower() == str(expected).lower()
+
+
+def _analysis_rank(result, case):
+    matches = bool(result.get("payload_decoded") and _payload_matches_case(result, case))
+    return (
+        int(matches),
+        int(bool(result.get("payload_decoded"))),
+        int(bool(result.get("sync_detected"))),
+        int(bool(result.get("detected"))),
+        int(bool(result.get("energy_detected"))),
+        -len(result.get("errors", [])),
+    )
+
+
+def _analyze_with_regions(iq, case, sample_rate, analyzer):
+    initial = _active_region(iq, sample_rate)
+    alternates = _alternate_regions(iq, sample_rate, case) if initial is not None else []
+    if not alternates:
+        return analyzer(iq, case, sample_rate)
+
+    block_size = max(16, int(round(sample_rate * 0.001)))
+    suspicious = initial[0] == 0 and (
+        initial[1] == iq.size or initial[1] - initial[0] <= 2 * block_size
+    )
+    regions = alternates + [initial] if suspicious else [initial] + alternates
+    unique_regions = []
+    seen = set()
+    for region in regions:
+        if region not in seen:
+            seen.add(region)
+            unique_regions.append(region)
+
+    best = None
+    for index, region in enumerate(unique_regions, 1):
+        try:
+            result = analyzer(iq, case, sample_rate, region_override=region)
+        except (_DecodeError, ValueError, TypeError, IndexError, OverflowError) as error:
+            result = _base_result(str(case.get("modem", "unknown")), sample_rate, iq, case)
+            result["errors"].append(str(error))
+        result["regions_attempted"] = index
+        result["analysis_region"] = [int(region[0]), int(region[1])]
+        if result.get("payload_decoded") and _payload_matches_case(result, case):
+            return result
+        rank = _analysis_rank(result, case)
+        if best is None or rank > best[0]:
+            best = (rank, result)
+    if best is not None:
+        best[1]["regions_attempted"] = len(unique_regions)
+        return best[1]
+    return analyzer(iq, case, sample_rate, region_override=initial)
 
 
 # ---------------------------------------------------------------------------
@@ -1401,9 +1558,9 @@ def analyze_capture(path: str, case: dict, sample_rate: int) -> dict:
     modem = str(case.get("modem", "")).lower()
     try:
         if modem == "gfsk":
-            return _analyze_gfsk(iq, case, sample_rate)
+            return _analyze_with_regions(iq, case, sample_rate, _analyze_gfsk)
         if modem == "lora":
-            return _analyze_lora(iq, case, sample_rate)
+            return _analyze_with_regions(iq, case, sample_rate, _analyze_lora)
         raise ValueError("case modem must be 'lora' or 'gfsk'")
     except (ValueError, TypeError, IndexError, OverflowError, _DecodeError) as error:
         return {

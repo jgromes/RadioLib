@@ -213,6 +213,34 @@ class WaveformTests(unittest.TestCase):
         self.assertEqual(result["payload"], b"RadidLib HIF")
         self.assertNotEqual(result.get("cfo_hz", 0), 0)
 
+    def test_lora_large_cfo_fallback_loopback(self):
+        case = self.lora_case(
+            spreading_factor=7, coding_rate=5, preamble_length=12, crc=True,
+            header_mode="explicit", leading_silence_ms=60,
+            trailing_silence_ms=20, amplitude=0.5,
+        )
+        payload = b"RadidLib HIF"
+        output = self.path("lora-large-cfo.iq")
+        make_waveform(case, payload, 2000000, output)
+        iq = waveforms._read_hackrf(output)
+        iq = np.roll(iq, 500) * np.exp(2j * np.pi * 40000 * np.arange(iq.size) / 2000000)
+        rng = np.random.default_rng(7)
+        noisy = iq + (
+            rng.integers(-4, 5, size=iq.size)
+            + 1j * rng.integers(-4, 5, size=iq.size)
+        )
+        raw = np.empty(iq.size * 2, dtype=np.int8)
+        raw[0::2] = np.clip(np.rint(noisy.real), -127, 127).astype(np.int8)
+        raw[1::2] = np.clip(np.rint(noisy.imag), -127, 127).astype(np.int8)
+        raw[:64] = 127
+        raw.tofile(output)
+
+        result = analyze_capture(output, case, 2000000)
+        self.assertTrue(result["payload_decoded"], result["errors"])
+        self.assertEqual(result["payload"], payload)
+        self.assertTrue(result["crc_ok"])
+        self.assertNotEqual(result.get("cfo_hz", 0), 0)
+
     def test_lora_ldro_long_preamble_and_standard_sync_symbols(self):
         case = self.lora_case(
             spreading_factor=8,
@@ -263,6 +291,59 @@ class WaveformTests(unittest.TestCase):
         result = analyze_capture(output, case, 2000000)
         self.assertTrue(result["payload_decoded"], result["errors"])
         self.assertEqual(result["payload"], b"startup test")
+
+    def test_lora_weak_packet_retries_sustained_region(self):
+        case = self.lora_case(
+            spreading_factor=5, coding_rate=5, preamble_length=12, crc=False,
+            header_mode="explicit", leading_silence_ms=60,
+            trailing_silence_ms=20, amplitude=4,
+        )
+        payload = b"x"
+        output = self.path("lora-weak-window.iq")
+        make_waveform(case, payload, 2000000, output)
+        iq = waveforms._read_hackrf(output)
+        rng = np.random.default_rng(7)
+        noisy = iq + (
+            rng.integers(-4, 5, size=iq.size)
+            + 1j * rng.integers(-4, 5, size=iq.size)
+        )
+        raw = np.empty(iq.size * 2, dtype=np.int8)
+        raw[0::2] = np.clip(np.rint(noisy.real), -127, 127).astype(np.int8)
+        raw[1::2] = np.clip(np.rint(noisy.imag), -127, 127).astype(np.int8)
+        raw[:64] = 127
+        raw.tofile(output)
+
+        result = analyze_capture(output, case, 2000000)
+        self.assertTrue(result["payload_decoded"], result["errors"])
+        self.assertEqual(result["payload"], payload)
+
+    def test_gfsk_weak_packet_retries_sustained_region(self):
+        case = self.gfsk_case(
+            bit_rate=4800, frequency_deviation_hz=5000,
+            receiver_bandwidth_hz=125000, preamble_length=16,
+            crc={"len": 2, "init": 7439, "poly": 4129, "invert": True},
+            whitening=False, packet_length_mode="fixed", packet_length=1,
+            leading_silence_ms=60, trailing_silence_ms=20, amplitude=4,
+        )
+        payload = b"x"
+        output = self.path("gfsk-weak-window.iq")
+        make_waveform(case, payload, 2000000, output)
+        iq = waveforms._read_hackrf(output)
+        rng = np.random.default_rng(7)
+        noisy = iq + (
+            rng.integers(-4, 5, size=iq.size)
+            + 1j * rng.integers(-4, 5, size=iq.size)
+        )
+        raw = np.empty(iq.size * 2, dtype=np.int8)
+        raw[0::2] = np.clip(np.rint(noisy.real), -127, 127).astype(np.int8)
+        raw[1::2] = np.clip(np.rint(noisy.imag), -127, 127).astype(np.int8)
+        raw[:64] = 127
+        raw.tofile(output)
+
+        result = analyze_capture(output, case, 2000000)
+        self.assertTrue(result["payload_decoded"], result["errors"])
+        self.assertEqual(result["payload"], payload)
+        self.assertTrue(result["crc_ok"])
 
     def test_lora_empty_payload(self):
         case = self.lora_case(preamble_length=4)
