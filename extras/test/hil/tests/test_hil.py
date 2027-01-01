@@ -235,6 +235,25 @@ class TestCaseExpansion(unittest.TestCase):
         self.assertEqual(implicit[0]["modem"]["packet_length"], len(implicit[0]["payload_hex"]) // 2)
         self.assertEqual(fixed[0]["modem"]["packet_length"], len(fixed[0]["payload_hex"]) // 2)
 
+    def test_power_is_not_in_case_name_and_legacy_ids_remain_available(self):
+        config = self.minimal_config()
+        config["tests"]["modems"] = config["tests"]["modems"][:1]
+        config["tests"]["operations"] = ["tx_blocking"]
+        config["rf"]["powers_dbm"] = [10, 20]
+        cases = hil.expand_cases(config, "LR1120", args())
+        self.assertEqual(len(cases), 2)
+        self.assertEqual(len({case["id"] for case in cases}), 2)
+        for case in cases:
+            self.assertTrue(case["id"].startswith("LR1120_lora_basic_434000000_tx_blocking_"))
+            self.assertNotIn("rf_power_dbm", case["id"])
+        self.assertEqual(
+            set(hil._legacy_case_ids(cases)),
+            {
+                "LR1120_lora_basic_434000000_10_tx_blocking",
+                "LR1120_lora_basic_434000000_20_tx_blocking",
+            },
+        )
+
     def test_named_rf_switch_profiles_are_atomic_board_data(self):
         config = copy.deepcopy(self.minimal_config())
         config["tests"]["modems"] = config["tests"]["modems"][:1]

@@ -214,8 +214,8 @@ def _id_slug(value: Any) -> str:
     return slug or "value"
 
 
-def _finalize_case_ids(cases: list[dict[str, Any]]) -> None:
-    """Keep legacy IDs unique when expanded values share a base ID."""
+def _finalize_case_ids(cases: list[dict[str, Any]], hash_duplicates: bool = False) -> None:
+    """Keep case IDs unique when expanded values share a base ID."""
     groups: dict[str, list[dict[str, Any]]] = {}
     for case in cases:
         groups.setdefault(case["id"], []).append(case)
@@ -244,7 +244,7 @@ def _finalize_case_ids(cases: list[dict[str, Any]]) -> None:
             if not parts:
                 parts = [f"case_{index}"]
             suffix = "_".join(parts)
-            if len(suffix) > 64:
+            if hash_duplicates or len(suffix) > 64:
                 suffix = hashlib.sha1(suffix.encode("utf-8")).hexdigest()[:12]
             case["id"] = base + "_" + suffix
 
@@ -258,6 +258,21 @@ def _finalize_case_ids(cases: list[dict[str, Any]]) -> None:
             suffix += 1
         case["id"] = candidate
         used.add(candidate)
+
+
+def _legacy_case_ids(cases: list[dict[str, Any]]) -> list[str]:
+    """Recreate power-bearing IDs so older failed-results files remain usable."""
+    legacy_cases = []
+    for case in cases:
+        legacy = dict(case)
+        modem_name = case["modem"].get("name", case["modem"]["modem"])
+        legacy["id"] = (
+            f"{case['module']}_{modem_name}_{case['frequency_hz']}_"
+            f"{case['power_dbm']}_{case['operation']}"
+        )
+        legacy_cases.append(legacy)
+    _finalize_case_ids(legacy_cases)
+    return [case["id"] for case in legacy_cases]
 
 
 def _operation_config(mapping: dict[str, Any], fallback: Any) -> Any:
@@ -423,7 +438,7 @@ def expand_cases(config: dict[str, Any], module: str, args: argparse.Namespace) 
                             )
                             prepared_modem = _prepare_modem(modem, payload_hex)
                             case = {
-                                "id": f"{module}_{modem_name}_{frequency}_{power}_{operation}",
+                                "id": f"{module}_{modem_name}_{frequency}_{operation}",
                                 "module": module,
                                 "board": dict(board_values),
                                 "modem": prepared_modem,
@@ -439,7 +454,7 @@ def expand_cases(config: dict[str, Any], module: str, args: argparse.Namespace) 
                             cases.append(case)
     if not cases:
         raise ValueError("no test cases remain after applying the filters")
-    _finalize_case_ids(cases)
+    _finalize_case_ids(cases, hash_duplicates=True)
     return cases
 
 
@@ -555,14 +570,19 @@ def main(argv: Optional[list[str]] = None) -> int:
         cases = expand_cases(config, module, args)
         if args.failed_results is not None:
             failed_ids = _read_failed_case_ids(args.failed_results.resolve())
+            legacy_ids = _legacy_case_ids(cases)
             available_ids = {case["id"] for case in cases}
+            available_ids.update(legacy_ids)
             missing = failed_ids - available_ids
             if missing:
                 raise ValueError(
                     f"{len(missing)} failed case IDs are not present in the current configuration; "
                     f"first missing ID: {sorted(missing)[0]}"
                 )
-            cases = [case for case in cases if case["id"] in failed_ids]
+            cases = [
+                case for case, legacy_id in zip(cases, legacy_ids)
+                if case["id"] in failed_ids or legacy_id in failed_ids
+            ]
     except (ValueError, OSError, json.JSONDecodeError) as exc:
         parser.error(str(exc))
 
@@ -621,6 +641,7 @@ def main(argv: Optional[list[str]] = None) -> int:
                 "frequency_hz": case["frequency_hz"],
                 "power_dbm": case["power_dbm"],
                 "expected_payload_hex": case["payload_hex"],
+                "dut": {"rf": case["rf"], "modem": case["modem"]},
             })
             result["status"] = _runner_result_status(case, result)
             results.append(result)
