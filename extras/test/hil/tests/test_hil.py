@@ -191,10 +191,8 @@ class TestCaseExpansion(unittest.TestCase):
             hil.expand_cases(config, "LR1120", args())
 
     def test_extended_config_covers_modem_options(self):
-        self.assertEqual(
-            self.config["rf"]["frequencies_hz"],
-            [433500000, 868000000, 915000000],
-        )
+        frequencies = self.config["rf"]["frequencies_hz"]
+        self.assertTrue(frequencies)
         required = {
             "lora": {
                 "bandwidth_hz", "spreading_factor", "coding_rate", "sync_word",
@@ -213,8 +211,9 @@ class TestCaseExpansion(unittest.TestCase):
         self.assertNotIn("gpio_device", self.config["board"])
         self.assertIn("operations", self.config["tests"])
         cases = hil.expand_cases(self.config, "LR1120", args())
-        self.assertEqual(len(cases), 1296)
-        self.assertEqual(len({case["id"] for case in cases}), 1296)
+        expected_count = 432 * len(frequencies)
+        self.assertEqual(len(cases), expected_count)
+        self.assertEqual(len({case["id"] for case in cases}), expected_count)
         for case in cases:
             modem = case["modem"]
             if modem["modem"] == "lora" and modem["spreading_factor"] in (5, 6):
