@@ -6,10 +6,12 @@
     "start_delay_ms": 250,
     "post_capture_ms": 250,
     "capture_seconds": 8,
+    "store_iq": false,
     "tx_pre_roll_ms": 750,
     "tx_post_roll_ms": 250,
     "tx_amplitude": 1.0,
     "runner_timeout_ms": 30000,
+    "analysis_timeout_ms": 30000,
     "ready_timeout_ms": 30000,
     "hackrf_ready_timeout_ms": 15000,
     "go_timeout_ms": 30000

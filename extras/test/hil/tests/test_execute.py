@@ -4,6 +4,7 @@ from pathlib import Path
 import stat
 import sys
 import tempfile
+import time
 import types
 import unittest
 from unittest.mock import patch
@@ -61,7 +62,8 @@ class TestExecuteCase(unittest.TestCase):
         self.waveforms = types.ModuleType("waveforms")
         self.waveforms.make_waveform = lambda case, payload, rate, path: Path(path).write_bytes(b"iq")
         self.waveforms.analyze_capture = lambda path, case, rate: {
-            "ok": True, "payload_decoded": True, "payload_hex": case["payload_hex"]
+            "ok": True, "payload_decoded": True, "payload_hex": case["payload_hex"],
+            "payload": bytes.fromhex(case["payload_hex"]),
         }
 
     def tearDown(self):
@@ -77,6 +79,46 @@ class TestExecuteCase(unittest.TestCase):
             result = hackrf.execute_case(self.case, self.runner, Path(self.temp.name) / "work")
         self.assertEqual(result["operation_state"], 0)
         self.assertTrue(result["rf_analysis"]["payload_decoded"])
+        self.assertEqual(result["rf_analysis"]["payload"], bytes.fromhex("0102"))
+
+    def test_tx_analysis_rejects_wrong_payload(self):
+        self.waveforms.analyze_capture = lambda path, case, rate: {
+            "ok": True, "payload_decoded": True, "payload_hex": "ff", "errors": [],
+        }
+
+        def fake_start_rx(case, path):
+            path.write_bytes(b"\\x00\\x00")
+            return None
+
+        with patch.dict(sys.modules, {"waveforms": self.waveforms}), \
+                patch.object(hackrf, "start_rx", side_effect=fake_start_rx), \
+                patch.object(hackrf, "stop_process", return_value={"returncode": 0}):
+            result = hackrf.execute_case(self.case, self.runner, Path(self.temp.name) / "work-wrong")
+        self.assertFalse(result["rf_analysis"]["ok"])
+
+    def test_tx_analysis_timeout_returns_partial_result(self):
+        self.case["rf"]["analysis_timeout_ms"] = 50
+
+        def hanging_analysis(path, case, rate):
+            time.sleep(30)
+            return {"ok": True}
+
+        self.waveforms.analyze_capture = hanging_analysis
+
+        def fake_start_rx(case, path):
+            path.write_bytes(b"\\x00\\x00")
+            return None
+
+        start = time.monotonic()
+        with patch.dict(sys.modules, {"waveforms": self.waveforms}), \
+                patch.object(hackrf, "start_rx", side_effect=fake_start_rx), \
+                patch.object(hackrf, "stop_process", return_value={"returncode": 0}):
+            result = hackrf.execute_case(self.case, self.runner, Path(self.temp.name) / "work-timeout")
+        self.assertLess(time.monotonic() - start, 5)
+        self.assertEqual(result["operation_state"], 0)
+        self.assertFalse(result["rf_analysis"]["ok"])
+        self.assertIn("timed out after 50 ms", result["rf_analysis"]["error"])
+        self.assertFalse((Path(self.temp.name) / "work-timeout" / "capture.iq").exists())
 
     def test_rx_reference_and_payload(self):
         self.case["operation"] = "rx_blocking"
@@ -87,6 +129,33 @@ class TestExecuteCase(unittest.TestCase):
         self.assertEqual(result["operation_state"], 0)
         self.assertEqual(result["received_hex"], "0102")
         self.assertTrue(result["rf_analysis"]["ok"])
+        self.assertNotIn("waveform", result["rf_analysis"])
+        self.assertFalse((Path(self.temp.name) / "work-rx" / "reference.iq").exists())
+
+    def test_capture_iq_is_removed_by_default(self):
+        def fake_start_rx(case, path):
+            path.write_bytes(b"iq")
+            return None
+
+        workdir = Path(self.temp.name) / "work-temporary-capture"
+        with patch.dict(sys.modules, {"waveforms": self.waveforms}), \
+                patch.object(hackrf, "start_rx", side_effect=fake_start_rx), \
+                patch.object(hackrf, "stop_process", return_value={"returncode": 0}):
+            result = hackrf.execute_case(self.case, self.runner, workdir)
+        self.assertEqual(result["operation_state"], 0)
+        self.assertFalse((workdir / "capture.iq").exists())
+
+    def test_reference_iq_can_be_retained(self):
+        self.case["operation"] = "rx_blocking"
+        self.case["rf"]["store_iq"] = True
+        workdir = Path(self.temp.name) / "work-retained-reference"
+        with patch.dict(sys.modules, {"waveforms": self.waveforms}), \
+                patch.object(hackrf, "start_tx", return_value=None), \
+                patch.object(hackrf, "stop_process", return_value={"returncode": 0}):
+            result = hackrf.execute_case(self.case, self.runner, workdir)
+        self.assertEqual(result["operation_state"], 0)
+        self.assertTrue((workdir / "reference.iq").exists())
+        self.assertEqual(result["rf_analysis"]["waveform"], str(workdir / "reference.iq"))
 
 
 if __name__ == "__main__":

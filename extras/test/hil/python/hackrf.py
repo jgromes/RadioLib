@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import multiprocessing as mp
 import os
 from pathlib import Path
 import select
@@ -19,6 +20,71 @@ from modem import crc_cli, operation_from_case
 
 class HackRFError(RuntimeError):
     pass
+
+
+def _analysis_worker(path: str, case: dict[str, Any], sample_rate: int, connection: Any) -> None:
+    try:
+        from waveforms import analyze_capture
+        result = analyze_capture(path, case, sample_rate)
+        message = ("result", result)
+    except Exception as exc:
+        message = ("error", f"{type(exc).__name__}: {exc}")
+    try:
+        connection.send(message)
+    except (BrokenPipeError, OSError):
+        pass
+    finally:
+        connection.close()
+
+
+def _analyze_capture_with_timeout(
+    path: str, case: dict[str, Any], sample_rate: int, timeout_ms: int
+) -> dict[str, Any]:
+    if timeout_ms <= 0:
+        from waveforms import analyze_capture
+        return analyze_capture(path, case, sample_rate)
+    try:
+        context = mp.get_context("fork")
+    except ValueError as exc:
+        raise HackRFError("RF analysis timeout requires fork support") from exc
+
+    read_connection, write_connection = context.Pipe(duplex=False)
+    process = context.Process(
+        target=_analysis_worker,
+        args=(path, case, sample_rate, write_connection),
+    )
+    try:
+        process.start()
+    except Exception as exc:
+        read_connection.close()
+        write_connection.close()
+        raise HackRFError(f"could not start RF analysis worker: {exc}") from exc
+    write_connection.close()
+
+    try:
+        process.join(timeout_ms / 1000.0)
+        if process.is_alive():
+            process.terminate()
+            process.join(1.0)
+            if process.is_alive():
+                process.kill()
+                process.join(1.0)
+            raise HackRFError(f"RF analysis timed out after {timeout_ms} ms")
+        if read_connection.poll():
+            status, payload = read_connection.recv()
+            if status == "error":
+                raise HackRFError(f"RF analysis worker failed: {payload}")
+            return payload
+        raise HackRFError(
+            f"RF analysis worker exited without a result (code {process.exitcode})"
+        )
+    finally:
+        read_connection.close()
+        if process.is_alive():
+            process.kill()
+            process.join(1.0)
+        if process.exitcode is not None:
+            process.close()
 
 
 def hackrf_tool() -> str:
@@ -284,6 +350,7 @@ def execute_case(case: dict[str, Any], runner: Path, workdir: Path) -> dict[str,
     rf_proc: Optional[subprocess.Popen[str]] = None
     rf_diagnostics: dict[str, Any] = {}
     analysis: dict[str, Any] = {}
+    store_iq = bool(case["rf"].get("store_iq", False))
 
     try:
         if direction == "rx":
@@ -329,11 +396,30 @@ def execute_case(case: dict[str, Any], runner: Path, workdir: Path) -> dict[str,
             rf_diagnostics = stop_process(rf_proc)
             rf_proc = None
             if capture.exists() and capture.stat().st_size:
-                analysis = analyze_capture(
-                    str(capture), case, int(case["rf"]["sample_rate_hz"])
+                try:
+                    analysis = _analyze_capture_with_timeout(
+                        str(capture), case, int(case["rf"]["sample_rate_hz"]),
+                        int(case["rf"].get("analysis_timeout_ms", 30000)),
+                    )
+                except HackRFError as exc:
+                    analysis = {
+                        "ok": False,
+                        "error": str(exc),
+                        "errors": [str(exc)],
+                    }
+                expected_payload = case.get("payload_hex")
+                decoded_payload = analysis.get("payload_hex")
+                if isinstance(expected_payload, bytes):
+                    expected_payload = expected_payload.hex()
+                if isinstance(decoded_payload, bytes):
+                    decoded_payload = decoded_payload.hex()
+                payload_matches = (
+                    expected_payload is None
+                    or str(decoded_payload).lower() == str(expected_payload).lower()
                 )
                 analysis["ok"] = bool(
-                    analysis.get("payload_decoded") and not analysis.get("errors")
+                    analysis.get("payload_decoded") and payload_matches
+                    and not analysis.get("errors")
                 )
             else:
                 analysis = {"ok": False, "error": "HackRF produced an empty capture"}
@@ -343,8 +429,9 @@ def execute_case(case: dict[str, Any], runner: Path, workdir: Path) -> dict[str,
             analysis = {
                 "ok": True,
                 "reference": "generated",
-                "waveform": str(waveform),
             }
+            if store_iq:
+                analysis["waveform"] = str(waveform)
 
         result["runner_diagnostics"] = runner_diagnostics
         result["hackrf"] = rf_diagnostics
@@ -373,6 +460,12 @@ def execute_case(case: dict[str, Any], runner: Path, workdir: Path) -> dict[str,
         if proc is not None and proc.poll() is None:
             proc.kill()
             proc.communicate()
+        if not store_iq:
+            for iq_path in (capture, waveform):
+                try:
+                    iq_path.unlink()
+                except FileNotFoundError:
+                    pass
 
 
 def read_iq(path: str):

@@ -51,6 +51,7 @@ class TestCaseExpansion(unittest.TestCase):
 
     def test_shared_rf_defaults_can_be_overridden(self):
         config = self.minimal_config()
+        default_rx_gain = hil._load_rf_defaults()["rx_gain_db"]
         self.assertNotIn("rx_gain_db", config["rf"])
         config["rf"].update({"sample_rate_hz": 4000000, "capture_seconds": 2})
         cases = hil.expand_cases(config, "LR1120", args())
@@ -58,7 +59,26 @@ class TestCaseExpansion(unittest.TestCase):
         for case in cases:
             self.assertEqual(case["rf"]["sample_rate_hz"], 4000000)
             self.assertEqual(case["rf"]["capture_seconds"], 2)
-            self.assertEqual(case["rf"]["rx_gain_db"], 20)
+            self.assertEqual(case["rf"]["rx_gain_db"], default_rx_gain)
+
+    def test_analysis_timeout_default_and_override(self):
+        config = self.minimal_config()
+        cases = hil.expand_cases(config, "LR1120", args())
+        self.assertEqual(
+            {case["rf"]["analysis_timeout_ms"] for case in cases},
+            {hil._load_rf_defaults()["analysis_timeout_ms"]},
+        )
+        config["rf"]["analysis_timeout_ms"] = 1234
+        cases = hil.expand_cases(config, "LR1120", args())
+        self.assertEqual({case["rf"]["analysis_timeout_ms"] for case in cases}, {1234})
+
+    def test_iq_storage_default_and_override(self):
+        config = self.minimal_config()
+        cases = hil.expand_cases(config, "LR1120", args())
+        self.assertEqual({case["rf"]["store_iq"] for case in cases}, {False})
+        config["rf"]["store_iq"] = True
+        cases = hil.expand_cases(config, "LR1120", args())
+        self.assertEqual({case["rf"]["store_iq"] for case in cases}, {True})
 
     def test_rx_does_not_expand_output_power(self):
         config = copy.deepcopy(self.minimal_config())
