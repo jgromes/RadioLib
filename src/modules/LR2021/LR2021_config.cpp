@@ -499,7 +499,9 @@ int16_t LR2021::setTCXO(RadioLibTCXOVoltage_t voltage, uint32_t delay) {
   }
 
   // calculate delay value
-  uint32_t delayValue = (uint32_t)((float)delay * (1.0f / 30.52f));
+  // unlike on LR11x0, this is given in ticks of the 32 MHz clock (31.25 ns)
+  this->tcxoDelay = delay;
+  uint32_t delayValue = (delay > (0xFFFFFFFFUL / 32UL)) ? 0xFFFFFFFFUL : (delay * 32UL);
   if(delayValue == 0) {
     delayValue = 1;
   }
