@@ -476,11 +476,10 @@ class LR2021: public LRxxxx {
       Set to RadioLibTCXOVoltage_t::VoltageNone to disable TCXO.
       NOTE: After setting this parameter to RadioLibTCXOVoltage_t::VoltageNone,
       the module will be reset (since there's no other way to disable TCXO).
-      \param delay TCXO timeout in us. Defaults to 1000000 (1 second), because especially on the first startup,
-      this delay may be measured very inaccurately.
+      \param delay TCXO timeout in us. Defaults to 5000 us.
       \returns \ref status_codes
     */
-    int16_t setTCXO(RadioLibTCXOVoltage_t voltage, uint32_t delay = 1000000);
+    int16_t setTCXO(RadioLibTCXOVoltage_t voltage, uint32_t delay = 5000);
 
     /*!
       \brief Sets CRC configuration.
